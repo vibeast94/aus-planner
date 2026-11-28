@@ -1,0 +1,981 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Semester Planner — AUS</title>
+<script>
+  /* This prototype now lives inside the Degree Planner as the Week tab,
+     where it shares the course catalogue. Keep old bookmarks working. */
+  if(location.protocol !== "file:") location.replace("Degree%20Planner.html?tab=week" + location.hash);
+</script>
+<style>
+  /* ---------- tokens ---------- */
+  :root{
+    --paper:#f3efe6;
+    --surface:#fffdf8;
+    --surface-2:#faf6ee;
+    --ink:#221e19;
+    --ink-2:#4d453b;
+    --muted:#8b8071;
+    --line:#e3dacb;
+    --line-2:#eee7d9;
+    --maroon:#7a2028;
+    --maroon-deep:#5d151c;
+    --maroon-wash:#f4e7e3;
+    --danger:#9d2a24;
+    --danger-wash:#fbeae7;
+    --ok:#2f6b4f;
+    --r:12px;
+    --shadow:0 1px 2px rgba(56,38,20,.05), 0 10px 26px -16px rgba(56,38,20,.28);
+    --sans:"Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, "Helvetica Neue", Arial, sans-serif;
+    --serif:Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+    --mono:"Cascadia Mono", "Segoe UI Mono", Consolas, ui-monospace, monospace;
+    --hour:56px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:14px;
+    line-height:1.45;
+    -webkit-font-smoothing:antialiased;
+    border-top:4px solid var(--maroon);
+  }
+  h1,h2,h3{margin:0;font-weight:600}
+  button{font:inherit;color:inherit}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:24px;
+    padding:16px 28px 15px;
+    background:var(--surface);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex;align-items:center;gap:14px}
+  .mark{
+    width:42px;height:42px;border-radius:9px;flex:0 0 auto;
+    background:var(--maroon);color:#fff;
+    display:grid;place-items:center;
+    font-family:var(--serif);font-size:13px;letter-spacing:.06em;
+    box-shadow:inset 0 -2px 0 rgba(0,0,0,.18);
+  }
+  .brand h1{font-family:var(--serif);font-size:23px;letter-spacing:-.01em}
+  .brand p{margin:1px 0 0;font-size:12px;color:var(--muted);letter-spacing:.02em}
+  .term-wrap{display:flex;align-items:center;gap:8px}
+  .term-wrap label{
+    font-size:10.5px;text-transform:uppercase;letter-spacing:.13em;
+    color:var(--muted);font-weight:700;
+  }
+  #term{
+    font-family:var(--sans);font-size:13px;font-weight:600;color:var(--ink);
+    background:var(--surface-2);border:1px solid var(--line);border-radius:7px;
+    padding:6px 10px;width:132px;
+  }
+  #term:focus{outline:none;border-color:var(--maroon);box-shadow:0 0 0 3px rgba(122,32,40,.12);background:var(--surface)}
+
+  /* ---------- shell ---------- */
+  .shell{
+    display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;
+    max-width:1560px;margin:0 auto;padding:18px 28px 36px;
+    align-items:start;
+  }
+  .panel{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--r);
+    box-shadow:var(--shadow);
+  }
+  .rail{display:flex;flex-direction:column;gap:16px;min-width:0}
+  .panel-head{
+    display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+    padding:13px 16px 11px;border-bottom:1px solid var(--line-2);
+  }
+  .ph-kicker{
+    font-size:10.5px;text-transform:uppercase;letter-spacing:.14em;
+    color:var(--muted);font-weight:700;
+  }
+  .ph-count{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .panel-body{padding:15px 16px 16px;display:flex;flex-direction:column;gap:12px}
+
+  /* ---------- form ---------- */
+  .field{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .field label{
+    font-size:10.5px;text-transform:uppercase;letter-spacing:.11em;
+    color:var(--muted);font-weight:700;
+  }
+  .field label .opt{text-transform:none;letter-spacing:0;font-weight:400;opacity:.7;font-size:10.5px}
+  input[type=text],input[type=time],input:not([type]){
+    font-family:var(--sans);font-size:13.5px;color:var(--ink);
+    background:var(--surface);border:1px solid var(--line);border-radius:8px;
+    padding:8px 10px;width:100%;transition:border-color .12s, box-shadow .12s;
+  }
+  input::placeholder{color:#b3a898}
+  input:focus{outline:none;border-color:var(--maroon);box-shadow:0 0 0 3px rgba(122,32,40,.12)}
+  input[type=time]::-webkit-calendar-picker-indicator{opacity:.45;cursor:pointer}
+  input[type=time]::-webkit-calendar-picker-indicator:hover{opacity:.8}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .row.code-row{grid-template-columns:82px minmax(0,1fr)}
+  .hint{margin:0;font-size:11px;color:var(--muted)}
+
+  .daypick{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+  .chipday{position:relative;display:block;cursor:pointer}
+  .chipday input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;width:100%;height:100%}
+  .chipday span{
+    display:grid;place-items:center;height:34px;border-radius:7px;
+    border:1px solid var(--line);background:var(--surface);
+    font-size:11.5px;font-weight:700;color:var(--ink-2);
+    transition:background .12s, color .12s, border-color .12s;
+  }
+  .chipday:hover span{border-color:#cdbfa9;background:var(--surface-2)}
+  .chipday input:checked + span{
+    background:var(--maroon);border-color:var(--maroon-deep);color:#fff;
+    box-shadow:inset 0 -1px 0 rgba(0,0,0,.16);
+  }
+  .chipday input:focus-visible + span{box-shadow:0 0 0 3px rgba(122,32,40,.2)}
+
+  .btn{
+    height:40px;border-radius:8px;border:1px solid transparent;
+    font-size:13.5px;font-weight:600;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    transition:background .12s, border-color .12s, color .12s, transform .06s;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--maroon);color:#fff;border-color:var(--maroon-deep);width:100%;margin-top:2px}
+  .btn-primary:hover{background:var(--maroon-deep)}
+  .btn-primary:disabled{background:#f2dcda;border-color:#e3c4bf;color:#8d2b24;cursor:not-allowed;transform:none}
+  .btn-primary:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(122,32,40,.22)}
+
+  .clash{
+    background:var(--danger-wash);border:1px solid #e9c6c1;border-radius:9px;
+    padding:10px 12px;color:#6c1c17;
+  }
+  .clash-head{
+    display:flex;align-items:center;gap:7px;
+    font-size:12px;font-weight:700;letter-spacing:.01em;margin-bottom:6px;
+  }
+  .clash-head svg{flex:0 0 auto}
+  .clash ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .clash li{
+    font-size:12px;line-height:1.35;padding-left:2px;
+    display:flex;flex-direction:column;gap:1px;
+  }
+  .clash li b{font-weight:700}
+  .clash li em{font-style:normal;color:#8a423c;font-variant-numeric:tabular-nums}
+  .formmsg{margin:0;font-size:12px;color:var(--danger);font-weight:600}
+
+  /* ---------- class list ---------- */
+  .clist{list-style:none;margin:0;padding:6px;max-height:290px;overflow:auto}
+  .crow{
+    display:grid;grid-template-columns:4px minmax(0,1fr) 26px;gap:10px;align-items:center;
+    padding:8px 8px 8px 6px;border-radius:8px;cursor:default;
+    transition:background .1s;
+  }
+  .crow + .crow{border-top:1px solid var(--line-2)}
+  .crow:hover{background:var(--surface-2)}
+  .crow .dot{width:4px;height:30px;border-radius:3px}
+  .c1{font-size:12.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .c1 b{font-family:var(--mono);font-size:11.5px;font-weight:700;margin-right:5px;letter-spacing:.01em}
+  .c2{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .crm{
+    width:26px;height:26px;border-radius:6px;border:1px solid transparent;background:none;
+    color:#a89b8b;cursor:pointer;display:grid;place-items:center;font-size:15px;line-height:1;
+    opacity:0;transition:opacity .12s, background .12s, color .12s;
+  }
+  .crow:hover .crm,.crow:focus-within .crm{opacity:1}
+  .crm:hover{background:#f6e6e3;color:var(--danger);border-color:#eccfc9}
+  .crm:focus-visible{opacity:1;outline:none;box-shadow:0 0 0 3px rgba(122,32,40,.18)}
+  .cempty{padding:16px 12px;font-size:12.5px;color:var(--muted);text-align:center}
+  .list-foot{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:10px 14px;border-top:1px solid var(--line-2);background:var(--surface-2);
+    border-radius:0 0 var(--r) var(--r);
+  }
+  .autosave{font-size:10.5px;color:var(--muted)}
+  .linkbtn{
+    background:none;border:none;padding:2px 0;font-size:11px;font-weight:600;
+    color:var(--muted);cursor:pointer;border-bottom:1px solid transparent;
+  }
+  .linkbtn:hover{color:var(--danger);border-bottom-color:#ddc0ba}
+  .linkbtn.armed{color:var(--danger);font-weight:700}
+
+  /* ---------- calendar ---------- */
+  .cal{display:flex;flex-direction:column;overflow:hidden;position:relative}
+  .cal-top{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:13px 18px;border-bottom:1px solid var(--line);
+  }
+  .cal-top h2{font-family:var(--serif);font-size:16.5px;letter-spacing:-.005em}
+  .cal-top .sub{font-size:11px;color:var(--muted);margin-top:1px}
+  .summary{font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .summary b{color:var(--maroon);font-weight:700}
+
+  .cal-scroll{overflow:auto;max-height:calc(100vh - 218px);min-height:400px;position:relative;scrollbar-width:thin}
+  .cal-grid{
+    display:grid;
+    grid-template-columns:58px repeat(7,minmax(0,1fr));
+    grid-template-rows:40px var(--grid-h,784px);
+    min-width:790px;
+  }
+  .dhead{
+    position:sticky;top:0;z-index:5;background:var(--surface);
+    display:grid;place-items:center;gap:0;
+    border-bottom:1px solid var(--line);border-left:1px solid var(--line-2);
+    font-size:10.5px;text-transform:uppercase;letter-spacing:.12em;
+    font-weight:700;color:var(--ink-2);
+  }
+  .dhead.corner{left:0;z-index:7;border-left:none;background:var(--surface)}
+  .dhead.we{color:#b0a493;background:var(--surface-2)}
+  .gut{position:sticky;left:0;z-index:3;background:var(--surface);border-right:1px solid var(--line-2)}
+  .hlab{
+    position:absolute;right:9px;transform:translateY(-50%);
+    font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums;
+    letter-spacing:.03em;background:var(--surface);padding:1px 0;
+  }
+  .hlab:first-child{transform:translateY(-2px)}
+  .dcol{
+    position:relative;height:var(--grid-h,784px);
+    border-left:1px solid var(--line-2);
+    background-image:repeating-linear-gradient(to bottom,
+      transparent 0 calc(var(--hour) - 1px),
+      var(--line-2) calc(var(--hour) - 1px) var(--hour));
+    background-position:0 0;
+    transition:background-color .12s;
+  }
+  .dcol.we{background-color:#faf6ed}
+  .dcol.drop{background-color:#f7efe1}
+
+  /* events */
+  .ev{
+    position:absolute;left:3px;right:3px;
+    border-radius:7px;padding:3px 7px 4px;
+    background:var(--bg);border:1px solid var(--bd);color:var(--tx);
+    overflow:hidden;cursor:default;
+    box-shadow:0 1px 1px rgba(50,35,20,.04);
+    transition:box-shadow .14s, filter .14s;
+    animation:dropIn .26s cubic-bezier(.2,.7,.3,1) both;
+  }
+  @keyframes dropIn{from{opacity:0;transform:translateY(-4px) scale(.985)}to{opacity:1;transform:none}}
+  .ev:hover,.ev.hot,.ev:focus-within{
+    box-shadow:0 5px 16px -7px rgba(50,30,15,.45), 0 0 0 1px var(--bd);
+    filter:saturate(1.15);z-index:2;
+  }
+  .ev.is-conflict{
+    border-color:#a9271f;
+    box-shadow:0 0 0 2px rgba(169,39,31,.3), 0 4px 14px -6px rgba(120,20,15,.35);
+    animation:pulse .9s ease-in-out 2;
+  }
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 2px rgba(169,39,31,.3)}50%{box-shadow:0 0 0 4px rgba(169,39,31,.12)}}
+  .ev .code{
+    font-family:var(--mono);font-size:10.5px;font-weight:700;line-height:1.3;letter-spacing:.02em;
+    padding-right:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .ev .nm{
+    font-size:11.5px;font-weight:650;line-height:1.2;margin-top:1px;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .ev .tm{font-size:10px;opacity:.85;line-height:1.3;margin-top:1px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ev.mini .nm{-webkit-line-clamp:1}
+  .ev.mini .tm{display:none}
+  .ev.tight .nm{-webkit-line-clamp:1}
+  .ev .x{
+    position:absolute;top:2px;right:2px;width:17px;height:17px;border-radius:4px;
+    border:none;background:transparent;color:currentColor;opacity:0;cursor:pointer;
+    display:grid;place-items:center;font-size:11px;line-height:1;padding:0;
+    transition:opacity .1s, background .1s;
+  }
+  .ev:hover .x,.ev:focus-within .x{opacity:.55}
+  .ev .x:hover{opacity:1;background:rgba(255,255,255,.55)}
+  .ev .x:focus-visible{opacity:1;outline:none;box-shadow:0 0 0 2px rgba(0,0,0,.25)}
+
+  .empty-hint{
+    position:absolute;left:58px;right:0;top:180px;
+    display:grid;place-items:center;pointer-events:none;
+    transition:opacity .25s;
+  }
+  .empty-hint .card{
+    background:rgba(255,253,248,.92);border:1px dashed #d9cdb9;border-radius:10px;
+    padding:14px 20px;text-align:center;color:var(--muted);font-size:12.5px;
+    max-width:280px;
+  }
+  .empty-hint .card b{display:block;font-family:var(--serif);font-size:14px;color:var(--ink-2);font-weight:600;margin-bottom:3px}
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);
+    background:#2a241e;color:#f7f1e6;border-radius:9px;
+    padding:10px 12px 10px 15px;display:flex;align-items:center;gap:14px;
+    font-size:12.5px;box-shadow:0 14px 34px -12px rgba(0,0,0,.5);
+    opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:50;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+  .toast button{
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;
+    border-radius:6px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer;
+  }
+  .toast button:hover{background:rgba(255,255,255,.18)}
+
+  /* ---------- scrollbars ---------- */
+  .rail,.cal-scroll{scrollbar-width:thin;scrollbar-color:#d8cbb8 transparent}
+  .rail::-webkit-scrollbar,.cal-scroll::-webkit-scrollbar{width:10px;height:10px}
+  .rail::-webkit-scrollbar-thumb,.cal-scroll::-webkit-scrollbar-thumb{
+    background:#d8cbb8;border-radius:10px;border:3px solid var(--surface);background-clip:padding-box;
+  }
+  .rail::-webkit-scrollbar-thumb:hover,.cal-scroll::-webkit-scrollbar-thumb:hover{background:#c4b49c;background-clip:padding-box}
+  .rail::-webkit-scrollbar-track,.cal-scroll::-webkit-scrollbar-track{background:transparent}
+
+  /* ---------- responsive ---------- */
+  @media (min-width:1081px){
+    body{height:100vh;overflow:hidden;display:flex;flex-direction:column}
+    .shell{flex:1;min-height:0;align-items:stretch;padding:18px 28px 22px}
+    .rail{overflow:auto;padding-right:2px}
+    .rail > .panel:first-child{flex:0 0 auto}
+    .list-panel{display:flex;flex-direction:column;min-height:158px}
+    .list-panel .clist{flex:1 1 auto;min-height:0;max-height:none;overflow:auto}
+    .cal{min-height:0}
+    .cal-scroll{max-height:none;flex:1;min-height:0}
+  }
+  @media (max-width:1080px){
+    .shell{grid-template-columns:1fr}
+    .rail{position:static}
+    .cal-scroll{max-height:70vh}
+  }
+  @media (max-width:600px){
+    .topbar{padding:12px 16px;gap:12px}
+    .shell{padding:14px 12px 28px}
+    .mark{width:36px;height:36px;font-size:12px;border-radius:8px}
+    .brand{gap:10px}
+    .brand h1{font-size:19px;white-space:nowrap}
+    .brand p{display:none}
+    #term{width:112px;font-size:12px;padding:5px 8px}
+    .term-wrap label{font-size:10px}
+    .cal-top{flex-direction:column;align-items:flex-start;gap:6px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="mark">AUS</div>
+    <div>
+      <h1>Semester Planner</h1>
+      <p>Draft next semester, one week at a time</p>
+    </div>
+  </div>
+  <div class="term-wrap">
+    <label for="term">Term</label>
+    <input id="term" type="text" value="Spring 2027" aria-label="Term">
+  </div>
+</header>
+
+<main class="shell">
+  <div class="rail">
+
+    <form class="panel" id="addForm" autocomplete="off" novalidate>
+      <div class="panel-head"><span class="ph-kicker">Add a class</span></div>
+      <div class="panel-body">
+        <div class="field">
+          <label for="f-name">Class name</label>
+          <input id="f-name" type="text" placeholder="Differential Equations">
+        </div>
+
+        <div class="row code-row">
+          <div class="field">
+            <label for="f-prefix">Code</label>
+            <input id="f-prefix" type="text" placeholder="MTH" maxlength="8">
+          </div>
+          <div class="field">
+            <label for="f-number">Number</label>
+            <input id="f-number" type="text" placeholder="205" maxlength="8">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-instructor">Professor</label>
+          <input id="f-instructor" type="text" placeholder="M. Abukhaled">
+        </div>
+
+        <div class="field">
+          <label>Days</label>
+          <div class="daypick" id="dayPick" role="group" aria-label="Days this class meets">
+            <label class="chipday"><input type="checkbox" value="0" aria-label="Sunday"><span>S</span></label>
+            <label class="chipday"><input type="checkbox" value="1" aria-label="Monday"><span>M</span></label>
+            <label class="chipday"><input type="checkbox" value="2" aria-label="Tuesday"><span>T</span></label>
+            <label class="chipday"><input type="checkbox" value="3" aria-label="Wednesday"><span>W</span></label>
+            <label class="chipday"><input type="checkbox" value="4" aria-label="Thursday"><span>T</span></label>
+            <label class="chipday"><input type="checkbox" value="5" aria-label="Friday"><span>F</span></label>
+            <label class="chipday"><input type="checkbox" value="6" aria-label="Saturday"><span>S</span></label>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="f-start">Start</label>
+            <input id="f-start" type="time" value="08:00" step="300">
+          </div>
+          <div class="field">
+            <label for="f-end">End</label>
+            <input id="f-end" type="time" value="09:15" step="300">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-room">Room / building <span class="opt">optional</span></label>
+          <input id="f-room" type="text" placeholder="Physics Building">
+        </div>
+
+        <div class="clash" id="clash" hidden aria-live="polite"></div>
+        <p class="formmsg" id="formMsg" role="alert" hidden></p>
+
+        <button class="btn btn-primary" type="submit" id="addBtn">Add to week</button>
+      </div>
+    </form>
+
+    <section class="panel list-panel">
+      <div class="panel-head">
+        <span class="ph-kicker">This week</span>
+        <span class="ph-count" id="listCount">0 classes</span>
+      </div>
+      <ul class="clist" id="clist"></ul>
+      <div class="list-foot">
+        <span class="autosave">Saves in this browser</span>
+        <button class="linkbtn" id="clearBtn" type="button">Clear all</button>
+      </div>
+    </section>
+
+  </div>
+
+  <section class="panel cal">
+    <div class="cal-top">
+      <div>
+        <h2>Week view</h2>
+        <div class="sub" id="calSub">Sun–Thu are class days · click a slot to start a class</div>
+      </div>
+      <div class="summary" id="summary"></div>
+    </div>
+    <div class="cal-scroll" id="calScroll">
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="empty-hint" id="emptyHint">
+        <div class="card">
+          <b>Your week is empty</b>
+          Add a class on the left, or click any hour on the grid.
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ================= constants ================= */
+  const DAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  const DAY_LONG = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  const HOUR = 56;            // px per hour
+  const START_H = 7;          // grid starts 7 AM
+  const END_H = 21;           // grid ends 9 PM
+  const GRID_H = (END_H - START_H) * HOUR;
+  const STORE = "aus.week.v1";
+
+  // course palette — muted, paper-friendly, one shared hue system
+  const PALETTE = [
+    {bg:"#f7e7e2", bd:"#dbb2ab", tx:"#6c1a21", solid:"#8c2a2f"},
+    {bg:"#e8ebf6", bd:"#bcc3de", tx:"#2e3b78", solid:"#3f4d96"},
+    {bg:"#e0efec", bd:"#b0d2cc", tx:"#155249", solid:"#1f6b62"},
+    {bg:"#f7ecda", bd:"#dfc7a0", tx:"#6b4510", solid:"#8a5a12"},
+    {bg:"#f2e6ef", bd:"#d7bed0", tx:"#622c57", solid:"#7b3b6e"},
+    {bg:"#edefdc", bd:"#cbd1a6", tx:"#434b17", solid:"#5b6624"},
+    {bg:"#e6edf2", bd:"#bfcedb", tx:"#31465c", solid:"#43596c"}
+  ];
+
+  /* ================= helpers ================= */
+  const $  = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));
+  const pad = n => String(n).padStart(2, "0");
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+
+  function t2m(v){
+    if(!v) return null;
+    const p = v.split(":");
+    if(p.length < 2) return null;
+    const h = Number(p[0]), m = Number(p[1]);
+    if(!isFinite(h) || !isFinite(m)) return null;
+    return h * 60 + m;
+  }
+  function m2t(m){ return pad(Math.floor(m/60)) + ":" + pad(m%60); }
+  function fmtTime(m){
+    const h = Math.floor(m/60), mi = m%60;
+    const ap = h < 12 ? "AM" : "PM";
+    const hh = h % 12 === 0 ? 12 : h % 12;
+    return hh + ":" + pad(mi) + " " + ap;
+  }
+  function fmtRange(a, b){ return fmtTime(a) + "–" + fmtTime(b); }
+  function fmtHour(h){ const ap = h < 12 ? "AM" : "PM"; return (h % 12 === 0 ? 12 : h % 12) + " " + ap; }
+  function fmtDur(hours){
+    const h = Math.floor(hours), m = Math.round((hours - h) * 60);
+    return h + " h" + (m ? " " + m + " m" : "");
+  }
+  function dayList(days){
+    const s = days.slice().sort((a,b)=>a-b).map(d=>DAYS[d]);
+    return s.join(", ");
+  }
+  function codeOf(c){ return [c.prefix, c.number].filter(Boolean).join(" ").trim(); }
+  function titleOf(c){ return (codeOf(c) ? codeOf(c) + " — " : "") + c.name; }
+  function keyOf(c){ return (c.prefix + c.number || c.name).toLowerCase().replace(/\s+/g,""); }
+
+  /* ================= state ================= */
+  let courses = load();
+  let pendingUndo = null;
+  let toastTimer = null;
+
+  function load(){
+    try{
+      const raw = localStorage.getItem(STORE);
+      if(!raw) return [];
+      const data = JSON.parse(raw);
+      const list = Array.isArray(data) ? data : (data && data.courses);
+      if(!Array.isArray(list)) return [];
+      return list.filter(c => c && typeof c.name === "string" && Array.isArray(c.days) && typeof c.start === "number" && typeof c.end === "number");
+    }catch(e){ return []; }
+  }
+  function save(){
+    try{
+      localStorage.setItem(STORE, JSON.stringify(courses));
+      localStorage.setItem("aus.term", $("#term").value.trim());
+    }catch(e){ /* storage may be blocked — app still works in-session */ }
+  }
+
+  /* ================= conflict engine ================= */
+  // Two classes clash only if they share a day AND their time ranges overlap
+  // with positive duration. Back-to-back (end === start) is explicitly fine.
+  function findConflicts(cand, list){
+    const out = [];
+    for(const c of list){
+      const shared = cand.days.filter(d => c.days.indexOf(d) !== -1);
+      if(!shared.length) continue;
+      const from = Math.max(cand.start, c.start);
+      const to   = Math.min(cand.end,   c.end);
+      if(to > from) out.push({course:c, days:shared, from:from, to:to});
+    }
+    return out;
+  }
+
+  /* ================= grid build ================= */
+  const grid = $("#calGrid");
+  const scroll = $("#calScroll");
+
+  function buildGrid(){
+    grid.style.setProperty("--grid-h", GRID_H + "px");
+    grid.innerHTML = "";
+
+    const corner = document.createElement("div");
+    corner.className = "dhead corner";
+    grid.appendChild(corner);
+
+    for(let d = 0; d < 7; d++){
+      const h = document.createElement("div");
+      h.className = "dhead" + (d === 5 || d === 6 ? " we" : "");
+      h.textContent = DAYS[d];
+      grid.appendChild(h);
+    }
+
+    const gut = document.createElement("div");
+    gut.className = "gut";
+    gut.style.height = GRID_H + "px";
+    for(let h = START_H; h <= END_H; h++){
+      const l = document.createElement("div");
+      l.className = "hlab";
+      l.style.top = ((h - START_H) * HOUR) + "px";
+      l.textContent = fmtHour(h);
+      gut.appendChild(l);
+    }
+    grid.appendChild(gut);
+
+    for(let d = 0; d < 7; d++){
+      const col = document.createElement("div");
+      col.className = "dcol" + (d === 5 || d === 6 ? " we" : "");
+      col.dataset.day = d;
+      grid.appendChild(col);
+    }
+  }
+
+  /* ================= render ================= */
+  function render(){
+    renderEvents();
+    renderList();
+    renderSummary();
+    $("#emptyHint").style.opacity = courses.length ? "0" : "1";
+    $("#emptyHint").style.visibility = courses.length ? "hidden" : "visible";
+  }
+
+  function renderEvents(){
+    $$(".dcol").forEach(col => $$(".ev", col).forEach(el => el.remove()));
+    const sorted = courses.slice().sort((a,b) => a.start - b.start);
+
+    for(const c of sorted){
+      const p = PALETTE[c.color % PALETTE.length];
+      const top = (c.start - START_H * 60) / 60 * HOUR;
+      const height = Math.max((c.end - c.start) / 60 * HOUR - 2, 20);
+
+      for(const d of c.days){
+        const col = $('.dcol[data-day="' + d + '"]');
+        if(!col) continue;
+        const el = document.createElement("div");
+        const tier = height < 50 ? " mini" : height < 66 ? " tight" : "";
+        el.className = "ev" + tier;
+        el.dataset.id = c.id;
+        el.style.top = top + "px";
+        el.style.height = height + "px";
+        el.style.setProperty("--bg", p.bg);
+        el.style.setProperty("--bd", p.bd);
+        el.style.setProperty("--tx", p.tx);
+        el.title = titleOf(c) + "\n" + dayList(c.days) + " · " + fmtRange(c.start, c.end)
+                 + (c.room ? "\n" + c.room : "") + (c.instructor ? "\n" + c.instructor : "");
+        el.innerHTML =
+          '<button class="x" type="button" aria-label="Remove ' + esc(titleOf(c)) + '">✕</button>' +
+          '<div class="code">' + esc(codeOf(c) || "CLASS") + '</div>' +
+          '<div class="nm">' + esc(c.name) + '</div>' +
+          '<div class="tm">' + fmtRange(c.start, c.end) + '</div>';
+        col.appendChild(el);
+      }
+    }
+  }
+
+  function renderList(){
+    const ul = $("#clist");
+    ul.innerHTML = "";
+    const sorted = courses.slice().sort((a,b) => {
+      const ka = codeOf(a) || a.name, kb = codeOf(b) || b.name;
+      return ka.localeCompare(kb) || a.start - b.start;
+    });
+
+    if(!sorted.length){
+      const li = document.createElement("li");
+      li.className = "cempty";
+      li.textContent = "No classes yet. Add one above and it appears on the grid.";
+      ul.appendChild(li);
+    }
+
+    for(const c of sorted){
+      const p = PALETTE[c.color % PALETTE.length];
+      const li = document.createElement("li");
+      li.className = "crow";
+      li.dataset.id = c.id;
+      const detail = dayList(c.days) + " · " + fmtRange(c.start, c.end) + (c.room ? " · " + c.room : "");
+      li.innerHTML =
+        '<span class="dot" style="background:' + p.solid + '"></span>' +
+        '<div>' +
+          '<div class="c1"><b>' + esc(codeOf(c) || "—") + '</b>' + esc(c.name) + '</div>' +
+          '<div class="c2">' + esc(detail) + '</div>' +
+        '</div>' +
+        '<button class="crm" type="button" aria-label="Remove ' + esc(titleOf(c)) + '">✕</button>';
+      ul.appendChild(li);
+    }
+
+    const n = courses.length;
+    $("#listCount").textContent = n + (n === 1 ? " class" : " classes");
+  }
+
+  function renderSummary(){
+    if(!courses.length){ $("#summary").innerHTML = "Nothing scheduled"; return; }
+    const mins = courses.reduce((s,c) => s + (c.end - c.start) * c.days.length, 0);
+    const codes = new Set(courses.map(keyOf));
+    $("#summary").innerHTML =
+      "<b>" + codes.size + "</b> course" + (codes.size === 1 ? "" : "s") +
+      " · " + fmtDur(mins / 60) + " / week";
+  }
+
+  /* ================= form ================= */
+  const form = $("#addForm");
+  const clashBox = $("#clash");
+  const formMsg = $("#formMsg");
+  const addBtn = $("#addBtn");
+
+  function readForm(){
+    const days = $$("#dayPick input:checked").map(i => Number(i.value));
+    return {
+      name: $("#f-name").value.trim(),
+      prefix: $("#f-prefix").value.trim().toUpperCase(),
+      number: $("#f-number").value.trim(),
+      instructor: $("#f-instructor").value.trim(),
+      room: $("#f-room").value.trim(),
+      days: days,
+      start: t2m($("#f-start").value),
+      end: t2m($("#f-end").value)
+    };
+  }
+
+  function basicProblem(c){
+    if(!c.name) return "Give the class a name first.";
+    if(!c.days.length) return "Pick at least one day.";
+    if(c.start == null || c.end == null) return "Set a start and an end time.";
+    if(c.end <= c.start) return "The end time must be after the start time.";
+    return null;
+  }
+
+  function paintClash(list){
+    if(!list.length){ clashBox.hidden = true; clashBox.innerHTML = ""; return; }
+    const items = list.map(x =>
+      "<li>" +
+        "<b>" + esc(titleOf(x.course)) + "</b>" +
+        "<em>" + esc(dayList(x.days)) + " · overlaps " + fmtRange(x.from, x.to) + "</em>" +
+      "</li>"
+    ).join("");
+    clashBox.innerHTML =
+      '<div class="clash-head">' +
+        '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+          '<path d="M12 3.5 2.8 20h18.4L12 3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>' +
+          '<path d="M12 9.5v4.8M12 17.1v.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>' +
+        '</svg>' +
+        '<span>Can&rsquo;t add — this class clashes with your schedule</span>' +
+      '</div>' +
+      "<ul>" + items + "</ul>";
+    clashBox.hidden = false;
+  }
+
+  function liveCheck(){
+    formMsg.hidden = true;
+    const c = readForm();
+    const probe = basicProblem(c);
+
+    // highlight nothing while the form is still incomplete or invalid
+    if(probe){
+      paintClash([]);
+      markConflicts([]);
+      addBtn.disabled = false;
+      addBtn.textContent = "Add to week";
+      return [];
+    }
+
+    const conflicts = findConflicts(c, courses);
+    paintClash(conflicts);
+    markConflicts(conflicts);
+    addBtn.disabled = conflicts.length > 0;
+    addBtn.textContent = conflicts.length ? "Clashes — can\u2019t add" : "Add to week";
+    return conflicts;
+  }
+
+  function markConflicts(conflicts){
+    $$(".ev.is-conflict").forEach(el => el.classList.remove("is-conflict"));
+    for(const x of conflicts){
+      for(const d of x.days){
+        const col = $('.dcol[data-day="' + d + '"]');
+        if(!col) continue;
+        const ev = $('.ev[data-id="' + x.course.id + '"]', col);
+        if(ev) ev.classList.add("is-conflict");
+      }
+    }
+  }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    const c = readForm();
+    const problem = basicProblem(c);
+
+    if(problem){
+      formMsg.textContent = problem;
+      formMsg.hidden = false;
+      return;
+    }
+
+    // hard block, enforced here as well as on the button
+    const conflicts = findConflicts(c, courses);
+    if(conflicts.length){
+      paintClash(conflicts);
+      markConflicts(conflicts);
+      addBtn.disabled = true;
+      addBtn.textContent = "Clashes — can\u2019t add";
+      return;
+    }
+
+    const same = courses.find(x => keyOf(x) === keyOf(c));
+    const used = new Set(courses.map(x => x.color));
+    let color = same ? same.color : 0;
+    if(!same){
+      color = 0;
+      while(used.has(color) && color < PALETTE.length) color++;
+      if(color >= PALETTE.length) color = courses.length % PALETTE.length;
+    }
+
+    const course = {
+      id: "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      name: c.name,
+      prefix: c.prefix,
+      number: c.number,
+      instructor: c.instructor,
+      room: c.room,
+      days: c.days.slice().sort((a,b)=>a-b),
+      start: c.start,
+      end: c.end,
+      color: color
+    };
+    courses.push(course);
+    save();
+
+    $("#f-name").value = "";
+    $("#f-prefix").value = "";
+    $("#f-number").value = "";
+    $("#f-instructor").value = "";
+    $("#f-room").value = "";
+    paintClash([]);
+    addBtn.disabled = false;
+    addBtn.textContent = "Add to week";
+
+    render();
+    $("#f-name").focus();
+    toast("Added " + titleOf(course) + " · " + dayList(course.days));
+  });
+
+  ["#f-name","#f-prefix","#f-number","#f-instructor","#f-room","#f-start","#f-end"].forEach(sel => {
+    $(sel).addEventListener("input", liveCheck);
+    $(sel).addEventListener("change", liveCheck);
+  });
+  $("#dayPick").addEventListener("change", liveCheck);
+
+  /* ================= remove / undo ================= */
+  function removeCourse(id, silent){
+    const i = courses.findIndex(c => c.id === id);
+    if(i < 0) return;
+    const removed = courses[i];
+    courses.splice(i, 1);
+    save();
+    render();
+    liveCheck();
+    if(silent) return;
+    pendingUndo = { course: removed, index: i };
+    toast("Removed " + titleOf(removed) +
+      '<button type="button" id="undoBtn">Undo</button>');
+    const b = $("#undoBtn");
+    if(b) b.addEventListener("click", function(){
+      const p = pendingUndo;
+      if(!p) return;
+      courses.splice(Math.min(p.index, courses.length), 0, p.course);
+      pendingUndo = null;
+      save(); render(); liveCheck(); hideToast();
+      toast("Restored " + titleOf(p.course));
+    });
+  }
+
+  $("#clist").addEventListener("click", function(e){
+    const b = e.target.closest(".crm");
+    if(!b) return;
+    const id = b.closest(".crow").dataset.id;
+    removeCourse(id);
+  });
+
+  grid.addEventListener("click", function(e){
+    const x = e.target.closest(".ev .x");
+    if(x){
+      const id = x.closest(".ev").dataset.id;
+      removeCourse(id);
+      return;
+    }
+    if(e.target.closest(".ev")) return;
+
+    // click an empty slot -> prefill the form for that day + time
+    const col = e.target.closest(".dcol");
+    if(!col) return;
+    const day = Number(col.dataset.day);
+    const rect = col.getBoundingClientRect();
+    const y = e.clientY - rect.top;
+    let mins = START_H * 60 + Math.floor((y / HOUR) * 60 / 30) * 30;
+    mins = Math.max(START_H * 60, Math.min(mins, (END_H - 2) * 60));
+
+    $$("#dayPick input").forEach(i => { i.checked = Number(i.value) === day; });
+    $("#f-start").value = m2t(mins);
+    $("#f-end").value = m2t(Math.min(mins + 75, END_H * 60));
+    liveCheck();
+    $("#f-name").focus();
+    scrollToRail();
+  });
+
+  function scrollToRail(){
+    if(window.scrollY > 8) return;
+    const rail = $("#addForm");
+    if(rail.getBoundingClientRect().top < 0) rail.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+
+  // hovering a list row highlights its blocks on the grid
+  $("#clist").addEventListener("mouseover", function(e){
+    const row = e.target.closest(".crow");
+    if(!row) return;
+    $$('.ev[data-id="' + row.dataset.id + '"]').forEach(el => el.classList.add("hot"));
+  });
+  $("#clist").addEventListener("mouseout", function(e){
+    const row = e.target.closest(".crow");
+    if(!row) return;
+    $$('.ev[data-id="' + row.dataset.id + '"]').forEach(el => el.classList.remove("hot"));
+  });
+
+  /* ================= clear all ================= */
+  const clearBtn = $("#clearBtn");
+  let armTimer = null;
+  clearBtn.addEventListener("click", function(){
+    if(!courses.length){ toast("Nothing to clear"); return; }
+    if(!clearBtn.classList.contains("armed")){
+      clearBtn.classList.add("armed");
+      clearBtn.textContent = "Click again to clear";
+      armTimer = setTimeout(function(){
+        clearBtn.classList.remove("armed");
+        clearBtn.textContent = "Clear all";
+      }, 3500);
+      return;
+    }
+    clearTimeout(armTimer);
+    clearBtn.classList.remove("armed");
+    clearBtn.textContent = "Clear all";
+    const snapshot = courses.slice();
+    courses = [];
+    save(); render(); liveCheck();
+    pendingUndo = { all: snapshot };
+    toast("Cleared " + snapshot.length + " class" + (snapshot.length === 1 ? "" : "es") +
+      '<button type="button" id="undoBtn">Undo</button>');
+    const b = $("#undoBtn");
+    if(b) b.addEventListener("click", function(){
+      courses = pendingUndo.all.slice();
+      pendingUndo = null;
+      save(); render(); liveCheck(); hideToast();
+      toast("Restored your week");
+    });
+  });
+
+  /* ================= toast ================= */
+  function toast(html){
+    const el = $("#toast");
+    el.innerHTML = html;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, 6000);
+  }
+  function hideToast(){ $("#toast").classList.remove("show"); }
+
+  /* ================= term field ================= */
+  const term = $("#term");
+  try{
+    const t = localStorage.getItem("aus.term");
+    if(t) term.value = t;
+  }catch(e){}
+  term.addEventListener("input", function(){
+    try{ localStorage.setItem("aus.term", term.value.trim()); }catch(e){}
+  });
+
+  /* ================= boot ================= */
+  buildGrid();
+  render();
+  liveCheck();
+  $("#f-name").focus();
+})();
+</script>
+</body>
+</html>

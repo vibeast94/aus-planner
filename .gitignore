@@ -1,0 +1,18 @@
+# secrets — never commit
+alerts_config.json
+alerts.json
+alerts.log
+server.log
+*.key
+*.pem
+
+# local junk
+__pycache__/
+.venv/
+a1.json
+a2.json
+api1.json
+api2.json
+refresh_out.json
+plan_current.json
+progress_*.txt

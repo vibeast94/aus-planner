@@ -1,0 +1,109 @@
+Year 1 Fall        OK     5 courses, 0 unchecked
+Year 1 Spring      OK     7 courses, 0 unchecked
+Summer after Y1    OK     3 courses, 1 unchecked
+Year 2 Fall        OK     6 courses, 0 unchecked
+Year 2 Spring      OK     6 courses, 0 unchecked
+Summer after Y2    OK     1 courses, 0 unchecked
+Year 3 Fall        OK     7 courses, 0 unchecked
+Year 3 Spring      OK     7 courses, 4 unchecked# Timetable clash check
+
+Source: AUS Banner class search — Fall 2025, Spring 2026, Summer I/II 2025,
+Fall 2026, Spring 2027, Summer I/II 2026.
+
+## Year 1 Fall — 5 courses
+
+A clash-free combination exists. One example:
+
+| Course | Section | Days and times |
+|---|---|---|
+| NGN 112 | Fall 25 §01 | Mon 14:00-15:15, Wed 14:00-15:15 |
+| WRI 101 | Fall 25 §01 | Mon 08:00-09:15, Wed 08:00-09:15 |
+| MTH 104 | Fall 25 §01 | Tue 09:30-10:45, Thu 09:30-10:45 |
+| NGN 211 | Fall 25 §01 | Tue 08:00-09:15, Thu 08:00-09:15 |
+| ARA 101 | Fall 25 §01A | Tue 12:30-13:45, Thu 12:30-13:45 |
+
+## Year 1 Spring — 7 courses
+
+A clash-free combination exists. One example:
+
+| Course | Section | Days and times |
+|---|---|---|
+| PHY 102 | Spr 26 §03 | Tue 09:30-10:45, Thu 09:30-10:45 |
+| PHY 102L | Spr 26 §01 | Mon 14:00-16:50 |
+| WRI 102 | Spr 26 §01 | Mon 08:00-09:15, Wed 08:00-09:15 |
+| NGN 110 | Spr 26 §01 | Mon 12:30-13:45 |
+| MTH 205 | Spr 26 §01 | Tue 12:30-13:45, Thu 12:30-13:45 |
+| MTH 213 | Spr 26 §01 | Tue 14:00-15:15, Thu 14:00-15:15 |
+| CMP 120 | Spr 26 §01 | Mon 11:00-12:15, Wed 11:00-12:15 |
+
+## Summer after Y1 — 3 courses
+
+A clash-free combination exists. One example:
+
+| Course | Section | Days and times |
+|---|---|---|
+| ELE 211 | Su I 25 §02 | Mon 11:30-12:30, Tue 11:30-12:30, Wed 11:30-12:30, Thu 11:30-12:30 |
+| CMP 220 | Su I 25 §01 | Mon 09:45-11:15, Tue 09:45-11:15, Wed 09:45-11:15, Thu 09:45-11:15 |
+
+No section in any sampled term, so not checked: ARC 39304
+
+## Year 2 Fall — 6 courses
+
+A clash-free combination exists. One example:
+
+| Course | Section | Days and times |
+|---|---|---|
+| ENG 204 | Fall 25 §01 | Mon 08:00-09:15, Wed 08:00-09:15 |
+| ARA 102 | Fall 25 §04E | Tue 15:30-16:45, Thu 15:30-16:45 |
+| ARA 105 | Fall 25 §01 | Mon 14:00-15:15, Wed 14:00-15:15 |
+| CMP 305 | Fall 25 §02 | Mon 09:30-10:45, Wed 09:30-10:45 |
+| ELE 241 | Fall 25 §01 | Tue 12:30-13:45, Thu 12:30-13:45 |
+| COE 221 | Fall 25 §01 | Mon 12:30-13:45, Wed 12:30-13:45 |
+
+## Year 2 Spring — 6 courses
+
+A clash-free combination exists. One example:
+
+| Course | Section | Days and times |
+|---|---|---|
+| COE 371 | Spr 26 §01 | Tue 08:00-09:15, Thu 08:00-09:15 |
+| ELE 340 | Spr 26 §02 | Tue 11:00-12:15, Thu 11:00-12:15 |
+| IEN 301 | Spr 26 §03 | Mon 12:30-13:45, Wed 12:30-13:45 |
+| ELE 320 | Spr 26 §01 | Tue 09:30-10:45, Thu 09:30-10:45 |
+| COE 241 | Spr 26 §01 | Mon 09:30-10:45, Wed 09:30-10:45 |
+| MTH 221 | Spr 26 §03 | Mon 11:00-12:15, Wed 11:00-12:15 |
+
+## Summer after Y2 — 1 courses
+
+A clash-free combination exists. One example:
+
+| Course | Section | Days and times |
+|---|---|---|
+| NGN 397 | Su I 26 §01 | no fixed meeting time |
+
+## Year 3 Fall — 7 courses
+
+A clash-free combination exists. One example:
+
+| Course | Section | Days and times |
+|---|---|---|
+| COE 375 | Fall 26 §01 | Tue 09:30-10:45, Thu 09:30-10:45 |
+| COE 341 | Fall 25 §01 | Mon 12:30-13:45, Wed 12:30-13:45 |
+| COE 490 | Fall 25 §01 | Wed 18:00-20:50 |
+| COE 424 | Fall 25 §02 | Tue 11:00-12:15, Thu 11:00-12:15 |
+| ARA 103 | Fall 25 §01 | Mon 09:30-10:45, Wed 09:30-10:45 |
+| CMP 310 | Fall 25 §01 | Mon 08:00-09:15, Wed 08:00-09:15 |
+| COE 421L | Fall 25 §01 | Mon 14:00-16:50 |
+
+## Year 3 Spring — 7 courses
+
+A clash-free combination exists. One example:
+
+| Course | Section | Days and times |
+|---|---|---|
+| COE 491 | Spr 26 §01 | Mon 18:00-19:50, Thu 20:00-23:50 |
+| COE 411 | Spr 26 §01 | Mon 09:30-10:45, Wed 09:30-10:45 |
+| ELE 241L | Spr 26 §01 | Mon 14:00-16:50 |
+
+No section in any sampled term, so not checked: COE 312, COE 457, IDS 29402, COE 414
+
