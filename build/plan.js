@@ -126,14 +126,15 @@
     return t;
   }
   function freshState(){
-    const plans = {}, transfers = {}, minors = {}, concs = {}, notes = {};
+    const plans = {}, transfers = {}, minors = {}, concs = {}, notes = {}, autoMinor = {}, retakes = {};
     for(const id in DEGREES){
       plans[id] = freshTerms(DEGREES[id]); transfers[id] = []; minors[id] = null; concs[id] = null; notes[id] = {};
+      autoMinor[id] = null; retakes[id] = {};
     }
     const gerAny = {};
     for(const id in DEGREES) gerAny[id] = {};
     return {v:7, degree:Object.keys(DEGREES)[0], plans:plans, transfers:transfers, minors:minors, concs:concs,
-            notes:notes, showSummer:false, gerAny:gerAny};
+            notes:notes, autoMinor:autoMinor, retakes:retakes, showSummer:false, gerAny:gerAny};
   }
   function loadState(){
     try{
@@ -184,6 +185,15 @@
         const cknown = DEGREES[id].concs || {};
         concs[id] = (cid && cknown[cid]) ? cid : null;
       }
+      const autoMinor = {}; const retakes = {};
+      for(const id in DEGREES){
+        const rec = d.autoMinor && d.autoMinor[id];
+        const codes = rec && Array.isArray(rec.codes) ? rec.codes : [];
+        retakes[id] = (d.retakes && d.retakes[id]) || {};
+        autoMinor[id] = (rec && rec.id && minors[id] === rec.id)
+          ? {id:rec.id, codes:codes.filter(c => typeof c === "string" && (CAT[c] || INDEX[c]))}
+          : null;
+      }
       const notes = {};
       for(const id in DEGREES){
         const src2 = (d.notes && d.notes[id]) || {};
@@ -201,8 +211,18 @@
         gerAny[id] = out;
       }
       return {v:7, degree:degree, plans:plans, transfers:transfers, minors:minors, concs:concs, notes:notes,
-              showSummer:!!d.showSummer, gerAny:gerAny};
-    }catch(e){ return freshState(); }
+              autoMinor:autoMinor, retakes:retakes, showSummer:!!d.showSummer, gerAny:gerAny};
+    }catch(e){
+      // never silently throw a saved plan away: keep the raw text so it can be recovered
+      let raw = null;
+      try{ raw = localStorage.getItem(KEY); }catch(e2){}
+      if(raw){
+        try{ localStorage.setItem(KEY + ".corrupt", raw); }catch(e3){}
+        try{ localStorage.setItem(KEY + ".corrupt.at", new Date().toISOString()); }catch(e3){}
+        window.__planRestoreFailed = true;
+      }
+      return freshState();
+    }
   }
   const STATE = loadState();
   DEG = DEGREES[STATE.degree];
@@ -210,7 +230,8 @@
     get terms(){ return STATE.plans[STATE.degree]; },
     get transfers(){ return STATE.transfers[STATE.degree]; },
     get notes(){ return STATE.notes[STATE.degree] || (STATE.notes[STATE.degree] = {}); },
-    get gerAny(){ return STATE.gerAny[STATE.degree] || (STATE.gerAny[STATE.degree] = {}); }
+    get gerAny(){ return STATE.gerAny[STATE.degree] || (STATE.gerAny[STATE.degree] = {}); },
+    get retakes(){ return STATE.retakes[STATE.degree] || (STATE.retakes[STATE.degree] = {}); }
   };
   function noteOf(code){ return S.notes[canon(code)] || ""; }
   function saveNote(code, text){
@@ -225,7 +246,7 @@
     try{
       localStorage.setItem(KEY, JSON.stringify({v:6, degree:STATE.degree, plans:STATE.plans,
         transfers:STATE.transfers, minors:STATE.minors, concs:STATE.concs, notes:STATE.notes,
-        showSummer:!!STATE.showSummer, gerAny:STATE.gerAny}));
+        autoMinor:STATE.autoMinor, retakes:STATE.retakes, showSummer:!!STATE.showSummer, gerAny:STATE.gerAny}));
     }
     catch(e){ /* private mode: session only */ }
   }
@@ -298,7 +319,9 @@
         });
       }
       const cr = creditsOf(t.id);
-      if(cr > MAX_CH) out.push({term:t.id, code:null, lvl:"error", msg:cr + " credit hours — over the " + MAX_CH + " ch semester cap"});
+      // each term has its own cap: summer is 9 ch, a normal semester 19
+      const cap = t.cap || (t.season === "Summer" ? 9 : MAX_CH);
+      if(cr > cap) out.push({term:t.id, code:null, lvl:"error", msg:cr + " credit hours — over the " + cap + " ch cap"});
       else if(cr > 0 && cr < 12 && !anyGhosts && t.season !== "Summer")
         out.push({term:t.id, code:null, lvl:"info", msg:cr + " credit hours — under the 12 ch full-time minimum"});
     }
@@ -375,7 +398,16 @@
 
   /* ---------------- minors ---------------- */
   const MINORS = DATA.minors || {};
-  const minorNow = () => MINORS[STATE.minors[STATE.degree]] || null;
+  // A stored minor is normally an id string, but an older build could leave the
+  // whole record ({id:"acm"}) behind, and a plan saved against a catalogue that
+  // has since dropped a minor can carry an id this build cannot resolve. Read
+  // the entry defensively so the picker can always offer a remove control.
+  const minorIdOf = v => (typeof v === "string") ? v
+                    : (v && typeof v.id === "string") ? v.id : null;
+  const minorById = v => { const id = minorIdOf(v); return (id && MINORS[id]) || null; };
+  const minorIdNow = () => minorIdOf(STATE.minors[STATE.degree]);
+  const minorRawNow = () => STATE.minors[STATE.degree] || null;
+  const minorNow = () => minorById(STATE.minors[STATE.degree]);
 
   // Catalogue rule: courses used for a minor do NOT double count against core,
   // major or general-education requirements - but free electives DO. So the net
@@ -387,13 +419,35 @@
     for(const c of minorCountingSet()) covered += crOf(c);
     return Math.min(covered, m.total);
   }
-  const minorNet = () => { const m = minorNow(); return m ? Math.max(0, m.total - minorCovered(m)) : 0; };
+  // A minor only grows the degree target when its own courses can actually be
+  // scheduled. If not one of them has a legal term the card says so and the
+  // total stays at the plain degree value - 0/130, never a phantom 0/145.
+  const minorNet = () => {
+    const m = minorNow();
+    if(!m) return 0;
+    if(minorDeferred(m)) return 0;
+    return Math.max(0, m.total - minorCovered(m));
+  };
   // Only free-elective credit may double count. A core or major course that happens
   // to sit on a minor list does NOT satisfy the minor (catalogue, p. 99).
   const countsForMinor = c => {
     const pos = placements();
     return pos.has(c) && bucketOf(c) === "free";
   };
+
+  // Auto-placement may only use a term where the course actually runs and where
+  // every prerequisite is already met in an earlier semester (a corequisite may
+  // sit alongside it). Otherwise the slot is left unfilled.
+  function legalIn(code, term, pos){
+    if(offeredIn(code, term.id) === false) return false;
+    const idx = termIndexOf(term.id);
+    const rec = recOf(code);
+    for(const [kind, group] of (rec.r || [])){
+      const ok = group.some(c => pos.has(c) && (kind === "co" ? pos.get(c) <= idx : pos.get(c) < idx));
+      if(!ok) return false;
+    }
+    return true;
+  }
 
   function minorSlotsPlan(){
     const m = minorNow();
@@ -425,20 +479,25 @@
 
     const terms = DEG.terms.filter(t => t.id !== "sum");
     const room = {}, used = {};
-    for(const t of terms) room[t.id] = 17 - (S.terms[t.id] || []).reduce((s2, c) => s2 + crOf(c), 0);
-    return out.map(slot => {
-      let cands = terms.filter(t => room[t.id] >= 3);
-      if(slot.pick && slot.pick.length === 1){
-        const only = slot.pick[0];
-        const seasonal = cands.filter(t => offeredIn(only, t.id) !== false);
-        if(seasonal.length) cands = seasonal;
-      }
-      cands.sort((a, b) => ((used[a.id] || 0) - (used[b.id] || 0)) || (room[b.id] - room[a.id]));
-      const t = cands[0] || terms[terms.length - 1];
+    for(const t of terms) room[t.id] = Math.min(17, t.cap || MAX_CH) - (S.terms[t.id] || []).reduce((s2, c) => s2 + crOf(c), 0);
+    const placed = [];
+    for(const slot of out){
+      const probes = slot.code ? [slot.code]
+                  : slot.pick ? slot.pick
+                  : (m.elec || []).filter(c => !pos.has(c));
+      const cands = terms.filter(t => room[t.id] >= 3 &&
+        (!probes.length || probes.some(c => legalIn(c, t, pos))));
+      cands.sort((a, b) => ((a.season === "Summer") - (b.season === "Summer")) ||
+        ((used[a.id] || 0) - (used[b.id] || 0)) || (room[b.id] - room[a.id]));
+      const t = cands[0];
+      if(!t) continue;                         // no legal term: leave the slot unfilled
       room[t.id] -= 3;
       used[t.id] = (used[t.id] || 0) + 1;
-      return Object.assign({term:t.id}, slot);
-    });
+      const code = slot.code || (slot.pick && slot.pick.length === 1 ? slot.pick[0] : null);
+      if(code && !pos.has(code)) pos.set(code, termIndexOf(t.id));
+      placed.push(Object.assign({term:t.id}, slot));
+    }
+    return placed;
   }
 
   // courses that appear on both the major-elective lists and the minor lists:
@@ -466,6 +525,22 @@
     // only the courses that actually earn minor credit (the 9 ch cap applies)
     const counted = minorCountingSet();
     const electiveRows = (m.elec || []).filter(c => counted.has(c));
+    const stuck = minorUnplaceable(m);          // required courses no term can take
+    const netNow = minorNet();
+    const deferred = minorDeferred(m);
+    const warn = stuck.length
+      ? '<div class="mn-warn"><b>' + (stuck.length === 1
+            ? "A required minor course has no legal term"
+            : stuck.length + " required minor courses have no legal term") + '</b>' +
+          '<span>' + stuck.map(esc).join(", ") + ' — no semester both offers ' +
+          (stuck.length === 1 ? "it" : "them") + ' and already has the prerequisite in an earlier term. ' +
+          (deferred ? 'Until ' + (stuck.length === 1 ? "it is" : "they are") +
+            ' on the plan the minor does not raise the ' + DEG.total + '-ch degree total. ' : '') +
+          'Place ' + (stuck.length === 1 ? "it" : "them") +
+          ' yourself once the prerequisite is in an earlier semester, or try the automatic placement again.</span>' +
+          '<button class="linkbtn" type="button" data-minorplace="1">Try placing ' +
+          (stuck.length === 1 ? "it" : "them") + ' again</button></div>'
+      : "";
     return '<section class="reqcard">' +
       '<div class="rc-head"><h3>Minor · ' + esc(m.name) + '</h3><span>' + m.total + ' ch · ' + esc(m.dept) + '</span></div>' +
       '<div class="rc-bar"><i style="width:' + Math.min(100, (reqPlaced.reduce((s2,c)=>s2+crOf(c),0) + electiveRows.reduce((s2,c)=>s2+crOf(c),0)) / m.total * 100) + '%"></i></div>' +
@@ -478,9 +553,13 @@
           '<span class="tag' + (electiveRows.reduce((s2,c)=>s2+crOf(c),0) >= (m.elecTotal || 0) ? " done" : " miss") + '">' +
           electiveRows.reduce((s2,c)=>s2+crOf(c),0) + ' / ' + (m.elecTotal || 0) + ' ch</span></div>' +
         reqRows(reqPlaced.concat(electiveRows), pos) +
+        warn +
         minorOverlap(m) +
       '</div>' +
-      '<p class="rc-note">Minor courses cannot also count as core, major or GER credit; free electives can. This minor adds ' + minorNet() + ' ch on top of the major.' +
+      '<p class="rc-note">Minor courses cannot also count as core, major or GER credit; free electives can. ' +
+        (netNow ? 'This minor adds ' + netNow + ' ch on top of the major.'
+                : deferred ? 'This minor is not counted in the degree total yet — its required courses are not on the plan.'
+                           : 'This minor adds 0 ch on top of the major — your free electives already cover it.') +
         (minorSurplus().length
           ? ' <b>' + minorSurplus().length + ' placed course' + (minorSurplus().length > 1 ? "s" : "") + ' (' +
             minorSurplus().join(", ") + ') ' + (minorSurplus().length > 1 ? "are" : "is") +
@@ -489,27 +568,125 @@
       '</section>';
   }
 
-  function autoPlaceMinorSingles(){
-    const m = minorNow();
-    if(!m) return;
+  // The minor's named courses ("MTH 343, MTH 351" or a 4-of-5 group) and where
+  // they could legally go. Pure: it works on a copy of the placement map, so the
+  // card can ask "is any of this schedulable?" without touching the plan.
+  function minorSingles(m){
     const singles = [];
     if(m.req && (m.reqPick || 1) >= m.req.length) singles.push.apply(singles, m.req);
     if(m.req2 && (m.req2Pick || 1) >= m.req2.length) singles.push.apply(singles, m.req2);
-    if(!singles.length) return;
-    const pos = placements();
-    const terms = DEG.terms.filter(t => t.id !== "sum");
+    return singles;
+  }
+  function minorSinglesPlan(m){
+    m = m || minorNow();
+    const singles = m ? minorSingles(m) : [];
+    const planned = [];
+    if(!singles.length) return {singles:singles, planned:planned};
+    const pos = new Map(placements());
+    // a normal semester is preferred; summer stays available as a fallback
+    const terms = DEG.terms.filter(t => t.id !== "sum")
+      .sort((a, b) => (a.season === "Summer") - (b.season === "Summer"));
+    const extra = {};        // credit this dry run has already put in each term
     for(const c of singles){
       if(pos.has(c)) continue;
-      let done = false;
       for(const t of terms){
-        const used = (S.terms[t.id] || []).reduce((s2, x) => s2 + crOf(x), 0);
-        if(used + crOf(c) <= 17){ S.terms[t.id].push(c); done = true; break; }
+        const cap = Math.min(17, t.cap || MAX_CH);
+        const used = (S.terms[t.id] || []).reduce((s2, x) => s2 + crOf(x), 0) + (extra[t.id] || 0);
+        if(used + crOf(c) > cap) continue;
+        if(!legalIn(c, t, pos)) continue;
+        planned.push({code:c, term:t.id});
+        extra[t.id] = (extra[t.id] || 0) + crOf(c);
+        pos.set(c, termIndexOf(t.id));
+        break;
       }
-      if(!done) S.terms[terms[terms.length - 1].id].push(c);
+      // no legal term: leave the course out rather than break a prerequisite
     }
+    return {singles:singles, planned:planned};
+  }
+  const minorAnyPlaced = m => minorSingles(m || minorNow()).some(c => placements().has(c));
+  // "Deferred": the minor has named courses and not one of them could be put on
+  // the plan. Only then does the degree total drop back to the plain value, and
+  // the card explains it - a minor fully covered by free electives is not deferred.
+  const minorDeferred = m => !!m && minorUnplaceable(m).length > 0 && !minorAnyPlaced(m);
+  // Named courses the minor still needs that no term can legally take. The minor
+  // card turns this into a visible warning; minorNet() uses it to keep the
+  // degree total honest when none of them could be scheduled at all.
+  function minorUnplaceable(m){
+    if(!m) return [];
+    const plan = minorSinglesPlan(m);
+    const willPlace = new Set(plan.planned.map(p => p.code));
+    const pos = placements();
+    return plan.singles.filter(c => !willPlace.has(c) && !pos.has(c));
   }
 
+  function autoPlaceMinorSingles(){
+    const m = minorNow();
+    if(!m) return 0;
+    const planned = minorSinglesPlan(m).planned;
+    if(!planned.length) return 0;
+    for(const p of planned) S.terms[p.term].push(p.code);
+    const rec = STATE.autoMinor[STATE.degree];
+    const codes = (rec && rec.id === m.id) ? rec.codes.slice() : [];
+    for(const p of planned) if(codes.indexOf(p.code) < 0) codes.push(p.code);
+    STATE.autoMinor[STATE.degree] = {id:m.id, codes:codes};
+    return planned.length;
+  }
+
+  // Courses that are required by the degree in some form. A minor must never
+  // take one of these off the plan, whichever removal path is used.
+  function degreeCourseSet(){
+    const out = new Set([].concat(
+      DEG.core || [], DEG.ien || [], DEG.gerFixed || [],
+      DEG.mje.core || [], DEG.mje.breadth || []));
+    for(const g of (DEG.mje.groups || [])){
+      for(const c of (g.core || [])) out.add(c);
+      for(const c of (g.breadth || [])) out.add(c);
+    }
+    for(const a in AREAS) for(const c of (AREAS[a] || [])) out.add(c);
+    for(const c in S.gerAny) out.add(c);
+    return out;
+  }
+  // A minor applied by an earlier build has no autoMinor record, so there is no
+  // list of what was placed for it. Fall back to the courses that can only be
+  // there because of the minor: named in req/req2, required by nothing else in
+  // the degree, and no more than the requirement asks for. Under-remove rather
+  // than take a course the user put there by hand.
+  function minorOwnPlaced(m){
+    if(!m) return [];
+    const pos = placements(), keep = degreeCourseSet(), out = [];
+    const take = (list, n) => {
+      let left = n || 1;
+      for(const c of (list || [])){
+        if(left <= 0) break;
+        if(out.indexOf(c) > -1 || keep.has(c)) continue;
+        if(!pos.has(c) || pos.get(c) < 0) continue;      // not on the plan, or transferred
+        out.push(c); left--;
+      }
+    };
+    take(m.req, m.reqPick || 1);
+    take(m.req2, m.req2Pick || 1);
+    return out;
+  }
+
+  // Only courses the minor is responsible for leave with it: the codes this
+  // module auto-placed for it, or - for a legacy state - its unambiguously
+  // minor-only courses. Hand-placed courses outside the minor's lists stay.
+  function dropAutoMinor(m){
+    m = m || minorNow();
+    const rec = STATE.autoMinor[STATE.degree];
+    const codes = (rec && Array.isArray(rec.codes) && rec.codes.length)
+      ? rec.codes.slice()
+      : minorOwnPlaced(m);
+    const keep = degreeCourseSet();
+    for(const c of codes){
+      if(keep.has(c)) continue;
+      for(const t of DEG.terms) S.terms[t.id] = (S.terms[t.id] || []).filter(x => x !== c);
+    }
+    STATE.autoMinor[STATE.degree] = null;
+  }
   function setMinor(id){
+    const prev = STATE.minors[STATE.degree] || null;
+    if((id || null) !== (prev || null)) dropAutoMinor(minorById(prev));
     STATE.minors[STATE.degree] = id || null;
     if(id) autoPlaceMinorSingles();
     save(); render();
@@ -517,15 +694,22 @@
     closeDrawer();
     closeModal();
     const m = minorNow();
-    toast(m ? "Minor added · " + m.name : "Minor removed");
+    const stuck = m ? minorUnplaceable(m) : [];
+    toast(m ? ("Minor added · " + m.name + (stuck.length
+              ? " — " + stuck.join(", ") + (stuck.length > 1 ? " need" : " needs") + " a manual term" : ""))
+            : "Minor removed");
   }
 
   function openMinorPicker(){
     const cur = minorNow();
+    const curId = minorIdNow();
+    // the raw stored value, not the resolved catalogue object: a minor this
+    // build cannot name must still be removable from here
+    const onPlan = minorRawNow();
     const rows = Object.values(MINORS).map(m => {
       const covered = minorCovered(m);
       const net = Math.max(0, m.total - covered);
-      const on = cur && cur.id === m.id;
+      const on = !!curId && curId === m.id;
       return '<button class="minor-row' + (on ? " is-on" : "") + '" type="button" data-minor="' + m.id + '">' +
         '<span class="mr-top"><b>' + esc(m.name) + '</b><span class="mr-ch">' + m.total + ' ch</span></span>' +
         '<span class="mr-mid">' + esc(m.why) + '</span>' +
@@ -539,8 +723,9 @@
         '<button class="m-x" type="button" data-mclose="1" aria-label="Close">✕</button></div>' +
       '<div class="m-body"><p class="m-note">A minor costs its full credit value unless you already spend free electives inside its course lists — ' +
         'minor courses never double count against core, major or GER requirements.</p>' + rows +
-        (cur ? '<button class="minor-row clear" type="button" data-minor=""><span class="mr-top"><b>Remove the minor</b></span>' +
-          '<span class="mr-bot">Back to the plain ' + esc(DEG.short) + ' plan</span></button>' : "") +
+        (onPlan ? '<button class="minor-row clear" type="button" data-minor=""><span class="mr-top"><b>Remove the minor</b></span>' +
+          '<span class="mr-bot">' + (cur ? 'Back to the plain ' + esc(DEG.short) + ' plan'
+            : 'Clear the minor this plan still has on file') + '</span></button>' : "") +
       '</div>';
     $("#modal").classList.add("show");
     $("#modal").setAttribute("aria-hidden", "false");
@@ -614,12 +799,14 @@
   function renderOverview(){
     const p = computeProgress();
     const mNow = minorNow();
-    const totalAll = DEG.total + minorNet();
+    const netMinor = minorNet();
+    const totalAll = DEG.total + netMinor;
     const pct = Math.min(100, Math.round(p.total / totalAll * 100));
     const n = p.issues.filter(i => i.lvl !== "info").length;
     $("#overview").innerHTML =
       '<div class="ov-left">' +
-        '<div class="ov-num"><b>' + p.total + '</b><span>/ ' + totalAll + ' credit hours' + (mNow ? ' incl. minor' : '') + '</span></div>' +
+        '<div class="ov-num"><b>' + p.total + '</b><span>/ ' + totalAll + ' credit hours' +
+          (mNow ? (minorDeferred(mNow) ? ' · minor not scheduled yet' : ' incl. minor') : '') + '</span></div>' +
         '<div class="ov-bar"><i style="width:' + pct + '%"></i></div>' +
         (p.transferCr ? '<div class="ov-sub">' + (p.total - p.transferCr) + ' in semesters · ' + p.transferCr + ' by transfer</div>' : '') +
       '</div>' +
@@ -634,8 +821,8 @@
           ? '<button class="btn minor-btn' + (concNow() ? " on" : "") + '" id="concBtn" type="button">' +
              (concNow() ? esc(concNow().short) : "+ Concentration") + '</button>'
           : "") +
-        '<button class="btn minor-btn' + (mNow ? " on" : "") + '" id="minorBtn" type="button">' +
-          (mNow ? esc(mNow.short) : "+ Minor") + '</button>' +
+        '<button class="btn minor-btn' + (minorRawNow() ? " on" : "") + '" id="minorBtn" type="button">' +
+          (mNow ? esc(mNow.short) : (minorRawNow() ? "Minor" : "+ Minor")) + '</button>' +
         '<button class="issue-btn ' + (n ? "warn" : "ok") + '" id="issueBtn" type="button">' +
           '<span class="dot"></span>' + (n ? n + " issue" + (n > 1 ? "s" : "") : "No issues") +
         '</button>' +
@@ -883,6 +1070,13 @@
     const unkCount = codes.filter(c => offeredIn(c, t.id) === null).length;
     let body = codes.map(c => chipHtml(c, bad.has(c), t.id, rmap)).join("");
     body += ghosts.map(s => ghostHtml(s, t.id)).join("");
+    for(const rc in S.retakes){
+      if((S.retakes[rc] || []).indexOf(t.id) > -1){
+        body += '<button class="chip retake" type="button" data-code="' + esc(rc) + '" data-retaketerm="' + t.id + '">' +
+          '<span class="b"></span><span class="txt"><span class="code">' + esc(rc) + '</span>' +
+          '<span class="nm">retake · not counted</span></span><span class="cr">0</span></button>';
+      }
+    }
     if(!codes.length && !ghosts.length){
       body = '<div class="term-empty">' +
         '<span>' + (summer ? "Optional" : "Empty") + '</span>' +
@@ -1104,11 +1298,14 @@
     }
 
     if(d.mode === "all"){
-      const missing = DEG.core.filter(c => !placements().has(c)).filter(match);
-      html += section("Required courses · " + (DEG.core.length - missing.length) + " of " + DEG.core.length + " placed",
-        missing.length ? missing.length + " left" : "all placed",
+      const unplaced = DEG.core.filter(c => !placements().has(c));
+      const missing = unplaced.filter(match);
+      html += section("Required courses · " + (DEG.core.length - unplaced.length) + " of " + DEG.core.length + " placed",
+        !unplaced.length ? "all placed" : (missing.length ? missing.length + " left" : "no search matches"),
         missing.length ? missing.map(c => pickRow(c, d.term)).join("") :
-        '<p class="dsec-note">Every required course is already in your plan.</p>');
+        '<p class="dsec-note">' + (unplaced.length
+          ? "No required course matches “" + esc(d.q) + "”."
+          : "Every required course is already in your plan.") + '</p>');
 
       const core = DEG.mje.core.filter(match), br = DEG.mje.breadth.filter(match);
       html += section("Major electives · core list", "min " + DEG.mje.coreMin + " ch", core.map(c => pickRow(c, d.term)).join(""));
@@ -1152,9 +1349,18 @@
     }
 
     if(d.mode === "required"){
-      const codes = DEG.core.filter(c => !placements().has(c)).filter(match);
-      return codes.length ? codes.map(c => pickRow(c, d.term)).join("") :
-        '<p class="dsec-note" style="padding:20px 12px">All ' + DEG.core.length + ' required courses are placed. Use the other tabs to add electives.</p>';
+      const unplaced = DEG.core.filter(c => !placements().has(c));
+      const codes = unplaced.filter(match);
+      if(!codes.length){
+        // three separate cases: everything placed, a search that finds nothing,
+        // and a search with results
+        const msg = unplaced.length
+          ? "No required course matches “" + esc(d.q) + "” — " + unplaced.length + " still to place."
+          : (d.q.trim() ? "No required course matches “" + esc(d.q) + "”."
+                        : "All " + DEG.core.length + " required courses are placed. Use the other tabs to add electives.");
+        return '<p class="dsec-note" style="padding:20px 12px">' + msg + '</p>';
+      }
+      return codes.map(c => pickRow(c, d.term)).join("");
     }
 
     if(d.mode === "mje"){
@@ -1495,9 +1701,18 @@
           '<button class="btn" type="button" id="noteBtn">Save</button></div>' +
         '<div class="right"><button class="btn danger" type="button" id="rmxBtn">Remove credit</button></div>';
     }else{
+      const laterTerms = DEG.terms.filter((t, i) => pos !== undefined && i > idx)
+        .map(t => '<option value="' + t.id + '">' + esc(t.label) + '</option>').join("");
+      const retakeBtn = (pos !== undefined && laterTerms)
+        ? '<select class="move-sel" id="retakeSel">' + laterTerms + '</select>' +
+          '<button class="btn" type="button" id="retakeAdd">Add retake</button>' : "";
+      const retakeList = (pos !== undefined && (S.retakes[code] || []).length)
+        ? (S.retakes[code] || []).map(tid => '<button class="linkbtn" type="button" data-unretake="' + tid + '">remove retake · ' +
+            esc((DEG.terms[termIndexOf(tid)] || {}).label || tid) + '</button>').join(" ") : "";
       foot =
         '<div class="left"><select class="move-sel" id="moveSel">' + termOptions + '</select>' +
-          '<button class="btn" type="button" id="moveBtn">' + (pos === undefined ? "Add" : "Move") + '</button></div>' +
+          '<button class="btn" type="button" id="moveBtn">' + (pos === undefined ? "Add" : "Move") + '</button>' +
+          retakeBtn + retakeList + '</div>' +
         '<div class="right">' +
           (pos !== undefined ? '<button class="btn danger" type="button" id="rmBtn">Remove</button>' : "") +
           (bucketOf(code) === "free" || S.gerAny[code]
@@ -1578,6 +1793,22 @@
       const clr = $("#noteClear");
       if(clr) clr.addEventListener("click", () => { noteArea.value = ""; saveNote(code, ""); stamp(); noteArea.focus(); });
     }
+    const retakeAdd = $("#retakeAdd");
+    if(retakeAdd) retakeAdd.addEventListener("click", () => {
+      const tid = $("#retakeSel").value;
+      const list = S.retakes[code] || (S.retakes[code] = []);
+      if(list.indexOf(tid) < 0) list.push(tid);
+      save(); render(); closeModal();
+      toast(code + " marked as a retake in " + ((DEG.terms[termIndexOf(tid)] || {}).label || tid));
+    });
+    const unretake = $("[data-unretake]");
+    if(unretake) unretake.addEventListener("click", () => {
+      const tid = unretake.dataset.unretake;
+      S.retakes[code] = (S.retakes[code] || []).filter(x => x !== tid);
+      if(!S.retakes[code].length) delete S.retakes[code];
+      save(); render(); closeModal();
+      toast("Retake removed");
+    });
     const rmx = $("#rmxBtn");
     if(rmx) rmx.addEventListener("click", () => { removeTransfer(code); closeModal(); });
     const noteBtn = $("#noteBtn");
@@ -1721,13 +1952,21 @@
           '<div class="dm-title">Double major · ' + esc(DEG.short) + '</div>' +
           '<p>' + esc(DEG.why || "") + '</p>' +
           '<p class="dm-facts">' + DEG.total + ' ch in total, spread over ' +
-            (DEG.terms.filter(t => t.id !== "sum").length / 2) + ' years. Taking the two degrees separately would be ' +
+            (DEG.terms.filter(t => t.season !== "Summer").length / 2) + ' years. Taking the two degrees separately would be ' +
             separate + ' ch — the shared general education, shared core and shared electives save ' + saved + ' ch.</p>' +
         '</div>';
     }
     $("#reqGrid").innerHTML = dmBanner + '<div class="reqcol">' + majorCard + '</div><div class="reqcol">' + gerCard + electCard + minorCard() + issueCard + '</div>';
   }
   function onReqClick(e){
+    const mp = e.target.closest("[data-minorplace]");
+    if(mp){
+      const n = autoPlaceMinorSingles();
+      save(); render();
+      toast(n ? "Placed " + n + " minor course" + (n === 1 ? "" : "s")
+              : "Still no legal term — the note in the minor card says why");
+      return;
+    }
     const issue = e.target.closest("[data-issue-code], [data-issue-term]");
     if(issue){
       const code = issue.dataset.issueCode, term = issue.dataset.issueTerm;
@@ -1965,12 +2204,14 @@
   function snapshot(){
     return {
       terms: JSON.parse(JSON.stringify(STATE.plans[STATE.degree])),
-      transfers: JSON.parse(JSON.stringify(STATE.transfers[STATE.degree]))
+      transfers: JSON.parse(JSON.stringify(STATE.transfers[STATE.degree])),
+      autoMinor: STATE.autoMinor[STATE.degree] ? JSON.parse(JSON.stringify(STATE.autoMinor[STATE.degree])) : null
     };
   }
   function restoreSnapshot(snap, msg){
     STATE.plans[STATE.degree] = snap.terms;
     STATE.transfers[STATE.degree] = snap.transfers;
+    STATE.autoMinor[STATE.degree] = snap.autoMinor || null;
     save(); render();
     if(UI.page === "req") renderReq();
     if(msg) toast(msg);
@@ -1989,15 +2230,22 @@
     for(const t of DEG.terms) terms[t.id] = (DEG.seed[t.id] || []).slice();
     STATE.plans[STATE.degree] = terms;
     STATE.transfers[STATE.degree] = [];
+    STATE.autoMinor[STATE.degree] = null;
+    // a minor that stayed applied gets another go at the fresh sequence: before
+    // this, loading the standard plan dropped the minor's courses and left its
+    // credit in the denominator for good
+    const minorPlaced = autoPlaceMinorSingles();
     save(); render();
     if(UI.page === "req") renderReq();
     const yrs = Math.round(DEG.terms.filter(t => t.season !== "Summer").length / 2);
-    undoToast("Standard " + yrs + "-year plan loaded", snap);
+    undoToast("Standard " + yrs + "-year plan loaded" + (minorPlaced
+      ? " · " + minorPlaced + " minor course" + (minorPlaced === 1 ? "" : "s") + " placed" : ""), snap);
   }
   function clearAll(){
     const snap = snapshot();
     STATE.plans[STATE.degree] = freshTerms(DEG);
     STATE.transfers[STATE.degree] = [];
+    STATE.autoMinor[STATE.degree] = null;
     save(); render();
     if(UI.page === "req") renderReq();
     undoToast("Plan cleared", snap);
@@ -2027,6 +2275,9 @@
       startPage = ["week","req","plan","reg","sched"].indexOf(q) > -1 ? q : (saved || "plan");
     }catch(e){}
     setPage(startPage);
+    if(window.__planRestoreFailed){
+      toast("Your saved plan could not be read — it has been kept as aus.plan.v3.corrupt in browser storage.", "", 12000);
+    }
     $("#reqGrid").addEventListener("click", onReqClick);
     updateFootnotes();
     $("#reqFootnote").innerHTML =

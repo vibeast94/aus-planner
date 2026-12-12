@@ -497,8 +497,9 @@
     const blocks = [];
     for(const p of sch){
       for(const m of (p.s.meet || [])){
-        const d = (m.d || [])[0];
+        for(const d of (m.d || [])){
         const col = days.indexOf(d);
+        if(col < 0) continue;
         if(col < 0) continue;
         const top = ((m.b - fromH * 60) / 60) * H;
         const hgt = Math.max(26, ((m.e - m.b) / 60) * H - 2);
@@ -509,6 +510,7 @@
           '<i>' + esc(hm(m.b) + "–" + hm(m.e)) + '</i>' +
           '<u>' + esc((p.s.inst || "Staff").split(" ").slice(-1)[0]) + (seats ? " · " + esc(seats) : "") + '</u>' +
         '</button>');
+        }
       }
     }
 
@@ -741,7 +743,8 @@
         out.innerHTML = d.professors.map(p => {
           const rows = p.sections.map(x => {
             const m = (x.meet || [])[0];
-            const seats = x.cap == null ? "—" : ((x.cap - (x.enr || 0)) + " free");
+            const left = x.cap == null ? null : Math.max(0, x.cap - (x.enr || 0));
+            const seats = left == null ? "—" : (left === 0 ? "full" : left + " free");
             return '<div class="prof-row"><span class="pc">' + esc(x.code) + '</span>' +
               '<span>§' + esc(x.seq) + '</span>' +
               '<span>' + esc(m ? dayTxt(m.d) + " " + hm(m.b) + "–" + hm(m.e) : "—") + '</span>' +
@@ -773,7 +776,11 @@
       return;
     }
     if(e.target.closest("#alSave")){
-      const email = ($("#alEmail") || {}).value || "";
+      const email = (($("#alEmail") || {}).value || "").trim();
+      if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
+        toast("That does not look like an email address");
+        return;
+      }
       const every = ($("#alEvery") || {}).value || "600";
       alertsAction("action=set&email=" + encodeURIComponent(email) + "&interval=" + encodeURIComponent(every));
       return;
@@ -788,6 +795,10 @@
       for(const c of (term ? term.courses : [])){
         const sec = (R.data[c] || []).find(x => String(x.crn) === crn);
         if(sec){ code = c; seq = sec.seq; break; }
+      }
+      if(!code){
+        toast("No section with CRN " + crn + " in the " + (TERM_LABEL[R.banner] || "current") + " list");
+        return;
       }
       alertsAction("action=watch&term=" + encodeURIComponent(R.banner) + "&code=" + encodeURIComponent(code) +
         "&crn=" + encodeURIComponent(crn) + "&seq=" + encodeURIComponent(seq));
@@ -885,25 +896,36 @@
       return '<div class="reg-empty">Nothing scheduled in ' + esc(term ? term.label : "this term") +
         '. Add courses on the Degree plan tab first.</div>';
     }
-    if(!Object.keys(R.data).length){
+    // saved results survive a section list that has not loaded (or failed to):
+    // the timetable is already computed, so show it instead of the placeholder
+    if(!Object.keys(R.data).length && !R.results){
       return '<div class="reg-empty">Reading ' + esc(TERM_LABEL[R.banner]) + ' sections…</div>';
     }
     return generator(term);
+  }
+  // The generated results live in R.results, not in the DOM: whenever the page
+  // is rebuilt they have to be painted back into the fresh #genOut.
+  function paintResults(){
+    const out = $("#genOut");
+    if(out && R.results) out.innerHTML = resultsHtml();
   }
   function renderSched(){
     const el = $("#schedBody");
     if(!el) return;
     if(!R.planTerm) R.planTerm = defaultPlanTerm();
     el.innerHTML = schedHtml();
-    const out = $("#genOut");
-    if(out && R.results) out.innerHTML = resultsHtml();
+    paintResults();
   }
   function showSched(){
     init();
     if(!R.started) return;
     if(!R.planTerm) R.planTerm = defaultPlanTerm();
-    if(!Object.keys(R.data).length) load(false).then(renderSched);
-    else renderSched();
+    // a tab switch rebuilds the page from schedHtml(); keep the schedule the
+    // user had stepped to and redraw the results into the fresh #genOut
+    const keep = R.schedIndex || 0;
+    const paintAll = () => { R.schedIndex = keep; renderSched(); };
+    if(!Object.keys(R.data).length) load(false).then(paintAll);
+    else paintAll();
   }
 
   function show(){

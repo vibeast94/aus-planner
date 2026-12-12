@@ -207,3 +207,20 @@ Fires once on the closed → open transition; `state` in alerts.json remembers.
 
 Sources were rebuilt into `ScheduleBuilder/build/` after the scratch cache was
 pruned — `python build.py` there rebuilds the app.
+## Verification pass (2026-12-12)
+
+Verified in the live app, not by inspection:
+- Schedules survive a tab switch: 40 generated, 12 blocks, unchanged after Plan -> Schedules.
+- Summer cap raises a real issue: "Summer after Year 1 -- 15 credit hours -- over the 9 ch cap".
+- Empty search no longer claims completion: header reads "26 OF 27 PLACED | no search matches".
+- Retakes: chip "MTH 104 - retake - not counted" in a later term, totals unchanged, no duplicate error.
+- Seed plans: independent validator 11/11 PASS (duplicates, season vs offerings.json, prereq order, caps).
+
+OPEN: minor removal. Two defects, both reproduced:
+1. openMinorPicker() renders its "Remove the minor" row only when minorNow() is truthy; in the built
+   app the row is absent even with STATE.minors.cpe === 'acm', so there is no way to remove a minor.
+2. When auto-placement legally places nothing (prerequisites not met in any term), the minor still
+   adds its full credit value to the denominator (145 instead of 139). The minor must not inflate the
+   total when nothing was placed.
+
+STATE: build/plan.js is owned by a running fix agent; do not edit it concurrently.

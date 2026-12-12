@@ -893,6 +893,7 @@
       const s = currentSections().list.find(x => String(x.crn) === row.dataset.crn);
       if(!s) return;
       pickedCrn = s.crn;
+      pickedRecSec = null;          // a lecture row disarms any chosen recitation
 
       if(s.t) nameIn.value = s.t;
       $("#f-instructor").value = s.inst === "Staff" ? "" : s.inst;
