@@ -265,6 +265,13 @@
   const xferLabel = t => t.code ? titleOf(t.code) : (t.label || "Transfer credit");
   const genericCr = () => S.transfers.filter(t => !t.code).reduce((s, t) => s + xferCr(t), 0);
   function creditsOf(id){ return (S.terms[id] || []).reduce((s, c) => s + crOf(c), 0); }
+  // retakes sit outside the degree total but still occupy the semester
+  function retakeCr(id){
+    let n = 0;
+    for(const c in S.retakes) if((S.retakes[c] || []).indexOf(id) > -1) n += crOf(c);
+    return n;
+  }
+  function hoursOf(id){ return creditsOf(id) + retakeCr(id); }
   function placedCodes(){ return Array.from(placements().keys()); }
 
   /* ---------------- requirements engine ---------------- */
@@ -1044,7 +1051,7 @@
       '<span class="b"></span>' +
       '<span class="txt"><span class="code">' + esc(code) + (unk ? '<span class="qm">?</span>' : "") +
         '</span><span class="nm">' + esc(titleOf(code)) + '</span></span>' +
-      '<span class="cr">' + crOf(code) + '</span>' +
+      '<span class="cr">' + crOf(code) + (S.grades[code] ? ' <b class="gr">' + esc(S.grades[code]) + '</b>' : '') + '</span>' +
     '</button>';
   }
   function ghostHtml(slot, termId){
@@ -1061,7 +1068,7 @@
   }
   function termCard(t, bad, ghosts, rmap){
     const codes = S.terms[t.id] || [];
-    const cr = creditsOf(t.id);
+    const cr = hoursOf(t.id);
     const cap = t.cap || MAX_CH;
     const summer = t.season === "Summer";
     const el = document.createElement("article");
@@ -1076,7 +1083,8 @@
       if((S.retakes[rc] || []).indexOf(t.id) > -1){
         body += '<button class="chip retake" type="button" data-code="' + esc(rc) + '" data-retaketerm="' + t.id + '">' +
           '<span class="b"></span><span class="txt"><span class="code">' + esc(rc) + '</span>' +
-          '<span class="nm">retake · not counted</span></span><span class="cr">0</span></button>';
+          '<span class="nm">retake · term only</span></span><span class="cr">' + crOf(rc) +
+          (S.grades[rc] ? ' <b class="gr">' + esc(S.grades[rc]) + '</b>' : '') + '</span></button>';
       }
     }
     if(!codes.length && !ghosts.length){
@@ -1096,6 +1104,7 @@
           (noCount ? '<span class="offbadge">' + noCount + ' not offered</span>' : "") +
           (unkCount ? '<span class="unkbadge" title="No section in Fall 2026, Spring 2027 or Summer 2026">' + unkCount + ' unverified</span>' : "") +
           '<span class="ch' + (cr > cap ? " over" : "") + '">' + cr + ' ch</span>' +
+          (gpaOf(t.id).cr ? '<span class="tgpa" title="Semester GPA">' + gpaOf(t.id).gpa.toFixed(2) + ' GPA</span>' : '') +
           (ghosts.length ? '<span class="slots">' + ghosts.length + ' to add</span>' : "") +
         '</div>' +
       '</header>' +
@@ -1103,7 +1112,19 @@
       '<div class="term-foot"><button class="addbtn" type="button" data-add="' + t.id + '">+ Add course</button></div>';
     return el;
   }
+  function renderGpaTop(){
+    let g = $("#gpaTop");
+    if(!g){
+      const ov = $("#overview");
+      if(!ov) return;
+      g = document.createElement("div");
+      g.id = "gpaTop";
+      ov.insertAdjacentElement("afterend", g);
+    }
+    g.innerHTML = gpaCard();
+  }
   function renderBoard(){
+    renderGpaTop();
     const bad = new Set(computeIssues().filter(i => i.code && i.lvl !== "info" && i.kind !== "offer").map(i => i.code));
     const board = $("#board");
     board.innerHTML = "";
@@ -1886,8 +1907,8 @@
   /* ---------------- GPA (AUS 4.00 scale) ----------------
      quality points = grade points x credit hours; SGPA is the term average,
      CGPA the whole record. Preparatory/non-credit and W/I/N/P are left out. */
-  const GRADE_PTS = {"A+":4.00,"A":4.00,"A-":3.67,"B+":3.33,"B":3.00,"B-":2.67,"C+":2.33,"C":2.00,
-                     "C-":1.67,"D+":1.33,"D":1.00,"F":0.00};
+  const GRADE_PTS = {"A":4.0,"A-":3.7,"B+":3.5,"B":3.2,"B-":2.9,"C+":2.6,"C":2.3,
+                     "C-":2.0,"D+":1.7,"D":1.4,"F":0.0};
   const GRADE_LIST = ["A","A-","B+","B","B-","C+","C","C-","D+","D","F","W","I","P"];
   function currentSemester(){
     const d = new Date(), m = d.getMonth() + 1, y = d.getFullYear();
@@ -1895,11 +1916,17 @@
     return {season:season, year:y, label:season + " " + y};
   }
   function gpaOf(termId){
+    const idx = termIndexOf(termId);
     let qp = 0, cr = 0;
-    for(const c of (S.terms[termId] || [])){
-      const g = S.grades[c];
-      if(!g || GRADE_PTS[g] === undefined) continue;
-      const k = crOf(c);
+    for(const code in S.grades){
+      const g = S.grades[code];
+      if(GRADE_PTS[g] === undefined) continue;
+      // the last attempt is the one that counts: the latest of its placement and any retake
+      let last = placements().get(code);
+      if(last === undefined) last = -1;
+      for(const rt of (S.retakes[code] || [])){ const i = termIndexOf(rt); if(i > last) last = i; }
+      if(last !== idx) continue;
+      const k = crOf(code);
       qp += GRADE_PTS[g] * k; cr += k;
     }
     return {qp:qp, cr:cr, gpa:cr ? qp / cr : null};
@@ -2041,7 +2068,7 @@
             separate + ' ch — the shared general education, shared core and shared electives save ' + saved + ' ch.</p>' +
         '</div>';
     }
-    $("#reqGrid").innerHTML = dmBanner + '<div class="reqcol">' + majorCard + '</div><div class="reqcol">' + gerCard + electCard + minorCard() + gpaCard() + issueCard + '</div>';
+    $("#reqGrid").innerHTML = dmBanner + '<div class="reqcol">' + majorCard + '</div><div class="reqcol">' + gerCard + electCard + minorCard() + issueCard + '</div>';
   }
   function onReqClick(e){
     const mp = e.target.closest("[data-minorplace]");

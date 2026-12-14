@@ -912,6 +912,30 @@ animation:chipflash 1.4s ease}
   @media (prefers-reduced-motion:reduce){
     *{animation:none !important;transition:none !important}
   }
+
+/* --- GPA strip on the degree plan, term GPA, grade badges --- */
+#gpaTop{margin:0 0 14px}
+#gpaTop .reqcard{margin:0;border:1px solid var(--line);box-shadow:0 1px 2px rgba(40,30,20,.05)}
+#gpaTop .rc-body{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;padding:10px 14px}
+#gpaTop .rc-note{flex:1 0 100%;margin:0 0 2px;font-size:12px;color:#6b6355}
+#gpaTop .rrow{margin:0;padding:4px 10px;border-radius:9px;background:#f1ece0;border:0;gap:7px}
+#gpaTop .rrow .nm{font-size:12px;color:#5d574b}
+#gpaTop .tag{font-size:12px;padding:1px 8px}
+.tgpa{font-size:11px;color:#1f6b62;background:#d4e9e4;border-radius:999px;padding:2px 8px;margin-left:6px;font-weight:600}
+.chip .gr{font-weight:700;font-size:11px;color:#3d3a33;background:#e6dfd0;border-radius:6px;padding:0 5px;margin-left:2px}
+.chip.retake .cr{color:#7d6b47}
+
+/* --- surface pass: calmer board, tighter chips, single tidy overview --- */
+.chip{border-radius:10px;padding:7px 10px;font-size:13px;box-shadow:none;border-width:1px}
+.chip .cr{font-variant-numeric:tabular-nums}
+.term{border-radius:14px;box-shadow:0 1px 2px rgba(40,30,20,.05)}
+.term .th{padding-bottom:8px;border-bottom:1px solid rgba(0,0,0,.05);margin-bottom:8px}
+.term .th h4{letter-spacing:.01em}
+.term .ch{border-radius:999px;padding:2px 9px;font-size:12px}
+#overview{border-radius:14px;padding:12px 16px;gap:14px}
+#plantools, .tools{gap:8px;flex-wrap:wrap}
+#plantools button, .tools button{border-radius:9px}
+@media (max-width:900px){#gpaTop .rc-body{gap:5px 6px}}
 </style>
 </head>
 <body>
@@ -964,7 +988,7 @@ animation:chipflash 1.4s ease}
     <div class="board" id="board"></div>
     <div class="xfer" id="xfer"></div>
     <p class="footnote" id="footnote"></p>
-    <p class="buildstamp">build 2026-12-14 18:21 · if this date looks old, press Ctrl+Shift+R</p>
+    <p class="buildstamp">build 2026-12-14 18:36 · if this date looks old, press Ctrl+Shift+R</p>
   </div>
 </section>
 
@@ -3631,6 +3655,13 @@ animation:chipflash 1.4s ease}
   const xferLabel = t => t.code ? titleOf(t.code) : (t.label || "Transfer credit");
   const genericCr = () => S.transfers.filter(t => !t.code).reduce((s, t) => s + xferCr(t), 0);
   function creditsOf(id){ return (S.terms[id] || []).reduce((s, c) => s + crOf(c), 0); }
+  // retakes sit outside the degree total but still occupy the semester
+  function retakeCr(id){
+    let n = 0;
+    for(const c in S.retakes) if((S.retakes[c] || []).indexOf(id) > -1) n += crOf(c);
+    return n;
+  }
+  function hoursOf(id){ return creditsOf(id) + retakeCr(id); }
   function placedCodes(){ return Array.from(placements().keys()); }
 
   /* ---------------- requirements engine ---------------- */
@@ -4410,7 +4441,7 @@ animation:chipflash 1.4s ease}
       '<span class="b"></span>' +
       '<span class="txt"><span class="code">' + esc(code) + (unk ? '<span class="qm">?</span>' : "") +
         '</span><span class="nm">' + esc(titleOf(code)) + '</span></span>' +
-      '<span class="cr">' + crOf(code) + '</span>' +
+      '<span class="cr">' + crOf(code) + (S.grades[code] ? ' <b class="gr">' + esc(S.grades[code]) + '</b>' : '') + '</span>' +
     '</button>';
   }
   function ghostHtml(slot, termId){
@@ -4427,7 +4458,7 @@ animation:chipflash 1.4s ease}
   }
   function termCard(t, bad, ghosts, rmap){
     const codes = S.terms[t.id] || [];
-    const cr = creditsOf(t.id);
+    const cr = hoursOf(t.id);
     const cap = t.cap || MAX_CH;
     const summer = t.season === "Summer";
     const el = document.createElement("article");
@@ -4442,7 +4473,8 @@ animation:chipflash 1.4s ease}
       if((S.retakes[rc] || []).indexOf(t.id) > -1){
         body += '<button class="chip retake" type="button" data-code="' + esc(rc) + '" data-retaketerm="' + t.id + '">' +
           '<span class="b"></span><span class="txt"><span class="code">' + esc(rc) + '</span>' +
-          '<span class="nm">retake · not counted</span></span><span class="cr">0</span></button>';
+          '<span class="nm">retake · term only</span></span><span class="cr">' + crOf(rc) +
+          (S.grades[rc] ? ' <b class="gr">' + esc(S.grades[rc]) + '</b>' : '') + '</span></button>';
       }
     }
     if(!codes.length && !ghosts.length){
@@ -4462,6 +4494,7 @@ animation:chipflash 1.4s ease}
           (noCount ? '<span class="offbadge">' + noCount + ' not offered</span>' : "") +
           (unkCount ? '<span class="unkbadge" title="No section in Fall 2026, Spring 2027 or Summer 2026">' + unkCount + ' unverified</span>' : "") +
           '<span class="ch' + (cr > cap ? " over" : "") + '">' + cr + ' ch</span>' +
+          (gpaOf(t.id).cr ? '<span class="tgpa" title="Semester GPA">' + gpaOf(t.id).gpa.toFixed(2) + ' GPA</span>' : '') +
           (ghosts.length ? '<span class="slots">' + ghosts.length + ' to add</span>' : "") +
         '</div>' +
       '</header>' +
@@ -4469,7 +4502,19 @@ animation:chipflash 1.4s ease}
       '<div class="term-foot"><button class="addbtn" type="button" data-add="' + t.id + '">+ Add course</button></div>';
     return el;
   }
+  function renderGpaTop(){
+    let g = $("#gpaTop");
+    if(!g){
+      const ov = $("#overview");
+      if(!ov) return;
+      g = document.createElement("div");
+      g.id = "gpaTop";
+      ov.insertAdjacentElement("afterend", g);
+    }
+    g.innerHTML = gpaCard();
+  }
   function renderBoard(){
+    renderGpaTop();
     const bad = new Set(computeIssues().filter(i => i.code && i.lvl !== "info" && i.kind !== "offer").map(i => i.code));
     const board = $("#board");
     board.innerHTML = "";
@@ -5252,8 +5297,8 @@ animation:chipflash 1.4s ease}
   /* ---------------- GPA (AUS 4.00 scale) ----------------
      quality points = grade points x credit hours; SGPA is the term average,
      CGPA the whole record. Preparatory/non-credit and W/I/N/P are left out. */
-  const GRADE_PTS = {"A+":4.00,"A":4.00,"A-":3.67,"B+":3.33,"B":3.00,"B-":2.67,"C+":2.33,"C":2.00,
-                     "C-":1.67,"D+":1.33,"D":1.00,"F":0.00};
+  const GRADE_PTS = {"A":4.0,"A-":3.7,"B+":3.5,"B":3.2,"B-":2.9,"C+":2.6,"C":2.3,
+                     "C-":2.0,"D+":1.7,"D":1.4,"F":0.0};
   const GRADE_LIST = ["A","A-","B+","B","B-","C+","C","C-","D+","D","F","W","I","P"];
   function currentSemester(){
     const d = new Date(), m = d.getMonth() + 1, y = d.getFullYear();
@@ -5261,11 +5306,17 @@ animation:chipflash 1.4s ease}
     return {season:season, year:y, label:season + " " + y};
   }
   function gpaOf(termId){
+    const idx = termIndexOf(termId);
     let qp = 0, cr = 0;
-    for(const c of (S.terms[termId] || [])){
-      const g = S.grades[c];
-      if(!g || GRADE_PTS[g] === undefined) continue;
-      const k = crOf(c);
+    for(const code in S.grades){
+      const g = S.grades[code];
+      if(GRADE_PTS[g] === undefined) continue;
+      // the last attempt is the one that counts: the latest of its placement and any retake
+      let last = placements().get(code);
+      if(last === undefined) last = -1;
+      for(const rt of (S.retakes[code] || [])){ const i = termIndexOf(rt); if(i > last) last = i; }
+      if(last !== idx) continue;
+      const k = crOf(code);
       qp += GRADE_PTS[g] * k; cr += k;
     }
     return {qp:qp, cr:cr, gpa:cr ? qp / cr : null};
@@ -5407,7 +5458,7 @@ animation:chipflash 1.4s ease}
             separate + ' ch — the shared general education, shared core and shared electives save ' + saved + ' ch.</p>' +
         '</div>';
     }
-    $("#reqGrid").innerHTML = dmBanner + '<div class="reqcol">' + majorCard + '</div><div class="reqcol">' + gerCard + electCard + minorCard() + gpaCard() + issueCard + '</div>';
+    $("#reqGrid").innerHTML = dmBanner + '<div class="reqcol">' + majorCard + '</div><div class="reqcol">' + gerCard + electCard + minorCard() + issueCard + '</div>';
   }
   function onReqClick(e){
     const mp = e.target.closest("[data-minorplace]");
