@@ -126,15 +126,15 @@
     return t;
   }
   function freshState(){
-    const plans = {}, transfers = {}, minors = {}, concs = {}, notes = {}, autoMinor = {}, retakes = {};
+    const plans = {}, transfers = {}, minors = {}, concs = {}, notes = {}, autoMinor = {}, retakes = {}, grades = {};
     for(const id in DEGREES){
       plans[id] = freshTerms(DEGREES[id]); transfers[id] = []; minors[id] = null; concs[id] = null; notes[id] = {};
-      autoMinor[id] = null; retakes[id] = {};
+      autoMinor[id] = null; retakes[id] = {}; grades[id] = {};
     }
     const gerAny = {};
     for(const id in DEGREES) gerAny[id] = {};
     return {v:7, degree:Object.keys(DEGREES)[0], plans:plans, transfers:transfers, minors:minors, concs:concs,
-            notes:notes, autoMinor:autoMinor, retakes:retakes, showSummer:false, gerAny:gerAny};
+            notes:notes, autoMinor:autoMinor, retakes:retakes, grades:grades, showSummer:false, gerAny:gerAny};
   }
   function loadState(){
     try{
@@ -185,11 +185,12 @@
         const cknown = DEGREES[id].concs || {};
         concs[id] = (cid && cknown[cid]) ? cid : null;
       }
-      const autoMinor = {}; const retakes = {};
+      const autoMinor = {}; const retakes = {}; const grades = {};
       for(const id in DEGREES){
         const rec = d.autoMinor && d.autoMinor[id];
         const codes = rec && Array.isArray(rec.codes) ? rec.codes : [];
         retakes[id] = (d.retakes && d.retakes[id]) || {};
+        grades[id] = (d.grades && d.grades[id]) || {};
         autoMinor[id] = (rec && rec.id && minors[id] === rec.id)
           ? {id:rec.id, codes:codes.filter(c => typeof c === "string" && (CAT[c] || INDEX[c]))}
           : null;
@@ -211,7 +212,7 @@
         gerAny[id] = out;
       }
       return {v:7, degree:degree, plans:plans, transfers:transfers, minors:minors, concs:concs, notes:notes,
-              autoMinor:autoMinor, retakes:retakes, showSummer:!!d.showSummer, gerAny:gerAny};
+              autoMinor:autoMinor, retakes:retakes, grades:grades, showSummer:!!d.showSummer, gerAny:gerAny};
     }catch(e){
       // never silently throw a saved plan away: keep the raw text so it can be recovered
       let raw = null;
@@ -231,7 +232,8 @@
     get transfers(){ return STATE.transfers[STATE.degree]; },
     get notes(){ return STATE.notes[STATE.degree] || (STATE.notes[STATE.degree] = {}); },
     get gerAny(){ return STATE.gerAny[STATE.degree] || (STATE.gerAny[STATE.degree] = {}); },
-    get retakes(){ return STATE.retakes[STATE.degree] || (STATE.retakes[STATE.degree] = {}); }
+    get retakes(){ return STATE.retakes[STATE.degree] || (STATE.retakes[STATE.degree] = {}); },
+    get grades(){ return STATE.grades[STATE.degree] || (STATE.grades[STATE.degree] = {}); }
   };
   function noteOf(code){ return S.notes[canon(code)] || ""; }
   function saveNote(code, text){
@@ -246,7 +248,7 @@
     try{
       localStorage.setItem(KEY, JSON.stringify({v:6, degree:STATE.degree, plans:STATE.plans,
         transfers:STATE.transfers, minors:STATE.minors, concs:STATE.concs, notes:STATE.notes,
-        autoMinor:STATE.autoMinor, retakes:STATE.retakes, showSummer:!!STATE.showSummer, gerAny:STATE.gerAny}));
+        autoMinor:STATE.autoMinor, retakes:STATE.retakes, grades:STATE.grades, showSummer:!!STATE.showSummer, gerAny:STATE.gerAny}));
     }
     catch(e){ /* private mode: session only */ }
   }
@@ -1739,6 +1741,10 @@
       foot =
         '<div class="left"><select class="move-sel" id="moveSel">' + termOptions + '</select>' +
           '<button class="btn" type="button" id="moveBtn">' + (pos === undefined ? "Add" : "Move") + '</button>' +
+          (pos !== undefined ? '<select class="move-sel" id="gradeSel" title="Grade earned">' +
+            '<option value="">grade —</option>' +
+            GRADE_LIST.map(g => '<option value="' + g + '"' + (S.grades[code] === g ? " selected" : "") + '>' + g + '</option>').join("") +
+            '</select>' : "") +
           retakeBtn + retakeList + '</div>' +
         '<div class="right">' +
           (pos !== undefined ? '<button class="btn danger" type="button" id="rmBtn">Remove</button>' : "") +
@@ -1836,6 +1842,14 @@
       save(); render(); closeModal();
       toast("Retake removed");
     });
+    const gradeSel = $("#gradeSel");
+    if(gradeSel) gradeSel.addEventListener("change", () => {
+      if(gradeSel.value) S.grades[code] = gradeSel.value; else delete S.grades[code];
+      save();
+      if(UI.page === "req") renderReq();
+      const r = gpaOf(termIndexOf(placements().get(code)));
+      toast(gradeSel.value ? code + " · " + gradeSel.value + (r.gpa != null ? " — term GPA " + r.gpa.toFixed(2) : "") : "Grade cleared");
+    });
     const rmx = $("#rmxBtn");
     if(rmx) rmx.addEventListener("click", () => { removeTransfer(code); closeModal(); });
     const noteBtn = $("#noteBtn");
@@ -1868,6 +1882,50 @@
         '<span class="nm">' + esc(titleOf(c)) + '</span>' + tagFor(c, pos) +
       '</div>').join("");
   }
+
+  /* ---------------- GPA (AUS 4.00 scale) ----------------
+     quality points = grade points x credit hours; SGPA is the term average,
+     CGPA the whole record. Preparatory/non-credit and W/I/N/P are left out. */
+  const GRADE_PTS = {"A+":4.00,"A":4.00,"A-":3.67,"B+":3.33,"B":3.00,"B-":2.67,"C+":2.33,"C":2.00,
+                     "C-":1.67,"D+":1.33,"D":1.00,"F":0.00};
+  const GRADE_LIST = ["A","A-","B+","B","B-","C+","C","C-","D+","D","F","W","I","P"];
+  function currentSemester(){
+    const d = new Date(), m = d.getMonth() + 1, y = d.getFullYear();
+    const season = (m >= 9 || m === 1) ? "Fall" : (m <= 4 ? "Spring" : "Summer");
+    return {season:season, year:y, label:season + " " + y};
+  }
+  function gpaOf(termId){
+    let qp = 0, cr = 0;
+    for(const c of (S.terms[termId] || [])){
+      const g = S.grades[c];
+      if(!g || GRADE_PTS[g] === undefined) continue;
+      const k = crOf(c);
+      qp += GRADE_PTS[g] * k; cr += k;
+    }
+    return {qp:qp, cr:cr, gpa:cr ? qp / cr : null};
+  }
+  function gpaAll(){
+    let qp = 0, cr = 0;
+    for(const t of DEG.terms){ const r = gpaOf(t.id); qp += r.qp; cr += r.cr; }
+    return {qp:qp, cr:cr, gpa:cr ? qp / cr : null};
+  }
+  function gpaCard(){
+    const all = gpaAll();
+    const rows = DEG.terms.map(t => {
+      const r = gpaOf(t.id);
+      if(!r.cr) return "";
+      return '<div class="rrow"><span class="nm">' + esc(t.label) + '</span>' +
+        '<span class="tag' + (r.gpa >= 2 ? " done" : " miss") + '">' + r.gpa.toFixed(2) + '</span></div>';
+    }).join("");
+    const cur = currentSemester();
+    return '<section class="reqcard"><div class="rc-head"><h3>GPA</h3><span>' + (all.cr ? all.cr + " ch graded" : "no grades yet") + '</span></div>' +
+      '<div class="rc-body">' +
+        '<p class="rc-note" style="margin:0 0 8px">Today is ' + esc(new Date().toDateString()) + ' — current semester: <b>' + esc(cur.label) + '</b>.</p>' +
+        (rows || '<p class="rc-note">Open a course and set its grade to see semester and cumulative GPA.</p>') +
+        (all.cr ? '<div class="rrow"><span class="nm"><b>Cumulative</b></span><span class="tag' + (all.gpa >= 2 ? " done" : " miss") + '">' + all.gpa.toFixed(2) + '</span></div>' : "") +
+      '</div></section>';
+  }
+
   function renderReq(){
     applyConc();
     const p = computeProgress();
@@ -1983,7 +2041,7 @@
             separate + ' ch — the shared general education, shared core and shared electives save ' + saved + ' ch.</p>' +
         '</div>';
     }
-    $("#reqGrid").innerHTML = dmBanner + '<div class="reqcol">' + majorCard + '</div><div class="reqcol">' + gerCard + electCard + minorCard() + issueCard + '</div>';
+    $("#reqGrid").innerHTML = dmBanner + '<div class="reqcol">' + majorCard + '</div><div class="reqcol">' + gerCard + electCard + minorCard() + gpaCard() + issueCard + '</div>';
   }
   function onReqClick(e){
     const mp = e.target.closest("[data-minorplace]");
