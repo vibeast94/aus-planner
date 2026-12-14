@@ -1216,6 +1216,9 @@
   function pickRow(code, termId){
     code = canon(code);
     const idx = termIndexOf(termId);
+    // already taken earlier: offer a retake instead of a move, in every tab
+    const posR = placements().get(code);
+    if(posR !== undefined && posR > -1 && idx > posR) return retakeRow(code, termId);
     const rec = CAT[code];
     const title = rec ? rec.t : (INDEX[code] ? INDEX[code][0] : code);
     const credits = crOf(code);
@@ -1265,6 +1268,19 @@
       '<span class="l2">' + list.length + ' approved courses<span class="dot"></span>' + placed + ' placed here</span></span>' +
       '<span class="act">Browse</span></button>';
   }
+
+  // a course you have already taken can still be added: as a retake in a later
+  // term, shown on the board but never counted twice
+  function retakeRow(code, termId){
+    const pos = placements().get(code);
+    const already = (S.retakes[code] || []).indexOf(termId) > -1;
+    return '<button class="pick" type="button" data-retake="' + esc(code) + '" data-term="' + termId + '"' + (already ? " disabled" : "") + '>' +
+      '<span><span class="l1"><span class="code">' + esc(code) + '</span><span class="nm">' + esc(titleOf(code)) + '</span></span>' +
+      '<span class="l2">already placed' + (pos !== undefined ? ' \u00b7 ' + esc(tLabel(pos)) : '') +
+        (already ? ' \u00b7 retake already here' : ' \u00b7 add a retake in this term') + '</span></span>' +
+      '<span class="act">' + (already ? "Here" : "Retake") + '</span></button>';
+  }
+
   function drawerBody(){
     const d = UI.drawer;
     if(!d) return "";
@@ -1300,9 +1316,11 @@
     if(d.mode === "all"){
       const unplaced = DEG.core.filter(c => !placements().has(c));
       const missing = unplaced.filter(match);
+      const coreAll = DEG.core.concat(DEG.gerFixed.filter(c => DEG.core.indexOf(c) === -1));
+      const placedHit = q ? coreAll.filter(c => placements().has(c) && match(c)) : [];
       html += section("Required courses · " + (DEG.core.length - unplaced.length) + " of " + DEG.core.length + " placed",
         !unplaced.length ? "all placed" : (missing.length ? missing.length + " left" : "no search matches"),
-        missing.length ? missing.map(c => pickRow(c, d.term)).join("") :
+        (missing.length || placedHit.length) ? (missing.map(c => pickRow(c, d.term)).join("") + placedHit.map(c => retakeRow(c, d.term)).join("")) :
         '<p class="dsec-note">' + (unplaced.length
           ? "No required course matches “" + esc(d.q) + "”."
           : "Every required course is already in your plan.") + '</p>');
@@ -1421,7 +1439,7 @@
     all.sort();
     const res = all.slice(0, 80);
     return '<div class="dsec"><div class="dsec-head"><span class="t">Results</span><span class="c">' + all.length + ' match' + (all.length === 1 ? "" : "es") + '</span></div>' +
-      (res.length ? res.map(c => pickRow(c, d.term)).join("") : '<p class="dsec-note">Nothing matches “' + esc(q) + '”.</p>') +
+      (res.length ? res.map(c => placements().has(c) ? retakeRow(c, d.term) : pickRow(c, d.term)).join("") : '<p class="dsec-note">Nothing matches “' + esc(q) + '”.</p>') +
       (all.length > 80 ? '<p class="dsec-note">Showing the first 80 — refine the search.</p>' : "") + '</div>';
   }
   function drawerFoot(){
@@ -1496,6 +1514,15 @@
         UI.drawer.q = "";
         const s = $("#drawerSearch"); if(s) s.value = "";
         paintDrawer();
+        return;
+      }
+      const rk = e.target.closest("[data-retake]");
+      if(rk){
+        const code = rk.dataset.retake, tid = rk.dataset.term;
+        const list = S.retakes[code] || (S.retakes[code] = []);
+        if(list.indexOf(tid) < 0) list.push(tid);
+        save(); render(); closeDrawer();
+        toast(code + " marked as a retake in " + ((DEG.terms[termIndexOf(tid)] || {}).label || tid));
         return;
       }
       const pick = e.target.closest("[data-pick]");
