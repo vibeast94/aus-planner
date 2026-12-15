@@ -1,0 +1,1008 @@
+
+=== fix_prereqs run ===
+RECORD MCE 488.t: "MCE 488" -> "Introduction to Computational Fluid Dynamics (CFD)"
+RECORD MCE 488.d: "" -> "Explores discretization techniques and solution algorithms; finite difference solutions to classical model equations pertinent to wave phenomena, diffusion phenomena, or equilibrium, boundary and initial conditions and stability considerations, application into equations of fluid mechanics and heat transfer, using software packages in solving CFD problems"
+RECORD MCE 488.pr: null -> "Prerequisite: MCE 325; prerequisite/concurrent: MCE 344."
+RECORD MCE 488.hrs: null -> ["2", "3", "3"]
+RECORD COE 457.d: "" -> "Focuses on Internet and Internet of Things (IoT) programming. Topics include programming using Internet and IoT protocols, advanced JavaScript programming, NSQL databases, cross-platform web-application development, and architectures for Internet of Things"
+RECORD COE 457.pr: "Prerequisites not listed in the 2026–27 catalogue extract — confirm with the department." -> "Prerequisites: COE 371 and CMP 310."
+RECORD COE 457.hrs: null -> ["3", "1", "3"]
+PR ELP 211: "" -> "Prerequisite: admission to the English Bridge program."
+PR ELP 221: "" -> "Prerequisite: placement into ELP 221."
+PR ELP 232: "" -> "Prerequisite: placement into ELP 232."
+PR ARC 201: "" -> "Prerequisites: DES 112, DES 121, DES 122, DES 132, MTH 003 or MTH 111 or MTH 103, and WRI 101 or WRI 102."
+PR ARC 202: "" -> "Prerequisite: ARC 201."
+PR ARC 221: "" -> "Prerequisite: DES 122."
+PR ARC 222: "" -> "Prerequisite: DES 122."
+PR ARC 232: "" -> "Prerequisite: ARC 201 or IDE 201."
+PR ARC 233: "" -> "Prerequisite: DES 132."
+PR ARC 237: "" -> "Prerequisite: DES 131."
+PR ARC 245: "" -> "Prerequisite: sophomore I standing."
+PR ARC 265: "" -> "Prerequisite: DES 132."
+PR ARC 271: "" -> "Prerequisite: DES 101 or DES 131."
+PR ARC 281: "" -> "Prerequisite/ concurrent: ARC 201 or IDE 201."
+PR ARC 301: "" -> "Prerequisites: ARC 202 or IDE 202, and PHY 104."
+PR ARC 302: "" -> "Prerequisite: ARC 301."
+PR ARC 311: "" -> "Prerequisite/concurrent: ARC 201 or IDE 201."
+PR ARC 316: "" -> "Prerequisite: ARC 201 or IDE 201 or GRD 221, or DES 160 and DES 362."
+PR ARC 331: "" -> "Prerequisite: ARC 232."
+PR ARC 342: "" -> "Prerequisites: ARC 201 or IDE 201, and PHY 104."
+PR ARC 354: "" -> "Prerequisite: PHY 100 or PHY 101 or PHY 104."
+PR ARC 366: "" -> "Prerequisite: ARC 201 or IDE 201."
+PR ARC 382: "" -> "Prerequisite: ARC 202."
+PR ARC 397: "" -> "Prerequisites: ARC 302 and approval of internship coordinator."
+PR ARC 401: "" -> "Prerequisites: ARC 232 and ARC 302."
+PR ARC 402: "" -> "Prerequisite: ARC 401."
+PR ARC 421: "" -> "Prerequisites: ARC 221, ARC 222, and ENG 203 or ENG 204."
+PR ARC 424: "" -> "Prerequisite: ENG 203 or ENG 204."
+PR ARC 433: "" -> "Prerequisite: ARC 202 or ARC 233 or IDE 202."
+PR ARC 437: "" -> "Prerequisite: ARC 202 or ARC 237 or IDE 202."
+PR ARC 451: "" -> "Prerequisite/concurrent: ARC 401."
+PR ARC 463: "" -> "Prerequisite: junior standing."
+PR ARC 465: "" -> "Prerequisite: ARC 301 or IDE 301."
+PR ARC 474: "" -> "Prerequisite/concurrent: ARC 301."
+PR ARC 497: "" -> "Prerequisite: ARC 202."
+PR ARC 501: "" -> "Prerequisite: ARC 402."
+PR ARC 502: "" -> "Prerequisite: ARC 501."
+PR ARC 561: "" -> "Prerequisite: ARC 301 or IDE 301."
+PR ARC 581: "" -> "Prerequisite/concurrent: ARC 401."
+PR ARC 591: "" -> "Prerequisite: consent of the department."
+PR ARC 592: "" -> "Prerequisite: consent of the department."
+PR DES 170: "" -> "Prerequisite: DES 101 or DES 131."
+PR DES 200: "" -> "Prerequisite: DES 101 or DES 131 or MDC 101 or NGN 110 or BIS 101 or STA 201 or STA 202."
+PR DES 230: "" -> "Prerequisites: DES 111, DES 112 and DES 132."
+PR DES 231: "" -> "Prerequisites/concurrent: WRI 102 and sophomore standing."
+PR DES 232: "" -> "Prerequisites: DES 101 or DES 131, and ENG 203 or ENG 204."
+PR DES 270: "" -> "Prerequisites: DES 101 or DES 131, and sophomore standing."
+PR DES 275: "" -> "Prerequisite: DES 101 or DES 131."
+PR DES 300: "" -> "Prerequisite: DES 230."
+PR DES 360: "" -> "Prerequisite: DES 231."
+PR DES 370: "" -> "Prerequisite: ARC 201 or DES 230 or DES 270 or IDE 201 or FMD 201 or GRD 201, or DES 101 and MCE 236L."
+PR DES 374: "" -> "Prerequisite: DES 101 or DES 131."
+PR DES 397: "" -> "Prerequisites: Junior II standing and approval of internship coordinator."
+PR DES 462: "" -> "Prerequisite: DES 300."
+PR DES 475: "" -> "Prerequisite: DES 300."
+PR DES 480: "" -> "Prerequisites: DES 462 and DES 475."
+PR DES 497: "" -> "Prerequisite/concurrent: DES 300 or ARC 202 or IDE 202 or FMD 202 or GRD 202."
+PR FLM 332: "" -> "Prerequisite: DES 230 or FLM 210 or MDC 101 or FMD 201 or GRD 201."
+PR FLM 410: "" -> "Prerequisite: FLM 310 or FLM 332."
+PR FMD 201: "" -> "Prerequisites: DES 111, DES 112, DES 121 or DES 122, DES 132, MTH XXX and WRI 101."
+PR FMD 202: "" -> "Prerequisite: FMD 201."
+PR FMD 221: "" -> "Prerequisite: FMD 201."
+PR FMD 301: "" -> "Prerequisite: FMD 202."
+PR FMD 302: "" -> "Prerequisite: FMD 301."
+PR FMD 304: "" -> "Prerequisite: FMD 301."
+PR FMD 311: "" -> "Prerequisite: ARC 201 or DES 230 or IDE 201 or FMD 201 or GRD 201 or MDC 200."
+PR FMD 360: "" -> "Prerequisite: DES 231."
+PR FMD 397: "" -> "Prerequisites: FMD 302 and approval of internship coordinator."
+PR FMD 404: "" -> "Prerequisite: FMD 302."
+PR FMD 406: "" -> "Prerequisites: FMD 404 and FMD 450."
+PR FMD 450: "" -> "Prerequisite: FMD 302."
+PR GRD 201: "" -> "Prerequisites: DES 111, DES 112, DES 121 or DES 122, DES 132, MTH XXX and WRI 101."
+PR GRD 202: "" -> "Prerequisite: GRD 201."
+PR GRD 213: "" -> "Prerequisite/concurrent: ART 111 or DES 111."
+PR GRD 221: "" -> "Prerequisite: DES 101 or DES 131."
+PR GRD 231: "" -> "Prerequisite/concurrent: ARC 201 or DES 230 or IDE 201 or FMD 201 or GRD 201."
+PR GRD 301: "" -> "Prerequisites: GRD 202 and GRD 331."
+PR GRD 302: "" -> "Prerequisite: GRD 301."
+PR GRD 312: "" -> "Prerequisite: GRD 213 or ART 211."
+PR GRD 313: "" -> "Prerequisites: GRD 213 or ART 211, and ENG 203 or ENG 204."
+PR GRD 320: "" -> "Prerequisite: GRD 201 or ARC 201 or ART 211 or DES 230 or IDE 201 or FMD 201."
+PR GRD 326: "" -> "Prerequisite: GRD 202 or ARC 202 or DES 300 or IDE 202 or FMD 202."
+PR GRD 327: "" -> "Prerequisite: GRD 221 or ARC 316, or DES 160 and DES 362."
+PR GRD 328: "" -> "Prerequisite: GRD 202 or ARC 202 or DES 202 or DES 230 or FMD 202."
+PR GRD 331: "" -> "Prerequisites: GRD 201 and GRD 213."
+PR GRD 342: "" -> "Prerequisite: GRD 301."
+PR GRD 361: "" -> "Prerequisite/concurrent: DES 360 or FMD 360."
+PR GRD 397: "" -> "Prerequisites: GRD 302 and approval of internship coordinator."
+PR GRD 401: "" -> "Prerequisite: GRD 302."
+PR GRD 406: "" -> "Prerequisite: GRD 401."
+PR IDE 201: "" -> "Prerequisites: DES 112, DES 121, DES 122, DES 132, and MTH 001 or MTH 003 or MTH 103 or MTH 111, and WRI 101."
+PR IDE 202: "" -> "Prerequisite: IDE 201."
+PR IDE 225: "" -> "Prerequisites: DES 101 or DES 131, and WRI 101."
+PR IDE 251: "" -> "Prerequisites: DES 101 or DES 131, and WRI 101."
+PR IDE 301: "" -> "Prerequisites: IDE 202 or ARC 202, and PHY 104."
+PR IDE 302: "" -> "Prerequisite: IDE 301."
+PR IDE 334: "" -> "Prerequisites: DES 132, and ENG 203 or ENG 204."
+PR IDE 335: "" -> "Prerequisite/concurrent: IDE 201 or ARC 201."
+PR IDE 352: "" -> "Prerequisite: PHY 104; prerequisite/concurrent: IDE 201 or ARC 201."
+PR IDE 397: "" -> "Prerequisites: Junior II standing and approval of internship coordinator."
+PR IDE 401: "" -> "Prerequisite: IDE 302."
+PR IDE 402: "" -> "Prerequisite: IDE 302."
+PR IDE 434: "" -> "Prerequisite: IDE 239 or ARC 232."
+PR IDE 463: "" -> "Prerequisite: junior standing."
+PR UPL 302: "" -> "Prerequisites: junior standing, any 100- level MTH course, and WRI 101."
+PR ARA 105: "" -> "Prerequisite: placement test."
+PR ARA 106: "" -> "Prerequisite: placement test."
+PR ARA 203: "" -> "Prerequisite: placement test."
+PR ARA 308: "" -> "Prerequisite: permission of instructor."
+PR ARA 280: "Prerequisite: oral placement test." -> "Prerequisite/concurrent: WRI 101."
+PR BIO 101: "" -> "Prerequisite/concurrent: BIO 101L."
+PR BIO 101L: "" -> "Prerequisite/concurrent: BIO 101."
+PR BIO 102: "" -> "Prerequisites: BIO 101 and BIO 101L; Prerequisite/concurrent: BIO 102L."
+PR BIO 102L: "" -> "Prerequisite/concurrent: BIO 102."
+PR BIO 210: "" -> "Prerequisites: BIO 101 and BIO 101L."
+PR BIO 251: "" -> "Prerequisites: BIO 102 and BIO 102L."
+PR BIO 260: "" -> "Prerequisites: BIO 101 and BIO 101L."
+PR BIO 310: "" -> "Prerequisite: BIO 210."
+PR BIO 330: "" -> "Prerequisite: BIO 251."
+PR BIO 332: "" -> "Prerequisite/concurrent: BIO 260."
+PR BIO 335: "" -> "Prerequisites: BIO 101 and BIO 101L."
+PR BIO 341: "" -> "Prerequisite: BIO 210."
+PR BIO 347: "" -> "Prerequisite: BIO 210."
+PR BIO 351: "" -> "Prerequisite: BIO 251."
+PR BIO 355: "" -> "Prerequisite: BIO 335."
+PR BIO 361: "" -> "Prerequisite/concurrent: BIO 260."
+PR BIO 371: "" -> "Prerequisite: BIO 210."
+PR BIO 372: "" -> "Prerequisite: BIO 210."
+PR BIO 421: "" -> "Prerequisite: BIO 251."
+PR BIO 435: "" -> "Prerequisite: BIO 335."
+PR BIO 481: "" -> "Prerequisite: BIO 335."
+PR BIO 490: "" -> "Prerequisite: junior II standing."
+PR BIO 491: "" -> "Prerequisite: senior standing."
+PR BIO 492: "" -> "Prerequisite: senior standing."
+PR CHM 102: "" -> "Prerequisites: CHM 101 and CHM 101L; prerequisite/concurrent: CHM 102L."
+PR CHM 102L: "" -> "Prerequisite/concurrent: CHM 102."
+PR CHM 215: "" -> "Prerequisites: CHM 102 and CHM 102L."
+PR CHM 216: "" -> "Prerequisite: CHM 215."
+PR CHM 217: "" -> "Prerequisite: CHM 215."
+PR CHM 218: "" -> "Prerequisites: CHM 216 and CHM 217."
+PR CHM 242: "" -> "Prerequisites: CHM 102 and CHM 102L."
+PR CHM 243: "" -> "Prerequisite/concurrent: CHM 242."
+PR CHM 315: "" -> "Prerequisite: CHM 216."
+PR CHM 325: "" -> "Prerequisites: CHM 102 and CHM 102L."
+PR CHM 326: "" -> "Prerequisite/concurrent: CHM 325."
+PR CHM 330: "" -> "Prerequisites: CHM 102, CHM 102L and MTH 104."
+PR CHM 331: "" -> "Prerequisite: CHM 330 or CHE 214."
+PR CHM 333: "" -> "Prerequisite/concurrent: CHM 330."
+PR CHM 334: "" -> "Prerequisite/concurrent: CHM 350."
+PR CHM 345: "" -> "Prerequisites/concurrent: CHM 242 and CHM 243."
+PR CHM 350: "" -> "Prerequisite: CHM 215."
+PR CHM 362: "" -> "Prerequisite/concurrent: CHM 350."
+PR CHM 368: "" -> "Prerequisite/concurrent: CHM 350."
+PR CHM 382: "" -> "Prerequisite: CHM 215."
+PR CHM 415: "" -> "Prerequisite: CHM 216."
+PR CHM 420: "" -> "Prerequisite/concurrent: CHM 350."
+PR CHM 430: "" -> "Prerequisite/concurrent: CHM 350."
+PR CHM 436: "" -> "Prerequisite/concurrent: CHM 350."
+PR CHM 490: "" -> "Prerequisite: junior II standing."
+PR CHM 491: "" -> "Prerequisite: senior standing."
+PR DSC 210: "" -> "Prerequisite: STA 201."
+PR DSC 220: "" -> "Prerequisites: CMP 120, DSC 210 and MTH 213."
+PR DSC 250: "" -> "Prerequisites: CMP 120 and STA 201."
+PR DSC 280: "" -> "Prerequisites: MTH 104 and STA 201."
+PR DSC 310: "" -> "Prerequisite: DSC 250."
+PR DSC 320: "" -> "Prerequisite: STA 201 or STA 202 or NGN 211."
+PR DSC 330: "" -> "Prerequisites: DSC 280 and MTH 221."
+PR DSC 380: "" -> "Prerequisites: DSC 250 and DSC 330."
+PR DSC 385: "" -> "Prerequisites: DSC 280 and MTH 221."
+PR DSC 410: "" -> "Prerequisite: DSC 380."
+PR DSC 420: "" -> "Prerequisite: DSC 385."
+PR DSC 430: "" -> "Prerequisite: DSC 330."
+PR DSC 450: "" -> "Prerequisites: DSC 310 and DSC 385."
+PR DSC 460: "" -> "Prerequisite: DSC 330."
+PR DSC 470: "" -> "Prerequisite: DSC 380."
+PR DSC 480: "" -> "Prerequisite: DSC 380."
+PR DSC 490: "" -> "Prerequisite: senior standing."
+PR DSC 497: "" -> "Prerequisites: junior standing and approval of the internship coordinator."
+PR ENG 203: "" -> "Prerequisite: WRI 102."
+PR ENG 207: "" -> "Prerequisite: ENG 204."
+PR ENG 208: "" -> "Prerequisite: ENG 203 or ENG 204."
+PR ENG 224: "" -> "Prerequisite: WRI 102."
+PR ENG 225: "" -> "Prerequisites: ENG 203 or ENG 204, and sophomore standing."
+PR ENG 331: "" -> "Prerequisites: ENG 203 or ENG 204, and ENG 223."
+PR ENG 382: "" -> "Prerequisite: ENG 223 or ENG 224 or ENG 234."
+PR ENG 401: "" -> "Prerequisite: ENG 223 or ENG 224."
+PR ENG 420: "" -> "Prerequisites: ENG 203 or ENG 204, and ENG 223."
+PR ENG 490: "" -> "Prerequisite: senior standing."
+PR ENG 495: "" -> "Prerequisite: junior standing."
+PR ENG 497: "" -> "Prerequisites: junior II standing and approval of the internship coordinator."
+PR ENV 150: "" -> "Prerequisites: CHM 101 and CHM 101L, or CHM 104 or ENV 100."
+PR ENV 201: "" -> "Prerequisites: CHM 101 and CHM 101L."
+PR ENV 252: "" -> "Prerequisites: CHM 102 and CHM 102L."
+PR ENV 253: "" -> "Prerequisite/concurrent: ENV 252."
+PR ENV 280: "" -> "Prerequisite: ENV 100 or ENV 150 or ENV 201."
+PR ENV 311: "" -> "Prerequisites: BIO 251 and MTH 103."
+PR ENV 352: "" -> "Prerequisite: CHM 215."
+PR ENV 356: "" -> "Prerequisite: ENV 100 or ENV 201 or ENV 252."
+PR ENV 365: "" -> "Prerequisites: ENV 100 or ENV 150 or ENV 201, and junior standing."
+PR ENV 451: "" -> "Prerequisite: ENV 201."
+PR ENV 465: "" -> "Prerequisites: ENV 252, STA 201 and junior standing."
+PR ENV 490: "" -> "Prerequisite: junior II standing."
+PR ENV 491: "" -> "Prerequisite: ENV 490."
+PR ENV 497: "" -> "Prerequisites: junior II standing and approval of internship coordinator."
+PR INS 300: "" -> "Prerequisites: Junior I standing, INS 120 and STA 202."
+PR INS 322: "" -> "Prerequisites: ECO 202 and POL 202."
+PR INS 490: "" -> "Prerequisites: INS 300 and senior standing."
+PR INS 497: "" -> "Prerequisites: junior II standing and approval of internship coordinator."
+PR INS 499: "" -> "Prerequisites: CGPA of 3."
+PR MDC 102: "" -> "Prerequisite/concurrent: WRI 102."
+PR MDC 150: "" -> "Prerequisite/concurrent: WRI 102."
+PR MDC 215: "" -> "Prerequisite: ENG 203 or ENG 204."
+PR MDC 217: "" -> "Prerequisite: ENG 203 or ENG 204."
+PR MDC 219: "" -> "Prerequisite: ENG 203 or ENG 204."
+PR MDC 222: "" -> "Prerequisites/concurrent: MDC 231 and MKT 201."
+PR MDC 225: "" -> "Prerequisite: MDC 150."
+PR MDC 231: "" -> "Prerequisite: MDC 150."
+PR MDC 275: "" -> "Prerequisite/concurrent: MDC 231."
+PR MDC 302: "" -> "Prerequisites: MDC 101, MDC 150 and WRI 102."
+PR MDC 307: "" -> "Prerequisite: ENG 203 or ENG 204."
+PR MDC 309: "" -> "Prerequisites: MDC 231 and junior standing."
+PR MDC 310: "" -> "Prerequisites: MDC 222 or MDC 275, and MDC 231."
+PR MDC 311: "" -> "Prerequisites: MDC 225 and STA 202."
+PR MDC 320: "" -> "Prerequisite: ENG 203 or ENG 204."
+PR MDC 321: "" -> "Prerequisite: MDC 222 or MDC 275."
+PR MDC 322: "" -> "Prerequisite: MDC 222."
+PR MDC 323: "" -> "Prerequisite: MDC 222."
+PR MDC 326: "" -> "Prerequisite: MDC 222."
+PR MDC 329: "" -> "Prerequisite: MDC 225."
+PR MDC 360: "" -> "Prerequisites: MDC 222 or MDC 275, and MDC 225."
+PR MDC 366: "" -> "Prerequisite: ENG 203 or ENG 204."
+PR MDC 367: "" -> "Prerequisite: MDC 222."
+PR MDC 371: "" -> "Prerequisite: MDC 275."
+PR MDC 374: "" -> "Prerequisite: MDC 275."
+PR MDC 376: "" -> "Prerequisite: MDC 222 or MDC 275."
+PR MDC 377: "" -> "Prerequisite: MDC 222 or MDC 275."
+PR MDC 378: "" -> "Prerequisite: ENG 203 or ENG 204 or MDC 231."
+PR MDC 381: "" -> "Prerequisite: MDC 275."
+PR MDC 385: "" -> "Prerequisite: ENG 203 or ENG 204."
+PR MDC 424: "" -> "Prerequisites: MDC 323 and MDC 326."
+PR MDC 474: "" -> "Prerequisites: MDC 371 and MDC 381."
+PR MDC 479: "" -> "Prerequisite: MDC 474."
+PR MDC 480: "" -> "Prerequisite: MDC 311."
+PR MDC 485: "" -> "Prerequisites: MDC 322 and MDC 424."
+PR MDC 497: "" -> "Prerequisites: MDC 323 and MDC 326, or MDC 371 and MDC 381."
+PR MTH 102: "" -> "Prerequisite: MTH 002 or any AUS math placement test."
+PR MTH 111: "Prerequisite: MTH 001 or an MTH 003 or Architecture Math Placement de Test or Engineering Math Placement Test." -> "Prerequisite: MTH 001 or MTH 003 or Architecture Math Placement Test or Engineering Math Placement Test."
+PR MTH 243: "" -> "Prerequisite: sophomore standing."
+PR MTH 304: "" -> "Prerequisite: MTH 102 or MTH 103 or MTH 111."
+PR MTH 305: "" -> "Prerequisites: MTH 102 or MTH 103 or MTH 111, and STA 201 or STA 202 or NGN 211 or QBA 201."
+PR MTH 307: "" -> "Prerequisites: MTH 102 or MTH 103 or MTH 111, and STA 201 or STA 202 or NGN 211 or QBA 201."
+PR MTH 308: "" -> "Prerequisites: MTH 102 or MTH 103 or MTH 111, and STA 202 or QBA 201 or STA 201 or NGN211."
+PR MTH 311: "" -> "Prerequisites: MTH 203, MTH 213 and MTH 221."
+PR MTH 312: "" -> "Prerequisite: MTH 203."
+PR MTH 313: "" -> "Prerequisite: MTH 203 or MTH 213 or MTH 221."
+PR MTH 320: "" -> "Prerequisite: MTH 221."
+PR MTH 325: "" -> "Prerequisite/concurrent: MTH 221."
+PR MUS 252: "" -> "Prerequisite: audition with instructor."
+PR MUS 255: "" -> "Prerequisite: audition with instructor."
+PR MUS 352: "" -> "Prerequisite: audition with instructor."
+PR MUS 355: "" -> "Prerequisite: audition with instructor."
+PR PHY 104: "" -> "Prerequisite/concurrent: MTH 103 or MTH 111."
+PR PHY 106: "" -> "Prerequisites: PHY 101 and PHY 101L."
+PR PHY 113: "" -> "Prerequisites/concurrent: PHY 101 and MTH 103."
+PR PHY 200L: "" -> "Prerequisites: PHY 106 and PHY 201."
+PR PHY 201: "" -> "Prerequisites: PHY 102 and PHY 102L."
+PR PHY 203: "" -> "Prerequisite: PHY 102."
+PR PHY 301: "" -> "Prerequisites: PHY 102 and PHY 102L."
+PR PHY 310: "" -> "Prerequisites: PHY 102, and MTH 205 or MTH 225."
+PR PHY 313: "" -> "Prerequisites: PHY 102 and PHY 102L."
+PR PHY 320: "" -> "Prerequisites: PHY 101, and MTH 205 or MTH 225."
+PR PHY 330: "" -> "Prerequisites: PHY 102 and MTH 203."
+PR PHY 332: "" -> "Prerequisite: PHY 201."
+PR PHY 350: "" -> "Prerequisite: PHY 201; prerequisite/concurrent: PHY 310."
+PR PHY 360: "" -> "Prerequisites: PHY 102, and MTH 205 or MTH 221 or MTH 225."
+PR PHY 397: "" -> "Prerequisites: junior II standing and approval of internship coordinator."
+PR PHY 400L: "" -> "Prerequisites: PHY 201 and PHY 203."
+PR PHY 460: "" -> "Prerequisites: PHY 106, PHY 201 and PHY 310."
+PR PHY 491: "" -> "Prerequisites: senior standing and PHY 201."
+PR PHY 492: "" -> "Prerequisites: senior standing and PHY 201."
+PR POL 409: "" -> "Prerequisite: INS 300."
+PR PSY 250: "" -> "Prerequisite: PSY 101."
+PR PSY 331: "" -> "Prerequisite: PSY 250."
+PR PSY 350: "" -> "Prerequisites: PSY 250 and ENG 204."
+PR PSY 403: "" -> "Prerequisites: PSY 250 and junior I standing."
+PR PSY 404: "" -> "Prerequisites: PSY 350 and senior standing."
+PR PSY 490: "" -> "Prerequisites: PSY 350 and senior standing."
+PR PSY 497: "" -> "Prerequisites: PSY 403 and junior II standing."
+PR SOC 370: "" -> "Prerequisite: ANT 205 or HIS 208 or POL 201 or SOC 201 or SOC 203."
+PR STA 201: "" -> "Prerequisite: MTH 103 or MTH 111."
+PR STA 202: "" -> "Prerequisite: MTH 100 or MTH 102 or MTH 103 or MTH 111."
+PR STA 233: "" -> "Prerequisite: STA 201 or STA 202 or NGN 211 or QBA 201."
+PR STA 301: "" -> "Prerequisite: STA 201 or STA 202 or NGN 211 or QBA 201."
+PR STA 401: "" -> "Prerequisites: CMP 120 or ISA 201 or STA 301 or MTH 243, and STA 201 or STA 202 or NGN 211 or QBA 201."
+PR THE 351: "" -> "Prerequisite: THE 251 (earned 3 credit hours)."
+PR THE 352: "" -> "Prerequisite: ENG 203 or ENG 204."
+PR TRA 210: "" -> "Prerequisite/concurrent: WRI 101."
+PR TRA 220: "" -> "Prerequisite: WRI 102."
+PR TRA 230: "" -> "Prerequisite: WRI 102."
+PR TRA 301: "" -> "Prerequisite: TRA 210 or TRA 220, or ARA 101 and MDC 150."
+PR TRA 307: "" -> "Prerequisite: TRA 210 or TRA 220."
+PR WRI 001: "" -> "Prerequisite: EPT score less than 4."
+PR WRI 221: "" -> "Prerequisite/concurrent: ENG 203 or ENG 204."
+PR WST 300: "Prerequisites: topic specific." -> "Prerequisite: ENG 203 or ENG 204 or HIS 208 or WST 240 or WST 250."
+PR BME 210: "" -> "Prerequisites: BIO 101, BIO 101L and WRI 102."
+PR BME 410: "" -> "Prerequisite/concurrent: BIO 210."
+PR BME 420: "" -> "Prerequisite: ELE 225 or ELE 341."
+PR BME 424L: "" -> "Prerequisite/concurrent: BME 420."
+PR CBE 236: "" -> "Prerequisites: BIO 101 and BIO 101L; prerequisite/concurrent: CHM 215."
+PR CBE 384: "" -> "Prerequisite/concurrent: CHE 321."
+PR CBE 414: "" -> "Prerequisites: BIO 101, CHE 214, CHE 329 and CHM 217."
+PR CBE 441: "" -> "Prerequisite: CHE 329."
+PR CBE 445: "" -> "Prerequisite: CBE 236."
+PR CBE 446: "" -> "Prerequisite: CHE 321."
+PR CBE 448: "" -> "Prerequisites/concurrent: CHE 240 and CHE 329."
+PR CBE 453L: "" -> "Prerequisite/concurrent: CBE 384."
+PR CBE 483: "" -> "Prerequisite: BIO 210 or CHE 300."
+PR CBE 490: "" -> "Prerequisite: ENG 204; prerequisites/concurrent: IEN 301 and CHE 432."
+PR CBE 491: "" -> "Prerequisite: CBE 490."
+PR CBE 497: "" -> "Prerequisites: ENG 204, junior standing and approval of internship coordinator."
+PR CEM 200: "" -> "Prerequisites: CVE 111 and NGN 112; prerequisite/concurrent: CEM 201."
+PR CEM 201: "" -> "Prerequisite/concurrent: CEM 200."
+PR CEM 250: "" -> "Prerequisite: CEM 200; prerequisite/concurrent: CEM 251."
+PR CEM 251: "" -> "Prerequisite: CEM 201; prerequisite/concurrent: CEM 250."
+PR CEM 300: "" -> "Prerequisites: CEM 250 and CVE 367; prerequisite/concurrent: CEM 301."
+PR CEM 301: "" -> "Prerequisite: CEM 251; prerequisite/concurrent: CEM 300."
+PR CEM 325: "" -> "Prerequisite: CVE 223."
+PR CEM 350: "" -> "Prerequisites: CEM 250 and CVE 367."
+PR CEM 360: "" -> "Prerequisites: CEM 250 and CVE 367."
+PR CEM 410: "" -> "Prerequisites: CEM 250 and CVE 224."
+PR CEM 415: "" -> "Prerequisite: CVE 243."
+PR CEM 420: "" -> "Prerequisites: CEM 250 and CVE 243."
+PR CEM 430: "" -> "Prerequisite: CEM 250."
+PR CEM 440: "" -> "Prerequisite: CEM 250."
+PR CEM 450: "" -> "Prerequisite: CEM 325."
+PR CEM 490: "" -> "Prerequisites: ENG 204 and senior standing; prerequisite/concurrent: IEN 301."
+PR CEM 491: "" -> "Prerequisite: CEM 490."
+PR CEM 497: "" -> "Prerequisites: ENG 204, junior standing and approval of internship coordinator."
+PR CHE 205: "" -> "Prerequisites: CHM 101, CHM 101L and MTH 103."
+PR CHE 206: "" -> "Prerequisite: CHE 205; prerequisites/concurrent: CHM 102, CHM 102L and WRI 102."
+PR CHE 214: "" -> "Prerequisite/concurrent: CHE 206."
+PR CHE 230: "" -> "Prerequisite/concurrent: CHM 215."
+PR CHE 240: "" -> "Prerequisite: CHE 205; prerequisites/concurrent: MTH 225, or MTH 205 and MTH 221."
+PR CHE 300: "" -> "Prerequisites: PHY 101 and PHY 101L; prerequisites/concurrent: CHE 214, and MTH 205 or MTH 225."
+PR CHE 304: "" -> "Prerequisite: CHE 214; prerequisite/concurrent: MTH 203."
+PR CHE 307: "" -> "Prerequisites: CHE 206, and MTH 205 or MTH 225; prerequisite/concurrent: CHE 300."
+PR CHE 321: "" -> "Prerequisite: CHE 240; prerequisite/concurrent: CHE 307."
+PR CHE 329: "" -> "Prerequisite: CHE 307."
+PR CHE 350: "" -> "Prerequisite: NGN 211; prerequisites/concurrent: CHE 214 and CHE 307."
+PR CHE 412: "" -> "Prerequisites/concurrent: CHE 304, CHE 329 and CHM 217."
+PR CHE 421: "" -> "Prerequisites/concurrent: CHE 321, and CBE 414 or CHE 412."
+PR CHE 432: "" -> "Prerequisites: CBE 236 or CHE 230, and CHE 321; prerequisite/concurrent: CBE 414 or CHE 412."
+PR CHE 433: "" -> "Prerequisite: senior standing."
+PR CHE 434: "" -> "Prerequisite: CHM 215; prerequisite/concurrent: CHE 412."
+PR CHE 436: "" -> "Prerequisite/concurrent: CHE 432."
+PR CHE 442: "" -> "Prerequisite: CHE 304 or MCE 341."
+PR CHE 443: "" -> "Prerequisite: senior standing."
+PR CHE 451: "" -> "Prerequisites: CHE 321 and CHE 350; prerequisite/concurrent: CBE 414 or CHE 412."
+PR CHE 452: "" -> "Prerequisite: CHE 350; prerequisite/concurrent: CHE 421."
+PR CHE 461: "" -> "Prerequisite/concurrent: CHE 412."
+PR CHE 467: "" -> "Prerequisites: CHM 101 and CHM 101L."
+PR CHE 470: "" -> "Prerequisite/concurrent: CHE 412."
+PR CHE 472: "" -> "Prerequisite/concurrent: CHE 329."
+PR CHE 473: "" -> "Prerequisite: CHE 329."
+PR CHE 490: "" -> "Prerequisite: ENG 204; prerequisites/concurrent: IEN 301 and CHE 432."
+PR CHE 491: "" -> "Prerequisite: CHE 490."
+PR CHE 497: "" -> "Prerequisites: ENG 204, junior standing and approval of internship coordinator."
+PR CMP 497: "" -> "Prerequisites: ENG 204, junior standing and approval of internship coordinator."
+PR COE 242: "" -> "Prerequisites: CMP 120, COE 221 and ELE 211."
+PR COE 444: "Prerequisites: COE 371 and CMP 310." -> "Prerequisite: COE 371."
+PR COE 497: "" -> "Prerequisites: ENG 204, junior standing and approval of internship coordinator."
+PR CVE 202: "" -> "Prerequisite/concurrent: CVE 224."
+PR CVE 222: "" -> "Prerequisites: PHY 101 and PHY 101L."
+PR CVE 223: "" -> "Prerequisite: CVE 222 or MCE 220 or MCE 224."
+PR CVE 224: "" -> "Prerequisites: CVE 223, CHM 101 and CHM 101L; prerequisite/concurrent: CVE 202."
+PR CVE 232: "" -> "Prerequisite: NGN 110."
+PR CVE 240: "" -> "Prerequisites: CVE 222 and MTH 104."
+PR CVE 243: "" -> "Prerequisites: MTH 104 and NGN 112."
+PR CVE 263: "" -> "Prerequisites: CVE 243 and NGN 211."
+PR CVE 267: "" -> "Prerequisite: NGN 211."
+PR CVE 301: "" -> "Prerequisite: CVE 223."
+PR CVE 303: "" -> "Prerequisite: NGN 211; prerequisite/concurrent: CVE 331."
+PR CVE 312: "" -> "Prerequisite: CVE 301."
+PR CVE 313: "" -> "Prerequisites: CVE 224 and CVE 301."
+PR CVE 325: "" -> "Prerequisites: NGN 112, NGN 211 and MTH 225."
+PR CVE 331: "" -> "Prerequisites: CVE 223 and CVE 232; prerequisite/concurrent: CVE 303."
+PR CVE 333: "" -> "Prerequisite: CVE 331."
+PR CVE 341: "" -> "Prerequisite: CVE 240."
+PR CVE 352: "" -> "Prerequisites: CHM 101 and CHM 101L, and CVE 240 or MCE 240 or CHE 300."
+PR CVE 363: "" -> "Prerequisite: CVE 263."
+PR CVE 367: "" -> "Prerequisite: CVE 267."
+PR CVE 410: "" -> "Prerequisites: CVE 301, and MTH 221 or MTH 225."
+PR CVE 411: "" -> "Prerequisite: CVE 313."
+PR CVE 414: "" -> "Prerequisite: CVE 313."
+PR CVE 441: "" -> "Prerequisite: CVE 341."
+PR CVE 442: "" -> "Prerequisite: CVE 331."
+PR CVE 446: "" -> "Prerequisite/concurrent: CVE 331."
+PR CVE 451: "" -> "Prerequisites/concurrent: CVE 341 and CVE 352."
+PR CVE 452: "" -> "Prerequisite/concurrent: CVE 341."
+PR CVE 456: "" -> "Prerequisite: CVE 263."
+PR CVE 460: "" -> "Prerequisite: CVE 263."
+PR CVE 461: "" -> "Prerequisite: CVE 263."
+PR CVE 463: "" -> "Prerequisite: CVE 367."
+PR CVE 467: "" -> "Prerequisites: CVE 111 and CVE 267."
+PR CVE 472: "" -> "Prerequisites: CVE 243 and senior standing."
+PR CVE 478: "" -> "Prerequisites: CVE 202 and CVE 224."
+PR CVE 490: "" -> "Prerequisites: ENG 204 and senior standing; prerequisite/concurrent: IEN 301."
+PR CVE 491: "" -> "Prerequisite: CVE 490."
+PR CVE 497: "" -> "Prerequisites: ENG 204, junior standing and approval of internship coordinator."
+PR EGM 361: "" -> "Prerequisite: sophomore II standing."
+PR EGM 362: "" -> "Prerequisite: sophomore II standing."
+PR EGM 363: "" -> "Prerequisite: IEN 301."
+PR EGM 364: "" -> "Prerequisite: sophomore II standing."
+PR ELE 212: "" -> "Prerequisites: ELE 211 or ELE 225, and MTH 205 or MTH 225."
+PR ELE 225: "" -> "Prerequisites: PHY 102 and PHY 102L."
+PR ELE 321: "" -> "Prerequisite: ELE 212."
+PR ELE 324: "" -> "Prerequisite: ELE 321."
+PR ELE 332L: "" -> "Prerequisite: ELE 341."
+PR ELE 341: "" -> "Prerequisite: ELE 241; prerequisite/concurrent: ELE 342L."
+PR ELE 342L: "" -> "Prerequisite/concurrent: ELE 341 or ISM 243."
+PR ELE 352: "" -> "Prerequisite: ELE 212."
+PR ELE 353: "" -> "Prerequisite: ELE 212 or ISM 361."
+PR ELE 353L: "" -> "Prerequisite: ELE 353."
+PR ELE 360: "" -> "Prerequisites: NGN 211 or STA 201, and ELE 320 or MTH 312 or prerequisite/concurrent: ELE 321 or ISM 351."
+PR ELE 361: "" -> "Prerequisite: ELE 321 or ELE 320; prerequisite/concurrent: ELE 360."
+PR ELE 361L: "" -> "Prerequisite: ELE 361."
+PR ELE 371: "" -> "Prerequisite: ELE 352."
+PR ELE 372L: "" -> "Prerequisite/concurrent: ELE 371."
+PR ELE 440: "" -> "Prerequisite: ISM 243 or prerequisite/concurrent: ELE 341."
+PR ELE 444: "" -> "Prerequisite: ELE 353 or MCE 410."
+PR ELE 451: "" -> "Prerequisite: ELE 361."
+PR ELE 452: "" -> "Prerequisite: ELE 361."
+PR ELE 453: "" -> "Prerequisite: ELE 311."
+PR ELE 454: "" -> "Prerequisite: ELE 311."
+PR ELE 456: "" -> "Prerequisites: CMP 120 or NGN 112, and MTH 221 or MTH 225; prerequisite/concurrent: ELE 360."
+PR ELE 457: "" -> "Prerequisite: ELE 311; prerequisite/concurrent: ELE 361."
+PR ELE 458: "" -> "Prerequisite/concurrent: ELE 360 or COE 375."
+PR ELE 459: "" -> "Prerequisite: ELE 311."
+PR ELE 460: "" -> "Prerequisites: NGN 112, NGN 211, and MTH 221 or MTH 225."
+PR ELE 471: "" -> "Prerequisites: ELE 321 or ISM 351, and ELE 353 or MCE 410."
+PR ELE 481: "" -> "Prerequisite: ELE 371."
+PR ELE 482: "" -> "Prerequisite: ELE 371."
+PR ELE 483: "" -> "Prerequisite: ELE 352."
+PR ELE 485: "" -> "Prerequisites: ELE 212 and ELE 241."
+PR ELE 486: "" -> "Prerequisites: ELE 241 and ELE 352."
+PR ELE 487: "" -> "Prerequisite: ELE 352."
+PR ELE 490: "" -> "Prerequisites: ENG 204, senior standing and permission of the department; prerequisites/concurrent: IEN 301 and COE 242."
+PR ELE 491: "" -> "Prerequisite: ELE 490."
+PR ELE 497: "" -> "Prerequisites: ENG 204, junior standing and approval of internship coordinator."
+PR EWE 331: "" -> "Prerequisites: CHM 101 and CHM 101L."
+PR EWE 333: "" -> "Prerequisites: CHM 101 and CHM 101L."
+PR INE 202: "" -> "Prerequisite: NGN 110."
+PR INE 216L: "" -> "Prerequisite: NGN 110."
+PR INE 222: "" -> "Prerequisite: INE 202; prerequisite/concurrent: MTH 225."
+PR INE 302: "" -> "Prerequisites: INE 216L or MCE 216L; and MCE 230; prerequisites/concurrent: INE 302L."
+PR INE 302L: "" -> "Prerequisite/concurrent: INE 302."
+PR INE 310: "" -> "Prerequisites: INE 202, and NGN 211 or STA 201."
+PR INE 311: "" -> "Prerequisite: NGN 211 or STA 201."
+PR INE 315: "" -> "Prerequisites: INE 222 and NGN 112."
+PR INE 322: "" -> "Prerequisite: INE 222; prerequisite/concurrent: MTH 203."
+PR INE 323: "" -> "Prerequisites: INE 202, and NGN 211 or STA 201."
+PR INE 331: "" -> "Prerequisites: INE 222, and NGN 211 or STA 201."
+PR INE 332: "" -> "Prerequisite: INE 331; prerequisite/concurrent: INE 322."
+PR INE 333: "" -> "Prerequisite: INE 331."
+PR INE 413: "" -> "Prerequisites: INE 322 and INE 323."
+PR INE 415: "" -> "Prerequisite: INE 311."
+PR INE 417: "" -> "Prerequisite: INE 311."
+PR INE 418: "" -> "Prerequisites: INE 310 and INE 332."
+PR INE 425: "" -> "Prerequisite: INE 323."
+PR INE 431: "" -> "Prerequisite: INE 332."
+PR INE 433: "" -> "Prerequisite: INE 332."
+PR INE 434: "" -> "Prerequisite: INE 332."
+PR INE 439: "" -> "Prerequisites: INE 302 and INE 302L."
+PR INE 450: "" -> "Prerequisite: senior standing."
+PR INE 460: "" -> "Prerequisite: INE 331 and EGM 364."
+PR INE 465: "" -> "Prerequisite/concurrent: INE 332."
+PR INE 490: "" -> "Prerequisite: ENG 204; prerequisites/concurrent: IEN 301, INE 311 and INE 332."
+PR INE 491: "" -> "Prerequisite: INE 490."
+PR INE 497: "" -> "Prerequisites: ENG 204, junior standing and approval of internship coordinator."
+PR ISM 210: "" -> "Prerequisite: ISM 216L or MCE 226L."
+PR ISM 216L: "" -> "Prerequisite: NGN 112."
+PR ISM 231: "" -> "Prerequisite: MCE 224."
+PR ISM 243: "" -> "Prerequisite: ELE 211."
+PR ISM 316L: "" -> "Prerequisite: ISM 216L or MCE 226L."
+PR ISM 351: "" -> "Prerequisites: ELE 211 and MTH 225."
+PR ISM 361: "" -> "Prerequisites: MCE 224 and MTH 225; prerequisites/concurrent: ISM 243; and ISM 316L or MCE 326L."
+PR ISM 364L: "" -> "Prerequisites: ISM 231, and ELE 353 or MCE 410."
+PR ISM 371: "" -> "Prerequisite: ISM 243."
+PR ISM 382: "" -> "Prerequisite: ISM 351; prerequisite/concurrent: ELE 360."
+PR ISM 383: "" -> "Prerequisites: ISM 351, and ISM 216L or MCE 226L; prerequisite/concurrent: ELE 360."
+PR ISM 391L: "" -> "Prerequisite: ISM 364L."
+PR ISM 411: "" -> "Prerequisites: ISM 243 and ISM 351."
+PR ISM 412: "" -> "Prerequisites: ELE 360, ISM 351 and MTH 225."
+PR ISM 433: "" -> "Prerequisites: NGN 112, and ISM 316L or MCE 326L."
+PR ISM 442: "" -> "Prerequisite: ELE 341 or ISM 243."
+PR ISM 484: "" -> "Prerequisites: ISM 371 and MTH 225."
+PR ISM 490: "" -> "Prerequisites: senior standing, ENG 204, ISM 210, MCE 223 and MCE 236L; prerequisites/concurrent: IEN 301 and ISM 383."
+PR ISM 491: "" -> "Prerequisite: ISM 490."
+PR ISM 497: "" -> "Prerequisites: junior II standing and approval of internship coordinator."
+PR MCE 224: "" -> "Prerequisites: MTH 104, PHY 101 and PHY 101L."
+PR MCE 487: "Prerequisite: MCE 325; prerequisite/concurrent: MCE 344." -> "Prerequisites: MCE 240 and MCE 341."
+PR MCE 497: "" -> "Prerequisites: ENG 204, junior standing and approval of internship coordinator."
+PR SFE 420: "" -> "Prerequisite: CHE 230 or CVE 223 or ELE 212 or MCE 223 or MCE 230."
+PR ACC 201: "" -> "Prerequisite: any AUS math placement test or exemption from the placement test, or any preparatory math course."
+PR ACC 202: "" -> "Prerequisite: ACC 201."
+PR ACC 301: "" -> "Prerequisite: ACC 202."
+PR ACC 302: "" -> "Prerequisite: ACC 301."
+PR ACC 303: "" -> "Prerequisite: ACC 202."
+PR ACC 305: "" -> "Prerequisite: ACC 301."
+PR ACC 306: "" -> "Prerequisite: ACC 301."
+PR ACC 307: "" -> "Prerequisite: ACC 202."
+PR ACC 308: "" -> "Prerequisite: ACC 202."
+PR ACC 360: "" -> "Prerequisites: ACC 202 and junior standing."
+PR ACC 380: "" -> "Prerequisite: ACC 202."
+PR ACC 385: "" -> "Prerequisite: ACC 201."
+PR ACC 401: "" -> "Prerequisite: ACC 302."
+PR ACC 410: "" -> "Prerequisite: ACC 301."
+PR ACC 413: "" -> "Prerequisite: ACC 301."
+PR BLW 301: "" -> "Prerequisites: ACC 201 and ECO 202; prerequisite/concurrent: ENG 204 or ENG 208."
+PR BUS 300: "" -> "Prerequisites: academic standing; and junior standing, or sophomore standing with permission of instructor."
+PR BUS 397: "" -> "Prerequisites: junior II standing and permission of internship manager."
+PR BUS 497: "" -> "Prerequisites: junior II standing and permission of internship manager."
+PR ECO 350: "" -> "Prerequisites: ECO 201, ECO 202, WRI 102, and any one of QBA 201, NGN 211, STA 201 or STA 202."
+PR ECO 451: "" -> "Prerequisite: ECO 351."
+PR ECO 452: "" -> "Prerequisites: ECO 201 and ECO 202, and any one of QBA 201, NGN 211, STA 201 or STA 202."
+PR ECO 490: "" -> "Prerequisites: ECO 301, ECO 302, ECO 351 and junior II standing."
+PR FIN 201: "" -> "Prerequisites: ACC 201, MTH 102 or MTH 103 or MTH 111, and any one of QBA 201, NGN 211, STA 201 or STA 202."
+PR FIN 304: "" -> "Prerequisites: FIN 201 and WRI 102."
+PR FIN 310: "" -> "Prerequisites: ACC 202 and FIN 201."
+PR FIN 320: "" -> "Prerequisites: FIN 201 and WRI 102."
+PR FIN 330: "" -> "Prerequisites: FIN 201 and WRI 102."
+PR FIN 340: "" -> "Prerequisite: FIN 310."
+PR FIN 350: "" -> "Prerequisite: FIN 310."
+PR FIN 360: "" -> "Prerequisite/concurrent: FIN 330."
+PR FIN 365: "" -> "Prerequisite: FIN 201."
+PR FIN 370: "" -> "Prerequisite: ECO 202 or FIN 201."
+PR FIN 375: "" -> "Prerequisite: FIN 330."
+PR FIN 382: "" -> "Prerequisites: FIN 201, ISA 201, MGT 201 and ENG 204."
+PR FIN 389: "" -> "Prerequisite: FIN 330."
+PR FIN 401: "" -> "Prerequisite: FIN 330."
+PR FIN 402: "" -> "Prerequisite: FIN 330."
+PR FIN 404: "" -> "Prerequisite: FIN 330."
+PR FIN 406: "" -> "Prerequisites: FIN 330 and junior standing."
+PR FIN 407: "" -> "Prerequisite: FIN 330."
+PR FIN 408: "" -> "Prerequisite: FIN 330."
+PR FIN 430: "" -> "Prerequisite: FIN 330."
+PR FIN 440: "" -> "Prerequisites: FIN 310 and FIN 330."
+PR FIN 450: "" -> "Prerequisites: FIN 310 and FIN 330."
+PR ISA 201: "" -> "Prerequisite/concurrent: WRI 102."
+PR ISA 300: "" -> "Prerequisites: ISA 201 and WRI 102."
+PR ISA 301: "" -> "Prerequisites: ISA 201 and WRI 102."
+PR ISA 303: "" -> "Prerequisite: ISA 301 or CMP 320."
+PR ISA 305: "" -> "Prerequisites: ISA 201 and MKT 201."
+PR ISA 321: "" -> "Prerequisite: ISA 201."
+PR ISA 363: "" -> "Prerequisite: ISA 201."
+PR ISA 377: "" -> "Prerequisites: ISA 201, MGT 201, MKT 201, and any one of QBA 201, NGN 211, STA 201 or STA 202."
+PR ISA 383: "" -> "Prerequisite: ISA 201."
+PR ISA 388: "" -> "Prerequisites: ISA 201, and any one of QBA 201, NGN 211, STA 201 or STA 202."
+PR ISA 405: "" -> "Prerequisites: ISA 303 or COE 420, and senior standing."
+PR MGT 201: "" -> "Prerequisite/concurrent: WRI 102."
+PR MGT 300: "" -> "Prerequisite: MGT 201; prerequisite/concurrent: ENG 203 or ENG 204."
+PR MGT 301: "" -> "Prerequisite: MGT 201; prerequisite/concurrent: ENG 203 or ENG 204."
+PR MGT 302: "" -> "Prerequisites: MGT 201 and ENG 204."
+PR MGT 303: "" -> "Prerequisites: MGT 201 and ENG 204."
+PR MGT 304: "" -> "Prerequisite: MGT 201."
+PR MGT 305: "" -> "Prerequisites: MGT 201, and ENG 203 or ENG 204."
+PR MGT 306: "" -> "Prerequisite: MGT 301."
+PR MGT 310: "" -> "Prerequisite: MGT 201; prerequisite/concurrent: ENG 204."
+PR MGT 313: "" -> "Prerequisite: MGT 201."
+PR MGT 315: "" -> "Prerequisites: MGT 201, ACC 201 and ISA 201, or EGM 361 or EGM 364 or INE 332."
+PR MGT 316: "" -> "Prerequisites: MGT 201, and ENG 203 or ENG 204."
+PR MGT 317: "" -> "Prerequisites: MGT 201, and ENG 203 or ENG 204."
+PR MGT 320: "" -> "Prerequisites: MGT 201 and WRI 102."
+PR MGT 321: "" -> "Prerequisites: MGT 201, and ENG 203 or ENG 204."
+PR MGT 330: "" -> "Prerequisites: MGT 201; and QBA 201 or STA 201 or STA 202 or NGN 211."
+PR MGT 345: "" -> "Prerequisites: MGT 201 and junior standing."
+PR MGT 360: "" -> "Prerequisite: MGT 201; prerequisite/concurrent: ENG 203 or ENG 204."
+PR MGT 380: "" -> "Prerequisites: ACC 202, ENG 204, FIN 201, ISA 201 and MGT 201."
+PR MGT 403: "" -> "Prerequisites: ENG 204, and IEN 301 or all of FIN 201, MGT 201 and MKT 201."
+PR MGT 404: "" -> "Prerequisite: MGT 360."
+PR MGT 406: "" -> "Prerequisites: business senior standing; FIN 201, ISA 201, MGT 201, MKT 201 and ENG 204."
+PR MGT 450: "" -> "Prerequisite/concurrent: MGT 403."
+PR MKT 201: "" -> "Prerequisite: WRI 102."
+PR MKT 301: "" -> "Prerequisite: MKT 201."
+PR MKT 302: "" -> "Prerequisites: MKT 201, and any one of QBA 201, NGN 211, STA 201 or STA 202."
+PR MKT 303: "" -> "Prerequisites: MKT 201 and ISA 201."
+PR MKT 305: "" -> "Prerequisite: MKT 201."
+PR MKT 307: "" -> "Prerequisites: MKT 201 and ENG 204."
+PR MKT 309: "" -> "Prerequisites: MKT 201 and ENG 204."
+PR MKT 310: "" -> "Prerequisites: MKT 201, and ENG 203 or ENG 204."
+PR MKT 354: "" -> "Prerequisites: MKT 201, and ENG 203 or ENG 204."
+PR MKT 360: "" -> "Prerequisites: MKT 201, and ENG 203 or ENG 204."
+PR MKT 365: "" -> "Prerequisite: MKT 201."
+PR MKT 370: "" -> "Prerequisite: MKT 201."
+PR MKT 372: "" -> "Prerequisites: MKT 201 and ENG 204."
+PR MKT 375: "" -> "Prerequisites: MKT 201, and ENG 203 or ENG 204."
+PR MKT 381: "" -> "Prerequisites: MKT 201, and ENG 203 or ENG 204."
+PR MKT 383: "" -> "Prerequisites: MKT 201, and ENG 203 or ENG 204."
+PR MKT 401: "" -> "Prerequisites: MKT 301 and senior standing."
+PR MKT 405: "" -> "Prerequisites: MKT 201 and senior standing."
+PR QBA 201: "" -> "Prerequisite: any AUS math placement test or exemption from the placement test, or any preparatory math course."
+PR SCM 202: "" -> "Prerequisite: QBA 201 or NGN 211 or STA 201 or STA 202."
+PR SCM 310: "" -> "Prerequisite: SCM 202."
+PR SCM 311: "" -> "Prerequisite: SCM 202."
+PR SCM 345: "" -> "Prerequisite: SCM 202."
+PR SCM 355: "" -> "Prerequisites: SCM 202 and FIN 201."
+PR SCM 365: "" -> "Prerequisite: SCM 202."
+PR SCM 375: "" -> "Prerequisite: SCM 202."
+PR SCM 385: "" -> "Prerequisite: ISA 201 and SCM 202."
+PR SCM 386: "" -> "Prerequisite: SCM 202."
+PR SCM 415: "" -> "Prerequisites: SCM 202 and senior standing."
+PR SCM 420: "" -> "Prerequisites: SCM 202 and senior standing."
+PR IDS 220: "Prerequisites: topic specific." -> "Prerequisite: WRI 102."
+R ANT 205: [["pre", ["WRI 102"]]] -> [["co", ["WRI 102"]]]
+R ARA 280: [] -> [["co", ["WRI 101"]]]
+R ARA 306: [["pre", ["ARA 101", "ARA 102", "ENG 203", "ENG 204"]]] -> [["pre", ["ARA 101", "ARA 102"]], ["pre", ["ENG 203", "ENG 204"]]]
+R ARC 201: [["pre", ["DES 112", "DES 121", "DES 122", "DES 132", "MTH 003", "MTH 111", "MTH 103", "WRI 101", "WRI 102"]]] -> [["pre", ["DES 112"]], ["pre", ["DES 121"]], ["pre", ["DES 122"]], ["pre", ["DES 132"]], ["pre", ["MTH 003", "MTH 111", "MTH 103"]], ["pre", ["WRI 101", "WRI 102"]]]
+R ARC 281: [["pre", ["ARC 201", "IDE 201"]]] -> [["co", ["ARC 201", "IDE 201"]]]
+R ARC 301: [["pre", ["ARC 202", "IDE 202", "PHY 104"]]] -> [["pre", ["ARC 202", "IDE 202"]], ["pre", ["PHY 104"]]]
+R ARC 311: [["pre", ["ARC 201", "IDE 201"]]] -> [["co", ["ARC 201", "IDE 201"]]]
+R ARC 316: [["pre", ["ARC 201", "IDE 201", "GRD 221", "DES 160", "DES 362"]]] -> [["pre", ["ARC 201", "IDE 201", "GRD 221", "DES 160"]], ["pre", ["ARC 201", "IDE 201", "GRD 221", "DES 362"]]]
+R ARC 342: [["pre", ["ARC 201", "IDE 201", "PHY 104"]]] -> [["pre", ["ARC 201", "IDE 201"]], ["pre", ["PHY 104"]]]
+R ARC 401: [["pre", ["ARC 232", "ARC 302"]]] -> [["pre", ["ARC 232"]], ["pre", ["ARC 302"]]]
+R ARC 421: [["pre", ["ARC 221", "ARC 222", "ENG 203", "ENG 204"]]] -> [["pre", ["ARC 221"]], ["pre", ["ARC 222"]], ["pre", ["ENG 203", "ENG 204"]]]
+R ARC 451: [["pre", ["ARC 401"]]] -> [["co", ["ARC 401"]]]
+R ARC 474: [["pre", ["ARC 301"]]] -> [["co", ["ARC 301"]]]
+R ARC 497: [] -> [["pre", ["ARC 202"]]]
+R ARC 581: [["pre", ["ARC 401"]]] -> [["co", ["ARC 401"]]]
+R ART 101: [["pre", ["WRI 101"]]] -> [["co", ["WRI 101"]]]
+R ART 211: [["pre", ["ART 111", "DES 111", "WRI 102"]]] -> [["pre", ["ART 111", "DES 111"]], ["pre", ["WRI 102"]]]
+R BIO 101: [["pre", ["BIO 101L"]]] -> [["co", ["BIO 101L"]]]
+R BIO 101L: [["pre", ["BIO 101"]]] -> [["co", ["BIO 101"]]]
+R BIO 102: [["pre", ["BIO 101", "BIO 101L", "BIO 102L"]]] -> [["pre", ["BIO 101"]], ["pre", ["BIO 101L"]], ["co", ["BIO 102L"]]]
+R BIO 102L: [["pre", ["BIO 102"]]] -> [["co", ["BIO 102"]]]
+R BIO 210: [["pre", ["BIO 101", "BIO 101L"]]] -> [["pre", ["BIO 101"]], ["pre", ["BIO 101L"]]]
+R BIO 251: [["pre", ["BIO 102", "BIO 102L"]]] -> [["pre", ["BIO 102"]], ["pre", ["BIO 102L"]]]
+R BIO 260: [["pre", ["BIO 101", "BIO 101L"]]] -> [["pre", ["BIO 101"]], ["pre", ["BIO 101L"]]]
+R BIO 332: [["pre", ["BIO 260"]]] -> [["co", ["BIO 260"]]]
+R BIO 335: [["pre", ["BIO 101", "BIO 101L"]]] -> [["pre", ["BIO 101"]], ["pre", ["BIO 101L"]]]
+R BIO 361: [["pre", ["BIO 260"]]] -> [["co", ["BIO 260"]]]
+R BLW 301: [["pre", ["ACC 201", "ECO 202", "ENG 204", "ENG 208"]]] -> [["pre", ["ACC 201"]], ["pre", ["ECO 202"]], ["co", ["ENG 204", "ENG 208"]]]
+R BME 210: [["pre", ["BIO 101", "BIO 101L", "WRI 102"]]] -> [["pre", ["BIO 101"]], ["pre", ["BIO 101L"]], ["pre", ["WRI 102"]]]
+R BME 410: [["pre", ["BIO 210"]]] -> [["co", ["BIO 210"]]]
+R BME 424L: [["pre", ["BME 420"]]] -> [["co", ["BME 420"]]]
+R CBE 236: [["pre", ["BIO 101", "BIO 101L", "CHM 215"]]] -> [["pre", ["BIO 101"]], ["pre", ["BIO 101L"]], ["co", ["CHM 215"]]]
+R CBE 384: [["pre", ["CHE 321"]]] -> [["co", ["CHE 321"]]]
+R CBE 414: [["pre", ["BIO 101", "CHE 214", "CHE 329", "CHM 217"]]] -> [["pre", ["BIO 101"]], ["pre", ["CHE 214"]], ["pre", ["CHE 329"]], ["pre", ["CHM 217"]]]
+R CBE 448: [["pre", ["CHE 240", "CHE 329"]]] -> [["co", ["CHE 240"]], ["co", ["CHE 329"]]]
+R CBE 453L: [["pre", ["CBE 384"]]] -> [["co", ["CBE 384"]]]
+R CBE 490: [["pre", ["ENG 204", "IEN 301", "CHE 432"]]] -> [["pre", ["ENG 204"]], ["co", ["IEN 301"]], ["co", ["CHE 432"]]]
+R CEM 200: [["pre", ["CVE 111", "NGN 112", "CEM 201"]]] -> [["pre", ["CVE 111"]], ["pre", ["NGN 112"]], ["co", ["CEM 201"]]]
+R CEM 201: [["pre", ["CEM 200"]]] -> [["co", ["CEM 200"]]]
+R CEM 250: [["pre", ["CEM 200", "CEM 251"]]] -> [["pre", ["CEM 200"]], ["co", ["CEM 251"]]]
+R CEM 251: [["pre", ["CEM 201", "CEM 250"]]] -> [["pre", ["CEM 201"]], ["co", ["CEM 250"]]]
+R CEM 300: [["pre", ["CEM 250", "CVE 367", "CEM 301"]]] -> [["pre", ["CEM 250"]], ["pre", ["CVE 367"]], ["co", ["CEM 301"]]]
+R CEM 301: [["pre", ["CEM 251", "CEM 300"]]] -> [["pre", ["CEM 251"]], ["co", ["CEM 300"]]]
+R CEM 350: [["pre", ["CEM 250", "CVE 367"]]] -> [["pre", ["CEM 250"]], ["pre", ["CVE 367"]]]
+R CEM 360: [["pre", ["CEM 250", "CVE 367"]]] -> [["pre", ["CEM 250"]], ["pre", ["CVE 367"]]]
+R CEM 410: [["pre", ["CEM 250", "CVE 224"]]] -> [["pre", ["CEM 250"]], ["pre", ["CVE 224"]]]
+R CEM 420: [["pre", ["CEM 250", "CVE 243"]]] -> [["pre", ["CEM 250"]], ["pre", ["CVE 243"]]]
+R CEM 490: [["pre", ["ENG 204", "IEN 301"]]] -> [["pre", ["ENG 204"]], ["co", ["IEN 301"]]]
+R CHE 205: [["pre", ["CHM 101", "CHM 101L", "MTH 103"]]] -> [["pre", ["CHM 101"]], ["pre", ["CHM 101L"]], ["pre", ["MTH 103"]]]
+R CHE 206: [["pre", ["CHE 205", "CHM 102", "CHM 102L", "WRI 102"]]] -> [["pre", ["CHE 205"]], ["co", ["CHM 102"]], ["co", ["CHM 102L"]], ["co", ["WRI 102"]]]
+R CHE 214: [["pre", ["CHE 206"]]] -> [["co", ["CHE 206"]]]
+R CHE 230: [["pre", ["CHM 215"]]] -> [["co", ["CHM 215"]]]
+R CHE 240: [["pre", ["CHE 205", "MTH 225", "MTH 205", "MTH 221"]]] -> [["pre", ["CHE 205"]], ["co", ["MTH 225", "MTH 205"]], ["co", ["MTH 225", "MTH 221"]]]
+R CHE 300: [["pre", ["PHY 101", "PHY 101L", "CHE 214", "MTH 205", "MTH 225"]]] -> [["pre", ["PHY 101"]], ["pre", ["PHY 101L"]], ["co", ["CHE 214"]], ["co", ["MTH 205", "MTH 225"]]]
+R CHE 304: [["pre", ["CHE 214", "MTH 203"]]] -> [["pre", ["CHE 214"]], ["co", ["MTH 203"]]]
+R CHE 307: [["pre", ["CHE 206", "MTH 205", "MTH 225", "CHE 300"]]] -> [["pre", ["CHE 206"]], ["pre", ["MTH 205", "MTH 225"]], ["co", ["CHE 300"]]]
+R CHE 321: [["pre", ["CHE 240", "CHE 307"]]] -> [["pre", ["CHE 240"]], ["co", ["CHE 307"]]]
+R CHE 350: [["pre", ["NGN 211", "CHE 214", "CHE 307"]]] -> [["pre", ["NGN 211"]], ["co", ["CHE 214"]], ["co", ["CHE 307"]]]
+R CHE 412: [["pre", ["CHE 304", "CHE 329", "CHM 217"]]] -> [["co", ["CHE 304"]], ["co", ["CHE 329"]], ["co", ["CHM 217"]]]
+R CHE 421: [["pre", ["CHE 321", "CBE 414", "CHE 412"]]] -> [["co", ["CHE 321"]], ["co", ["CBE 414", "CHE 412"]]]
+R CHE 432: [["pre", ["CBE 236", "CHE 230", "CHE 321", "CBE 414", "CHE 412"]]] -> [["pre", ["CBE 236", "CHE 230"]], ["pre", ["CHE 321"]], ["co", ["CBE 414", "CHE 412"]]]
+R CHE 434: [["pre", ["CHM 215", "CHE 412"]]] -> [["pre", ["CHM 215"]], ["co", ["CHE 412"]]]
+R CHE 436: [["pre", ["CHE 432"]]] -> [["co", ["CHE 432"]]]
+R CHE 451: [["pre", ["CHE 321", "CHE 350", "CBE 414", "CHE 412"]]] -> [["pre", ["CHE 321"]], ["pre", ["CHE 350"]], ["co", ["CBE 414", "CHE 412"]]]
+R CHE 452: [["pre", ["CHE 350", "CHE 421"]]] -> [["pre", ["CHE 350"]], ["co", ["CHE 421"]]]
+R CHE 461: [["pre", ["CHE 412"]]] -> [["co", ["CHE 412"]]]
+R CHE 467: [["pre", ["CHM 101", "CHM 101L"]]] -> [["pre", ["CHM 101"]], ["pre", ["CHM 101L"]]]
+R CHE 470: [["pre", ["CHE 412"]]] -> [["co", ["CHE 412"]]]
+R CHE 472: [["pre", ["CHE 329"]]] -> [["co", ["CHE 329"]]]
+R CHE 490: [["pre", ["ENG 204", "IEN 301", "CHE 432"]]] -> [["pre", ["ENG 204"]], ["co", ["IEN 301"]], ["co", ["CHE 432"]]]
+R CHM 102: [["pre", ["CHM 101", "CHM 101L", "CHM 102L"]]] -> [["pre", ["CHM 101"]], ["pre", ["CHM 101L"]], ["co", ["CHM 102L"]]]
+R CHM 102L: [["pre", ["CHM 102"]]] -> [["co", ["CHM 102"]]]
+R CHM 215: [["pre", ["CHM 102", "CHM 102L"]]] -> [["pre", ["CHM 102"]], ["pre", ["CHM 102L"]]]
+R CHM 218: [["pre", ["CHM 216", "CHM 217"]]] -> [["pre", ["CHM 216"]], ["pre", ["CHM 217"]]]
+R CHM 242: [["pre", ["CHM 102", "CHM 102L"]]] -> [["pre", ["CHM 102"]], ["pre", ["CHM 102L"]]]
+R CHM 243: [["pre", ["CHM 242"]]] -> [["co", ["CHM 242"]]]
+R CHM 325: [["pre", ["CHM 102", "CHM 102L"]]] -> [["pre", ["CHM 102"]], ["pre", ["CHM 102L"]]]
+R CHM 326: [["pre", ["CHM 325"]]] -> [["co", ["CHM 325"]]]
+R CHM 330: [["pre", ["CHM 102", "CHM 102L", "MTH 104"]]] -> [["pre", ["CHM 102"]], ["pre", ["CHM 102L"]], ["pre", ["MTH 104"]]]
+R CHM 333: [["pre", ["CHM 330"]]] -> [["co", ["CHM 330"]]]
+R CHM 334: [["pre", ["CHM 350"]]] -> [["co", ["CHM 350"]]]
+R CHM 345: [["pre", ["CHM 242", "CHM 243"]]] -> [["co", ["CHM 242"]], ["co", ["CHM 243"]]]
+R CHM 362: [["pre", ["CHM 350"]]] -> [["co", ["CHM 350"]]]
+R CHM 368: [["pre", ["CHM 350"]]] -> [["co", ["CHM 350"]]]
+R CHM 420: [["pre", ["CHM 350"]]] -> [["co", ["CHM 350"]]]
+R CHM 430: [["pre", ["CHM 350"]]] -> [["co", ["CHM 350"]]]
+R CHM 436: [["pre", ["CHM 350"]]] -> [["co", ["CHM 350"]]]
+R CMP 305: [["pre", ["CMP 220"]], ["co", ["MTH 213"]]] -> [["pre", ["CMP 220"]], ["co", ["CMP 213", "MTH 213"]]]
+R CMP 320: [["pre", ["CMP 120"]], ["pre", ["MTH 213"]]] -> [["pre", ["CMP 120"]], ["pre", ["CMP 213", "MTH 213"]]]
+R CMP 466: [["pre", ["CMP 305"]], ["pre", ["MTH 221"]], ["pre", ["NGN 211", "STA 201", "STA 202", "QBA 201"]]] -> [["pre", ["CMP 305"]], ["pre", ["MTH 221"]], ["pre", ["NGN 211", "QBA 201", "STA 201", "STA 202"]]]
+R CMP 469: [["pre", ["CMP 305"]], ["pre", ["MTH 221"]], ["pre", ["NGN 211", "STA 201", "STA 202", "QBA 201"]]] -> [["pre", ["CMP 305"]], ["pre", ["MTH 221"]], ["pre", ["STA 201", "STA 202", "QBA 201", "NGN 211"]]]
+R COE 221: [["pre", ["PHY 102", "CMP 120"]]] -> [["pre", ["PHY 102", "CMP 120"]], ["pre", ["PHY 102L", "CMP 120"]]]
+R COE 241: [["pre", ["COE 221"]], ["pre", ["CMP 120", "MCE 226L"]], ["pre", ["ELE 211", "ELE 225"]]] -> [["pre", ["CMP 120", "MCE 226L"]], ["pre", ["COE 221"]], ["pre", ["ELE 211", "ELE 225"]]]
+R COE 242: [["pre", ["CMP 120", "COE 221", "ELE 211"]]] -> [["pre", ["CMP 120"]], ["pre", ["COE 221"]], ["pre", ["ELE 211"]]]
+R COE 444: [["pre", ["COE 371"]], ["pre", ["CMP 310"]]] -> [["pre", ["COE 371"]]]
+R COE 457: [] -> [["pre", ["COE 371"]], ["pre", ["CMP 310"]]]
+R COE 490: [["pre", ["COE 371"]], ["pre", ["ENG 204"]], ["co", ["IEN 301"]], ["co", ["COE 421L", "COE 420"]]] -> [["pre", ["COE 371"]], ["pre", ["ENG 204"]], ["co", ["IEN 301"]], ["co", ["COE 420", "COE 421L"]]]
+R CVE 202: [["pre", ["CVE 224"]]] -> [["co", ["CVE 224"]]]
+R CVE 222: [["pre", ["PHY 101", "PHY 101L"]]] -> [["pre", ["PHY 101"]], ["pre", ["PHY 101L"]]]
+R CVE 224: [["pre", ["CVE 223", "CHM 101", "CHM 101L", "CVE 202"]]] -> [["pre", ["CVE 223"]], ["pre", ["CHM 101"]], ["pre", ["CHM 101L"]], ["co", ["CVE 202"]]]
+R CVE 240: [["pre", ["CVE 222", "MTH 104"]]] -> [["pre", ["CVE 222"]], ["pre", ["MTH 104"]]]
+R CVE 243: [["pre", ["MTH 104", "NGN 112"]]] -> [["pre", ["MTH 104"]], ["pre", ["NGN 112"]]]
+R CVE 263: [["pre", ["CVE 243", "NGN 211"]]] -> [["pre", ["CVE 243"]], ["pre", ["NGN 211"]]]
+R CVE 303: [["pre", ["NGN 211", "CVE 331"]]] -> [["pre", ["NGN 211"]], ["co", ["CVE 331"]]]
+R CVE 313: [["pre", ["CVE 224", "CVE 301"]]] -> [["pre", ["CVE 224"]], ["pre", ["CVE 301"]]]
+R CVE 325: [["pre", ["NGN 112", "NGN 211", "MTH 225"]]] -> [["pre", ["NGN 112"]], ["pre", ["NGN 211"]], ["pre", ["MTH 225"]]]
+R CVE 331: [["pre", ["CVE 223", "CVE 232", "CVE 303"]]] -> [["pre", ["CVE 223"]], ["pre", ["CVE 232"]], ["co", ["CVE 303"]]]
+R CVE 352: [["pre", ["CHM 101", "CHM 101L", "CVE 240", "MCE 240", "CHE 300"]]] -> [["pre", ["CHM 101"]], ["pre", ["CHM 101L"]], ["pre", ["CVE 240", "MCE 240", "CHE 300"]]]
+R CVE 410: [["pre", ["CVE 301", "MTH 221", "MTH 225"]]] -> [["pre", ["CVE 301"]], ["pre", ["MTH 221", "MTH 225"]]]
+R CVE 446: [["pre", ["CVE 331"]]] -> [["co", ["CVE 331"]]]
+R CVE 451: [["pre", ["CVE 341", "CVE 352"]]] -> [["co", ["CVE 341"]], ["co", ["CVE 352"]]]
+R CVE 452: [["pre", ["CVE 341"]]] -> [["co", ["CVE 341"]]]
+R CVE 467: [["pre", ["CVE 111", "CVE 267"]]] -> [["pre", ["CVE 111"]], ["pre", ["CVE 267"]]]
+R CVE 478: [["pre", ["CVE 202", "CVE 224"]]] -> [["pre", ["CVE 202"]], ["pre", ["CVE 224"]]]
+R CVE 490: [["pre", ["ENG 204", "IEN 301"]]] -> [["pre", ["ENG 204"]], ["co", ["IEN 301"]]]
+R DES 230: [["pre", ["DES 111", "DES 112", "DES 132"]]] -> [["pre", ["DES 111"]], ["pre", ["DES 112"]], ["pre", ["DES 132"]]]
+R DES 231: [["pre", ["WRI 102"]]] -> [["co", ["WRI 102"]]]
+R DES 232: [["pre", ["DES 101", "DES 131", "ENG 203", "ENG 204"]]] -> [["pre", ["DES 101", "DES 131"]], ["pre", ["ENG 203", "ENG 204"]]]
+R DES 370: [["pre", ["ARC 201", "DES 230", "DES 270", "IDE 201", "FMD 201", "GRD 201", "DES 101", "MCE 236L"]]] -> [["pre", ["ARC 201", "DES 230", "DES 270", "IDE 201", "FMD 201", "GRD 201", "DES 101"]], ["pre", ["ARC 201", "DES 230", "DES 270", "IDE 201", "FMD 201", "GRD 201", "MCE 236L"]]]
+R DES 480: [["pre", ["DES 462", "DES 475"]]] -> [["pre", ["DES 462"]], ["pre", ["DES 475"]]]
+R DES 497: [] -> [["co", ["DES 300", "ARC 202", "IDE 202", "FMD 202", "GRD 202"]]]
+R DSC 220: [["pre", ["CMP 120", "DSC 210", "MTH 213"]]] -> [["pre", ["CMP 120"]], ["pre", ["DSC 210"]], ["pre", ["MTH 213"]]]
+R DSC 250: [["pre", ["CMP 120", "STA 201"]]] -> [["pre", ["CMP 120"]], ["pre", ["STA 201"]]]
+R DSC 280: [["pre", ["MTH 104", "STA 201"]]] -> [["pre", ["MTH 104"]], ["pre", ["STA 201"]]]
+R DSC 330: [["pre", ["DSC 280", "MTH 221"]]] -> [["pre", ["DSC 280"]], ["pre", ["MTH 221"]]]
+R DSC 380: [["pre", ["DSC 250", "DSC 330"]]] -> [["pre", ["DSC 250"]], ["pre", ["DSC 330"]]]
+R DSC 385: [["pre", ["DSC 280", "MTH 221"]]] -> [["pre", ["DSC 280"]], ["pre", ["MTH 221"]]]
+R DSC 450: [["pre", ["DSC 310", "DSC 385"]]] -> [["pre", ["DSC 310"]], ["pre", ["DSC 385"]]]
+R ECO 100: [] -> [["pre", ["WRI 001", "WRI 101"]]]
+R ECO 201: [] -> [["pre", ["WRI 001", "WRI 101"]]]
+R ECO 202: [] -> [["pre", ["WRI 001", "WRI 101"]]]
+R ECO 301: [["pre", ["ECO 201", "ECO 202", "MTH 102", "MTH 103", "MTH 111", "WRI 102"]]] -> [["pre", ["ECO 201"]], ["pre", ["ECO 202"]], ["pre", ["MTH 102", "MTH 103", "MTH 111"]], ["pre", ["WRI 102"]]]
+R ECO 302: [["pre", ["ECO 201", "ECO 202", "WRI 102"]]] -> [["pre", ["ECO 201"]], ["pre", ["ECO 202"]], ["pre", ["WRI 102"]]]
+R ECO 305: [["pre", ["ECO 201", "ECO 202", "WRI 102"]]] -> [["pre", ["ECO 201"]], ["pre", ["ECO 202"]], ["pre", ["WRI 102"]]]
+R ECO 306: [["pre", ["ECO 201", "ECO 202", "WRI 102"]]] -> [["pre", ["ECO 201"]], ["pre", ["ECO 202"]], ["pre", ["WRI 102"]]]
+R ECO 310: [["pre", ["ECO 201", "ECO 202", "WRI 102"]]] -> [["pre", ["ECO 201"]], ["pre", ["ECO 202"]], ["pre", ["WRI 102"]]]
+R ECO 312: [["pre", ["ECO 201", "ECO 202", "WRI 102"]]] -> [["pre", ["ECO 201"]], ["pre", ["ECO 202"]], ["pre", ["WRI 102"]]]
+R ECO 315: [["pre", ["ECO 201", "ECO 202", "WRI 102"]]] -> [["pre", ["ECO 201"]], ["pre", ["ECO 202"]], ["pre", ["WRI 102"]]]
+R ECO 320: [["pre", ["ECO 201", "ECO 202", "WRI 102"]]] -> [["pre", ["ECO 201"]], ["pre", ["ECO 202"]], ["pre", ["WRI 102"]]]
+R ECO 322: [["pre", ["ECO 201", "WRI 102"]]] -> [["pre", ["ECO 201"]], ["pre", ["WRI 102"]]]
+R ECO 325: [["pre", ["ECO 201", "ECO 202", "WRI 102"]]] -> [["pre", ["ECO 201"]], ["pre", ["ECO 202"]], ["pre", ["WRI 102"]]]
+R ECO 327: [["pre", ["ECO 201", "ECO 202", "WRI 102"]]] -> [["pre", ["ECO 201"]], ["pre", ["ECO 202"]], ["pre", ["WRI 102"]]]
+R ECO 330: [["pre", ["ECO 201", "ECO 202", "WRI 102"]]] -> [["pre", ["ECO 201"]], ["pre", ["ECO 202"]], ["pre", ["WRI 102"]]]
+R ECO 333: [["pre", ["ECO 201", "ECO 202", "WRI 102"]]] -> [["pre", ["ECO 201"]], ["pre", ["ECO 202"]], ["pre", ["WRI 102"]]]
+R ECO 340: [["pre", ["ECO 201", "ECO 202"]]] -> [["pre", ["ECO 201"]], ["pre", ["ECO 202"]]]
+R ECO 341: [["pre", ["ECO 201", "ECO 202", "WRI 102"]]] -> [["pre", ["ECO 201"]], ["pre", ["ECO 202"]], ["pre", ["WRI 102"]]]
+R ECO 350: [["pre", ["ECO 201", "ECO 202", "WRI 102", "QBA 201", "NGN 211", "STA 201", "STA 202"]]] -> [["pre", ["ECO 201"]], ["pre", ["ECO 202"]], ["pre", ["WRI 102"]], ["pre", ["QBA 201", "NGN 211", "STA 201", "STA 202"]]]
+R ECO 351: [["pre", ["ECO 201", "ECO 202", "WRI 102", "QBA 201", "NGN 211", "STA 201", "STA 202"]]] -> [["pre", ["ECO 201"]], ["pre", ["ECO 202"]], ["pre", ["WRI 102"]], ["pre", ["QBA 201", "NGN 211", "STA 201", "STA 202"]]]
+R ECO 401: [["pre", ["ECO 201", "WRI 102", "QBA 201", "NGN 211", "STA 201", "STA 202"]]] -> [["pre", ["ECO 201"]], ["pre", ["WRI 102"]], ["pre", ["QBA 201", "NGN 211", "STA 201", "STA 202"]]]
+R ECO 404: [["pre", ["ECO 201", "ECO 202", "WRI 102"]]] -> [["pre", ["ECO 201"]], ["pre", ["ECO 202"]], ["pre", ["WRI 102"]]]
+R ECO 410: [["pre", ["ECO 201", "ECO 202", "WRI 102"]]] -> [["pre", ["ECO 201"]], ["pre", ["ECO 202"]], ["pre", ["WRI 102"]]]
+R ECO 452: [["pre", ["ECO 201", "ECO 202", "QBA 201", "NGN 211", "STA 201", "STA 202"]]] -> [["pre", ["ECO 201"]], ["pre", ["ECO 202"]], ["pre", ["QBA 201", "NGN 211", "STA 201", "STA 202"]]]
+R ECO 490: [["pre", ["ECO 301", "ECO 302", "ECO 351"]]] -> [["pre", ["ECO 301"]], ["pre", ["ECO 302"]], ["pre", ["ECO 351"]]]
+R ELE 211: [["pre", ["PHY 102", "PHY 102L"]]] -> [["pre", ["PHY 102"]], ["pre", ["PHY 102L"]]]
+R ELE 212: [["pre", ["ELE 211", "ELE 225", "MTH 205", "MTH 225"]]] -> [["pre", ["ELE 211", "ELE 225"]], ["pre", ["MTH 205", "MTH 225"]]]
+R ELE 225: [["pre", ["PHY 102", "PHY 102L"]]] -> [["pre", ["PHY 102"]], ["pre", ["PHY 102L"]]]
+R ELE 311: [["pre", ["MTH 203"]], ["pre", ["MTH 205", "MTH 225"]], ["pre", ["PHY 102", "PHY 102L"]]] -> [["pre", ["MTH 203"]], ["pre", ["MTH 205", "MTH 225"]], ["pre", ["PHY 102"]], ["pre", ["PHY 102L"]]]
+R ELE 341: [["pre", ["ELE 241", "ELE 342L"]]] -> [["pre", ["ELE 241"]], ["co", ["ELE 342L"]]]
+R ELE 342L: [["pre", ["ELE 341", "ISM 243"]]] -> [["co", ["ELE 341", "ISM 243"]]]
+R ELE 360: [["pre", ["NGN 211", "STA 201", "ELE 320", "MTH 312", "ELE 321", "ISM 351"]]] -> [["pre", ["NGN 211", "STA 201"]], ["co", ["ELE 320", "MTH 312", "ELE 321", "ISM 351"]]]
+R ELE 361: [["pre", ["ELE 321", "ELE 320", "ELE 360"]]] -> [["pre", ["ELE 321", "ELE 320"]], ["co", ["ELE 360"]]]
+R ELE 372L: [["pre", ["ELE 371"]]] -> [["co", ["ELE 371"]]]
+R ELE 440: [["pre", ["ISM 243", "ELE 341"]]] -> [["co", ["ISM 243", "ELE 341"]]]
+R ELE 456: [["pre", ["CMP 120", "NGN 112", "MTH 221", "MTH 225", "ELE 360"]]] -> [["pre", ["CMP 120", "NGN 112"]], ["pre", ["MTH 221", "MTH 225"]], ["co", ["ELE 360"]]]
+R ELE 457: [["pre", ["ELE 311", "ELE 361"]]] -> [["pre", ["ELE 311"]], ["co", ["ELE 361"]]]
+R ELE 458: [["pre", ["ELE 360", "COE 375"]]] -> [["co", ["ELE 360", "COE 375"]]]
+R ELE 460: [["pre", ["NGN 112", "NGN 211", "MTH 221", "MTH 225"]]] -> [["pre", ["NGN 112"]], ["pre", ["NGN 211"]], ["pre", ["MTH 221", "MTH 225"]]]
+R ELE 471: [["pre", ["ELE 321", "ISM 351", "ELE 353", "MCE 410"]]] -> [["pre", ["ELE 321", "ISM 351"]], ["pre", ["ELE 353", "MCE 410"]]]
+R ELE 485: [["pre", ["ELE 212", "ELE 241"]]] -> [["pre", ["ELE 212"]], ["pre", ["ELE 241"]]]
+R ELE 486: [["pre", ["ELE 241", "ELE 352"]]] -> [["pre", ["ELE 241"]], ["pre", ["ELE 352"]]]
+R ELE 490: [["pre", ["ENG 204", "IEN 301", "COE 242"]]] -> [["pre", ["ENG 204"]], ["co", ["IEN 301"]], ["co", ["COE 242"]]]
+R ELP 221: [] -> [["pre", ["ELP 221"]]]
+R ELP 232: [] -> [["pre", ["ELP 232"]]]
+R ENG 300: [["pre", ["ENG 203", "ENG 204", "ENG 210"]]] -> [["pre", ["ENG 203", "ENG 204"]], ["pre", ["ENG 210"]]]
+R ENG 305: [["pre", ["ENG 203", "ENG 204", "ENG 210", "ENG 250"]]] -> [["pre", ["ENG 203", "ENG 204"]], ["pre", ["ENG 210", "ENG 250"]]]
+R ENG 315: [["pre", ["ENG 203", "ENG 204", "ENG 210", "ENG 250"]]] -> [["pre", ["ENG 203", "ENG 204"]], ["pre", ["ENG 210", "ENG 250"]]]
+R ENG 326: [["pre", ["ENG 203", "ENG 204", "ENG 223"]]] -> [["pre", ["ENG 203", "ENG 204"]], ["pre", ["ENG 223"]]]
+R ENG 331: [["pre", ["ENG 203", "ENG 204", "ENG 223"]]] -> [["pre", ["ENG 203", "ENG 204"]], ["pre", ["ENG 223"]]]
+R ENG 332: [["pre", ["ENG 203", "ENG 204", "ENG 223"]]] -> [["pre", ["ENG 203", "ENG 204"]], ["pre", ["ENG 223"]]]
+R ENG 405: [["pre", ["ENG 203", "ENG 204", "ENG 223", "ENG 224"]]] -> [["pre", ["ENG 203", "ENG 204"]], ["pre", ["ENG 223", "ENG 224"]]]
+R ENG 416: [["pre", ["ENG 203", "ENG 204", "ENG 210", "ENG 250"]]] -> [["pre", ["ENG 203", "ENG 204"]], ["pre", ["ENG 210", "ENG 250"]]]
+R ENG 420: [["pre", ["ENG 203", "ENG 204", "ENG 223"]]] -> [["pre", ["ENG 203", "ENG 204"]], ["pre", ["ENG 223"]]]
+R ENG 421: [["pre", ["ENG 203", "ENG 204", "ENG 210", "ENG 250"]]] -> [["pre", ["ENG 203", "ENG 204"]], ["pre", ["ENG 210", "ENG 250"]]]
+R ENV 150: [["pre", ["CHM 101", "CHM 101L", "CHM 104", "ENV 100"]]] -> [["pre", ["CHM 101", "CHM 104", "ENV 100"]], ["pre", ["CHM 101L", "CHM 104", "ENV 100"]]]
+R ENV 201: [["pre", ["CHM 101", "CHM 101L"]]] -> [["pre", ["CHM 101"]], ["pre", ["CHM 101L"]]]
+R ENV 252: [["pre", ["CHM 102", "CHM 102L"]]] -> [["pre", ["CHM 102"]], ["pre", ["CHM 102L"]]]
+R ENV 253: [["pre", ["ENV 252"]]] -> [["co", ["ENV 252"]]]
+R ENV 311: [["pre", ["BIO 251", "MTH 103"]]] -> [["pre", ["BIO 251"]], ["pre", ["MTH 103"]]]
+R ENV 465: [["pre", ["ENV 252", "STA 201"]]] -> [["pre", ["ENV 252"]], ["pre", ["STA 201"]]]
+R EWE 331: [["pre", ["CHM 101", "CHM 101L"]]] -> [["pre", ["CHM 101"]], ["pre", ["CHM 101L"]]]
+R EWE 333: [["pre", ["CHM 101", "CHM 101L"]]] -> [["pre", ["CHM 101"]], ["pre", ["CHM 101L"]]]
+R FIN 201: [["pre", ["ACC 201", "MTH 102", "MTH 103", "MTH 111", "QBA 201", "NGN 211", "STA 201", "STA 202"]]] -> [["pre", ["ACC 201"]], ["pre", ["MTH 102", "MTH 103", "MTH 111"]], ["pre", ["QBA 201", "NGN 211", "STA 201", "STA 202"]]]
+R FIN 304: [["pre", ["FIN 201", "WRI 102"]]] -> [["pre", ["FIN 201"]], ["pre", ["WRI 102"]]]
+R FIN 310: [["pre", ["ACC 202", "FIN 201"]]] -> [["pre", ["ACC 202"]], ["pre", ["FIN 201"]]]
+R FIN 320: [["pre", ["FIN 201", "WRI 102"]]] -> [["pre", ["FIN 201"]], ["pre", ["WRI 102"]]]
+R FIN 330: [["pre", ["FIN 201", "WRI 102"]]] -> [["pre", ["FIN 201"]], ["pre", ["WRI 102"]]]
+R FIN 360: [["pre", ["FIN 330"]]] -> [["co", ["FIN 330"]]]
+R FIN 382: [["pre", ["FIN 201", "ISA 201", "MGT 201", "ENG 204"]]] -> [["pre", ["FIN 201"]], ["pre", ["ISA 201"]], ["pre", ["MGT 201"]], ["pre", ["ENG 204"]]]
+R FIN 440: [["pre", ["FIN 310", "FIN 330"]]] -> [["pre", ["FIN 310"]], ["pre", ["FIN 330"]]]
+R FIN 450: [["pre", ["FIN 310", "FIN 330"]]] -> [["pre", ["FIN 310"]], ["pre", ["FIN 330"]]]
+R FLM 100: [["pre", ["WRI 102"]]] -> [["co", ["WRI 102"]]]
+R FLM 206: [["pre", ["WRI 102", "DES 101", "DES 121", "DES 122", "MDC 101"]]] -> [["pre", ["WRI 102"]], ["pre", ["DES 101", "DES 121", "DES 122", "MDC 101"]]]
+R FLM 210: [["pre", ["FLM 100", "ENG 203", "ENG 204"]]] -> [["pre", ["FLM 100"]], ["pre", ["ENG 203", "ENG 204"]]]
+R FLM 360: [["pre", ["FLM 100", "ENG 203", "ENG 204"]]] -> [["pre", ["FLM 100"]], ["pre", ["ENG 203", "ENG 204"]]]
+R FMD 201: [["pre", ["DES 111", "DES 112", "DES 121", "DES 122", "DES 132", "WRI 101"]]] -> [["pre", ["DES 111"]], ["pre", ["DES 112"]], ["pre", ["DES 121", "DES 122"]], ["pre", ["DES 132"]], ["pre", ["WRI 101"]]]
+R FMD 311: [["pre", ["FMD 201"]]] -> [["pre", ["ARC 201", "DES 230", "IDE 201", "FMD 201", "GRD 201", "MDC 200"]]]
+R FMD 406: [["pre", ["FMD 404", "FMD 450"]]] -> [["pre", ["FMD 404"]], ["pre", ["FMD 450"]]]
+R FMD 450: [] -> [["pre", ["FMD 302"]]]
+R GEO 201: [["pre", ["WRI 102"]]] -> [["co", ["WRI 102"]]]
+R GRD 201: [["pre", ["DES 111", "DES 112", "DES 121", "DES 122", "DES 132", "WRI 101"]]] -> [["pre", ["DES 111"]], ["pre", ["DES 112"]], ["pre", ["DES 121", "DES 122"]], ["pre", ["DES 132"]], ["pre", ["WRI 101"]]]
+R GRD 213: [["pre", ["ART 111", "DES 111"]]] -> [["co", ["ART 111", "DES 111"]]]
+R GRD 231: [["pre", ["ARC 201", "DES 230", "IDE 201", "FMD 201", "GRD 201"]]] -> [["co", ["ARC 201", "DES 230", "IDE 201", "FMD 201", "GRD 201"]]]
+R GRD 301: [["pre", ["GRD 202", "GRD 331"]]] -> [["pre", ["GRD 202"]], ["pre", ["GRD 331"]]]
+R GRD 313: [["pre", ["GRD 213", "ART 211", "ENG 203", "ENG 204"]]] -> [["pre", ["GRD 213", "ART 211"]], ["pre", ["ENG 203", "ENG 204"]]]
+R GRD 327: [["pre", ["GRD 221", "ARC 316", "DES 160", "DES 362"]]] -> [["pre", ["GRD 221", "ARC 316", "DES 160"]], ["pre", ["GRD 221", "ARC 316", "DES 362"]]]
+R GRD 331: [["pre", ["GRD 201", "GRD 213"]]] -> [["pre", ["GRD 201"]], ["pre", ["GRD 213"]]]
+R GRD 361: [["pre", ["DES 360", "FMD 360"]]] -> [["co", ["DES 360", "FMD 360"]]]
+R GRD 406: [["pre", ["GRD 202"]]] -> [["pre", ["GRD 401"]]]
+R HIS 221: [["pre", ["WRI 102"]]] -> [["co", ["WRI 102"]]]
+R IDE 201: [["pre", ["DES 112", "DES 121", "DES 122", "DES 132", "MTH 003", "MTH 103", "MTH 111", "WRI 101"]]] -> [["pre", ["DES 112"]], ["pre", ["DES 121"]], ["pre", ["DES 122"]], ["pre", ["DES 132"]], ["pre", ["MTH 001", "MTH 003", "MTH 103", "MTH 111"]], ["pre", ["WRI 101"]]]
+R IDE 225: [["pre", ["DES 101", "DES 131", "WRI 101"]]] -> [["pre", ["DES 101", "DES 131"]], ["pre", ["WRI 101"]]]
+R IDE 251: [["pre", ["DES 101", "DES 131", "WRI 101"]]] -> [["pre", ["DES 101", "DES 131"]], ["pre", ["WRI 101"]]]
+R IDE 301: [["pre", ["IDE 202", "ARC 202", "PHY 104"]]] -> [["pre", ["IDE 202", "ARC 202"]], ["pre", ["PHY 104"]]]
+R IDE 334: [["pre", ["DES 132", "ENG 203", "ENG 204"]]] -> [["pre", ["DES 132"]], ["pre", ["ENG 203", "ENG 204"]]]
+R IDE 335: [["pre", ["IDE 201", "ARC 201"]]] -> [["co", ["IDE 201", "ARC 201"]]]
+R IDE 352: [["pre", ["PHY 104", "IDE 201", "ARC 201"]]] -> [["pre", ["PHY 104"]], ["co", ["IDE 201", "ARC 201"]]]
+R IDE 463: [["pre", ["IDE 302", "ARC 302"]]] -> []
+R IDS 220: [] -> [["pre", ["WRI 102"]]]
+R INE 222: [["pre", ["INE 202", "MTH 225"]]] -> [["pre", ["INE 202"]], ["co", ["MTH 225"]]]
+R INE 302: [["pre", ["INE 216L", "MCE 216L", "MCE 230", "INE 302L"]]] -> [["pre", ["INE 216L", "MCE 216L"]], ["pre", ["MCE 230"]], ["co", ["INE 302L"]]]
+R INE 302L: [["pre", ["INE 302"]]] -> [["co", ["INE 302"]]]
+R INE 310: [["pre", ["INE 202", "NGN 211", "STA 201"]]] -> [["pre", ["INE 202"]], ["pre", ["NGN 211", "STA 201"]]]
+R INE 315: [["pre", ["INE 222", "NGN 112"]]] -> [["pre", ["INE 222"]], ["pre", ["NGN 112"]]]
+R INE 322: [["pre", ["INE 222", "MTH 203"]]] -> [["pre", ["INE 222"]], ["co", ["MTH 203"]]]
+R INE 323: [["pre", ["INE 202", "NGN 211", "STA 201"]]] -> [["pre", ["INE 202"]], ["pre", ["NGN 211", "STA 201"]]]
+R INE 331: [["pre", ["INE 222", "NGN 211", "STA 201"]]] -> [["pre", ["INE 222"]], ["pre", ["NGN 211", "STA 201"]]]
+R INE 332: [["pre", ["INE 331", "INE 322"]]] -> [["pre", ["INE 331"]], ["co", ["INE 322"]]]
+R INE 413: [["pre", ["INE 322", "INE 323"]]] -> [["pre", ["INE 322"]], ["pre", ["INE 323"]]]
+R INE 418: [["pre", ["INE 310", "INE 332"]]] -> [["pre", ["INE 310"]], ["pre", ["INE 332"]]]
+R INE 439: [["pre", ["INE 302", "INE 302L"]]] -> [["pre", ["INE 302"]], ["pre", ["INE 302L"]]]
+R INE 460: [["pre", ["INE 331", "EGM 364"]]] -> [["pre", ["INE 331"]], ["pre", ["EGM 364"]]]
+R INE 465: [["pre", ["INE 332"]]] -> [["co", ["INE 332"]]]
+R INE 490: [["pre", ["ENG 204", "IEN 301", "INE 311", "INE 332"]]] -> [["pre", ["ENG 204"]], ["co", ["IEN 301"]], ["co", ["INE 311"]], ["co", ["INE 332"]]]
+R INS 120: [["pre", ["WRI 101"]]] -> [["co", ["WRI 101"]]]
+R INS 300: [["pre", ["INS 120", "STA 202"]]] -> [["pre", ["INS 120"]], ["pre", ["STA 202"]]]
+R INS 322: [["pre", ["ECO 202", "POL 202"]]] -> [["pre", ["ECO 202"]], ["pre", ["POL 202"]]]
+R INS 345: [["pre", ["WRI 102", "HIS 205", "HIS 206", "HIS 217", "HIS 224", "ANT 205", "POL 201", "SOC 201"]]] -> [["pre", ["WRI 102"]], ["pre", ["HIS 205", "HIS 206", "HIS 217", "HIS 224", "ANT 205", "POL 201", "SOC 201"]]]
+R INS 420: [["pre", ["ENG 203", "ENG 204", "PHI 201", "PHI 207", "PHI 208", "POL 201", "SOC 201", "SOC 203"]]] -> [["pre", ["ENG 203", "ENG 204"]], ["pre", ["PHI 201", "PHI 207", "PHI 208", "POL 201", "SOC 201", "SOC 203"]]]
+R ISA 201: [["pre", ["WRI 102"]]] -> [["co", ["WRI 102"]]]
+R ISA 300: [["pre", ["ISA 201", "WRI 102"]]] -> [["pre", ["ISA 201"]], ["pre", ["WRI 102"]]]
+R ISA 301: [["pre", ["ISA 201", "WRI 102"]]] -> [["pre", ["ISA 201"]], ["pre", ["WRI 102"]]]
+R ISA 305: [["pre", ["ISA 201", "MKT 201"]]] -> [["pre", ["ISA 201"]], ["pre", ["MKT 201"]]]
+R ISA 377: [["pre", ["ISA 201", "MGT 201", "MKT 201", "QBA 201", "NGN 211", "STA 201", "STA 202"]]] -> [["pre", ["ISA 201"]], ["pre", ["MGT 201"]], ["pre", ["MKT 201"]], ["pre", ["QBA 201", "NGN 211", "STA 201", "STA 202"]]]
+R ISA 388: [["pre", ["ISA 201", "QBA 201", "NGN 211", "STA 201", "STA 202"]]] -> [["pre", ["ISA 201"]], ["pre", ["QBA 201", "NGN 211", "STA 201", "STA 202"]]]
+R ISM 351: [["pre", ["ELE 211", "MTH 225"]]] -> [["pre", ["ELE 211"]], ["pre", ["MTH 225"]]]
+R ISM 361: [["pre", ["MCE 224", "MTH 225", "ISM 243", "ISM 316L", "MCE 326L"]]] -> [["pre", ["MCE 224"]], ["pre", ["MTH 225"]], ["co", ["ISM 243"]], ["co", ["ISM 316L", "MCE 326L"]]]
+R ISM 364L: [["pre", ["ISM 231", "ELE 353", "MCE 410"]]] -> [["pre", ["ISM 231"]], ["pre", ["ELE 353", "MCE 410"]]]
+R ISM 382: [["pre", ["ISM 351", "ELE 360"]]] -> [["pre", ["ISM 351"]], ["co", ["ELE 360"]]]
+R ISM 383: [["pre", ["ISM 351", "ISM 216L", "MCE 226L", "ELE 360"]]] -> [["pre", ["ISM 351"]], ["pre", ["ISM 216L", "MCE 226L"]], ["co", ["ELE 360"]]]
+R ISM 411: [["pre", ["ISM 243", "ISM 351"]]] -> [["pre", ["ISM 243"]], ["pre", ["ISM 351"]]]
+R ISM 412: [["pre", ["ELE 360", "ISM 351", "MTH 225"]]] -> [["pre", ["ELE 360"]], ["pre", ["ISM 351"]], ["pre", ["MTH 225"]]]
+R ISM 433: [["pre", ["NGN 112", "ISM 316L", "MCE 326L"]]] -> [["pre", ["NGN 112"]], ["pre", ["ISM 316L", "MCE 326L"]]]
+R ISM 484: [["pre", ["ISM 371", "MTH 225"]]] -> [["pre", ["ISM 371"]], ["pre", ["MTH 225"]]]
+R ISM 490: [["pre", ["ENG 204", "ISM 210", "MCE 223", "MCE 236L", "IEN 301", "ISM 383"]]] -> [["pre", ["ENG 204"]], ["pre", ["ISM 210"]], ["pre", ["MCE 223"]], ["pre", ["MCE 236L"]], ["co", ["IEN 301"]], ["co", ["ISM 383"]]]
+R MCE 224: [["pre", ["MTH 104", "PHY 101", "PHY 101L"]]] -> [["pre", ["MTH 104"]], ["pre", ["PHY 101"]], ["pre", ["PHY 101L"]]]
+R MCE 325: [["pre", ["MCE 326L"]], ["pre", ["MTH 225", "MTH 205"]]] -> [["pre", ["MCE 326L"]], ["pre", ["MTH 225", "MTH 205"]], ["pre", ["MTH 225", "MTH 221"]]]
+R MCE 410: [["pre", ["MCE 310"]], ["co", ["MCE 313L", "ISM 361"]]] -> [["pre", ["MCE 310", "ISM 361"]], ["pre", ["MCE 313L", "ISM 361"]]]
+R MCE 466: [["co", ["ELE 332L"]], ["co", ["ELE 353"]], ["co", ["MCE 310"]], ["co", ["MCE 313L"]]] -> [["pre", ["ELE 332L", "MCE 310"]], ["co", ["ELE 332L", "MCE 313L"]], ["pre", ["ELE 353", "MCE 310"]], ["co", ["ELE 353", "MCE 313L"]]]
+R MCE 487: [["pre", ["MCE 325"]], ["co", ["MCE 344"]]] -> [["pre", ["MCE 240"]], ["pre", ["MCE 341"]]]
+R MCE 488: [] -> [["pre", ["MCE 325"]], ["co", ["MCE 344"]]]
+R MCE 490: [["pre", ["MCE 313"]], ["co", ["IEN 301"]], ["co", ["MCE 323"]]] -> [["pre", ["MCE 313"]], ["co", ["IEN 301"]], ["co", ["MCE 323"]], ["co", ["MCE 345L"]]]
+R MDC 102: [["pre", ["WRI 102"]]] -> [["co", ["WRI 102"]]]
+R MDC 150: [["pre", ["WRI 102"]]] -> [["co", ["WRI 102"]]]
+R MDC 222: [["pre", ["MDC 231", "MKT 201"]]] -> [["co", ["MDC 231"]], ["co", ["MKT 201"]]]
+R MDC 275: [["pre", ["MDC 231"]]] -> [["co", ["MDC 231"]]]
+R MDC 302: [["pre", ["MDC 101", "MDC 150", "WRI 102"]]] -> [["pre", ["MDC 101"]], ["pre", ["MDC 150"]], ["pre", ["WRI 102"]]]
+R MDC 310: [["pre", ["MDC 222", "MDC 275", "MDC 231"]]] -> [["pre", ["MDC 222", "MDC 275"]], ["pre", ["MDC 231"]]]
+R MDC 311: [["pre", ["MDC 225", "STA 202"]]] -> [["pre", ["MDC 225"]], ["pre", ["STA 202"]]]
+R MDC 360: [["pre", ["MDC 222", "MDC 275", "MDC 225"]]] -> [["pre", ["MDC 222", "MDC 275"]], ["pre", ["MDC 225"]]]
+R MDC 424: [["pre", ["MDC 323", "MDC 326"]]] -> [["pre", ["MDC 323"]], ["pre", ["MDC 326"]]]
+R MDC 474: [["pre", ["MDC 371", "MDC 381"]]] -> [["pre", ["MDC 371"]], ["pre", ["MDC 381"]]]
+R MDC 485: [["pre", ["MDC 322", "MDC 424"]]] -> [["pre", ["MDC 322"]], ["pre", ["MDC 424"]]]
+R MDC 497: [["pre", ["MDC 323", "MDC 326", "MDC 371", "MDC 381"]]] -> [["pre", ["MDC 323", "MDC 371"]], ["pre", ["MDC 323", "MDC 381"]], ["pre", ["MDC 326", "MDC 371"]], ["pre", ["MDC 326", "MDC 381"]]]
+R MGT 201: [["pre", ["WRI 102"]]] -> [["co", ["WRI 102"]]]
+R MGT 300: [["pre", ["MGT 201", "ENG 203", "ENG 204"]]] -> [["pre", ["MGT 201"]], ["co", ["ENG 203", "ENG 204"]]]
+R MGT 301: [["pre", ["MGT 201", "ENG 203", "ENG 204"]]] -> [["pre", ["MGT 201"]], ["co", ["ENG 203", "ENG 204"]]]
+R MGT 302: [["pre", ["MGT 201", "ENG 204"]]] -> [["pre", ["MGT 201"]], ["pre", ["ENG 204"]]]
+R MGT 303: [["pre", ["MGT 201", "ENG 204"]]] -> [["pre", ["MGT 201"]], ["pre", ["ENG 204"]]]
+R MGT 305: [["pre", ["MGT 201", "ENG 203", "ENG 204"]]] -> [["pre", ["MGT 201"]], ["pre", ["ENG 203", "ENG 204"]]]
+R MGT 310: [["pre", ["MGT 201", "ENG 204"]]] -> [["pre", ["MGT 201"]], ["co", ["ENG 204"]]]
+R MGT 315: [["pre", ["MGT 201", "ACC 201", "ISA 201", "EGM 361", "EGM 364", "INE 332"]]] -> [["pre", ["MGT 201", "EGM 361", "EGM 364", "INE 332"]], ["pre", ["ACC 201", "EGM 361", "EGM 364", "INE 332"]], ["pre", ["ISA 201", "EGM 361", "EGM 364", "INE 332"]]]
+R MGT 316: [["pre", ["MGT 201", "ENG 203", "ENG 204"]]] -> [["pre", ["MGT 201"]], ["pre", ["ENG 203", "ENG 204"]]]
+R MGT 317: [["pre", ["MGT 201", "ENG 203", "ENG 204"]]] -> [["pre", ["MGT 201"]], ["pre", ["ENG 203", "ENG 204"]]]
+R MGT 320: [["pre", ["MGT 201", "WRI 102"]]] -> [["pre", ["MGT 201"]], ["pre", ["WRI 102"]]]
+R MGT 321: [["pre", ["MGT 201", "ENG 203", "ENG 204"]]] -> [["pre", ["MGT 201"]], ["pre", ["ENG 203", "ENG 204"]]]
+R MGT 330: [["pre", ["MGT 201", "QBA 201", "STA 201", "STA 202", "NGN 211"]]] -> [["pre", ["MGT 201"]], ["pre", ["QBA 201", "STA 201", "STA 202", "NGN 211"]]]
+R MGT 360: [["pre", ["MGT 201", "ENG 203", "ENG 204"]]] -> [["pre", ["MGT 201"]], ["co", ["ENG 203", "ENG 204"]]]
+R MGT 380: [["pre", ["ACC 202", "ENG 204", "FIN 201", "ISA 201", "MGT 201"]]] -> [["pre", ["ACC 202"]], ["pre", ["ENG 204"]], ["pre", ["FIN 201"]], ["pre", ["ISA 201"]], ["pre", ["MGT 201"]]]
+R MGT 403: [["pre", ["ENG 204", "IEN 301", "FIN 201", "MGT 201", "MKT 201"]]] -> [["pre", ["ENG 204"]], ["pre", ["IEN 301", "FIN 201"]], ["pre", ["MGT 201"]], ["pre", ["MKT 201"]]]
+R MGT 406: [["pre", ["FIN 201", "ISA 201", "MGT 201", "MKT 201", "ENG 204"]]] -> [["pre", ["FIN 201"]], ["pre", ["ISA 201"]], ["pre", ["MGT 201"]], ["pre", ["MKT 201"]], ["pre", ["ENG 204"]]]
+R MGT 450: [["pre", ["MGT 403"]]] -> [["co", ["MGT 403"]]]
+R MKT 302: [["pre", ["MKT 201", "QBA 201", "NGN 211", "STA 201", "STA 202"]]] -> [["pre", ["MKT 201"]], ["pre", ["QBA 201", "NGN 211", "STA 201", "STA 202"]]]
+R MKT 303: [["pre", ["MKT 201", "ISA 201"]]] -> [["pre", ["MKT 201"]], ["pre", ["ISA 201"]]]
+R MKT 307: [["pre", ["MKT 201", "ENG 204"]]] -> [["pre", ["MKT 201"]], ["pre", ["ENG 204"]]]
+R MKT 309: [["pre", ["MKT 201", "ENG 204"]]] -> [["pre", ["MKT 201"]], ["pre", ["ENG 204"]]]
+R MKT 310: [["pre", ["MKT 201", "ENG 203", "ENG 204"]]] -> [["pre", ["MKT 201"]], ["pre", ["ENG 203", "ENG 204"]]]
+R MKT 354: [["pre", ["MKT 201", "ENG 203", "ENG 204"]]] -> [["pre", ["MKT 201"]], ["pre", ["ENG 203", "ENG 204"]]]
+R MKT 360: [["pre", ["MKT 201", "ENG 203", "ENG 204"]]] -> [["pre", ["MKT 201"]], ["pre", ["ENG 203", "ENG 204"]]]
+R MKT 372: [["pre", ["MKT 201", "ENG 204"]]] -> [["pre", ["MKT 201"]], ["pre", ["ENG 204"]]]
+R MKT 375: [["pre", ["MKT 201", "ENG 203", "ENG 204"]]] -> [["pre", ["MKT 201"]], ["pre", ["ENG 203", "ENG 204"]]]
+R MKT 381: [["pre", ["MKT 201", "ENG 203", "ENG 204"]]] -> [["pre", ["MKT 201"]], ["pre", ["ENG 203", "ENG 204"]]]
+R MKT 383: [["pre", ["MKT 201", "ENG 203", "ENG 204"]]] -> [["pre", ["MKT 201"]], ["pre", ["ENG 203", "ENG 204"]]]
+R MTH 103: [] -> [["pre", ["MTH 001"]]]
+R MTH 111: [["pre", ["MTH 003"]]] -> [["pre", ["MTH 001", "MTH 003"]]]
+R MTH 305: [["pre", ["MTH 102", "MTH 103", "MTH 111", "STA 201", "STA 202", "NGN 211", "QBA 201"]]] -> [["pre", ["MTH 102", "MTH 103", "MTH 111"]], ["pre", ["STA 201", "STA 202", "NGN 211", "QBA 201"]]]
+R MTH 307: [["pre", ["MTH 102", "MTH 103", "MTH 111", "STA 201", "STA 202", "NGN 211", "QBA 201"]]] -> [["pre", ["MTH 102", "MTH 103", "MTH 111"]], ["pre", ["STA 201", "STA 202", "NGN 211", "QBA 201"]]]
+R MTH 308: [["pre", ["MTH 102", "MTH 103", "MTH 111", "STA 202", "QBA 201", "STA 201"]]] -> [["pre", ["MTH 102", "MTH 103", "MTH 111"]], ["pre", ["STA 202", "QBA 201", "STA 201", "NGN 211"]]]
+R MTH 311: [["pre", ["MTH 203", "MTH 213", "MTH 221"]]] -> [["pre", ["MTH 203"]], ["pre", ["MTH 213"]], ["pre", ["MTH 221"]]]
+R MTH 325: [["pre", ["MTH 221"]]] -> [["co", ["MTH 221"]]]
+R MTH 350: [["pre", ["STA 201", "NGN 211", "QBA 201"]], ["pre", ["MTH 203"]]] -> [["pre", ["STA 201", "NGN 211", "QBA 201"]], ["co", ["MTH 203"]]]
+R MTH 431: [["pre", ["MTH 205"]], ["pre", ["MTH 221", "MTH 225"]]] -> [["pre", ["MTH 205", "MTH 225"]], ["pre", ["MTH 221", "MTH 225"]]]
+R PHY 101: [["co", ["MTH 103", "PHY 101L"]]] -> [["pre", ["PHY 001"]], ["co", ["MTH 103"]], ["co", ["PHY 101L"]]]
+R PHY 102: [["pre", ["PHY 101", "PHY 101L"]], ["co", ["PHY 102L"]]] -> [["pre", ["PHY 101"]], ["pre", ["PHY 101L"]], ["co", ["PHY 102L"]]]
+R PHY 104: [["pre", ["MTH 103", "MTH 111"]]] -> [["co", ["MTH 103", "MTH 111"]]]
+R PHY 106: [["pre", ["PHY 101", "PHY 101L"]]] -> [["pre", ["PHY 101"]], ["pre", ["PHY 101L"]]]
+R PHY 113: [["pre", ["PHY 101", "MTH 103"]]] -> [["co", ["PHY 101"]], ["co", ["MTH 103"]]]
+R PHY 200L: [["pre", ["PHY 106", "PHY 201"]]] -> [["pre", ["PHY 106"]], ["pre", ["PHY 201"]]]
+R PHY 201: [["pre", ["PHY 102", "PHY 102L"]]] -> [["pre", ["PHY 102"]], ["pre", ["PHY 102L"]]]
+R PHY 301: [["pre", ["PHY 102", "PHY 102L"]]] -> [["pre", ["PHY 102"]], ["pre", ["PHY 102L"]]]
+R PHY 310: [["pre", ["PHY 102", "MTH 205", "MTH 225"]]] -> [["pre", ["PHY 102"]], ["pre", ["MTH 205", "MTH 225"]]]
+R PHY 313: [["pre", ["PHY 102", "PHY 102L"]]] -> [["pre", ["PHY 102"]], ["pre", ["PHY 102L"]]]
+R PHY 320: [["pre", ["PHY 101", "MTH 205", "MTH 225"]]] -> [["pre", ["PHY 101"]], ["pre", ["MTH 205", "MTH 225"]]]
+R PHY 330: [["pre", ["PHY 102", "MTH 203"]]] -> [["pre", ["PHY 102"]], ["pre", ["MTH 203"]]]
+R PHY 350: [["pre", ["PHY 201", "PHY 310"]]] -> [["pre", ["PHY 201"]], ["co", ["PHY 310"]]]
+R PHY 360: [["pre", ["PHY 102", "MTH 205", "MTH 221", "MTH 225"]]] -> [["pre", ["PHY 102"]], ["pre", ["MTH 205", "MTH 221", "MTH 225"]]]
+R PHY 400L: [["pre", ["PHY 201", "PHY 203"]]] -> [["pre", ["PHY 201"]], ["pre", ["PHY 203"]]]
+R PHY 460: [["pre", ["PHY 106", "PHY 201", "PHY 310"]]] -> [["pre", ["PHY 106"]], ["pre", ["PHY 201"]], ["pre", ["PHY 310"]]]
+R POL 308: [["pre", ["POL 201", "POL 202"]]] -> [["pre", ["POL 201"]], ["pre", ["POL 202"]]]
+R PSY 102: [["pre", ["WRI 101"]]] -> [["co", ["WRI 101"]]]
+R PSY 301: [["pre", ["PSY 250", "PSY 101", "STA 201", "STA 202", "NGN 211", "QBA 201"]]] -> [["pre", ["PSY 250", "PSY 101"]], ["pre", ["PSY 250", "STA 201", "STA 202", "NGN 211", "QBA 201"]]]
+R PSY 302: [["pre", ["PSY 250", "PSY 101", "STA 201", "STA 202", "NGN 211", "QBA 201"]]] -> [["pre", ["PSY 250", "PSY 101"]], ["pre", ["PSY 250", "STA 201", "STA 202", "NGN 211", "QBA 201"]]]
+R PSY 303: [["pre", ["PSY 250", "PSY 101", "STA 201", "STA 202", "NGN 211", "QBA 201"]]] -> [["pre", ["PSY 250", "PSY 101"]], ["pre", ["PSY 250", "STA 201", "STA 202", "NGN 211", "QBA 201"]]]
+R PSY 304: [["pre", ["PSY 250", "PSY 101", "STA 201", "STA 202", "NGN 211", "QBA 201"]]] -> [["pre", ["PSY 250", "PSY 101"]], ["pre", ["PSY 250", "STA 201", "STA 202", "NGN 211", "QBA 201"]]]
+R PSY 305: [["pre", ["PSY 250", "PSY 101", "STA 201", "STA 202", "NGN 211", "QBA 201"]]] -> [["pre", ["PSY 250", "PSY 101"]], ["pre", ["PSY 250", "STA 201", "STA 202", "NGN 211", "QBA 201"]]]
+R PSY 306: [["pre", ["PSY 250", "PSY 101", "STA 201", "STA 202", "NGN 211", "QBA 201"]]] -> [["pre", ["PSY 250", "PSY 101"]], ["pre", ["PSY 250", "STA 201", "STA 202", "NGN 211", "QBA 201"]]]
+R PSY 309: [["pre", ["PSY 250", "PSY 101", "STA 201", "STA 202", "NGN 211", "QBA 201"]]] -> [["pre", ["PSY 250", "PSY 101"]], ["pre", ["PSY 250", "STA 201", "STA 202", "NGN 211", "QBA 201"]]]
+R PSY 311: [["pre", ["PSY 250", "PSY 101", "STA 201", "STA 202", "NGN 211", "QBA 201", "BIO 101", "BIO 103"]]] -> [["pre", ["PSY 250", "PSY 101"]], ["pre", ["PSY 250", "STA 201", "STA 202", "NGN 211", "QBA 201"]], ["pre", ["BIO 101", "BIO 103"]], ["pre", ["BIO 101L", "BIO 103"]]]
+R PSY 312: [["pre", ["PSY 250", "PSY 101", "STA 201", "STA 202", "NGN 211", "QBA 201"]]] -> [["pre", ["PSY 250", "PSY 101"]], ["pre", ["PSY 250", "STA 201", "STA 202", "NGN 211", "QBA 201"]]]
+R PSY 314: [["pre", ["PSY 250", "PSY 101", "PSY 102", "STA 201", "STA 202", "NGN 211", "QBA 201"]]] -> [["pre", ["PSY 250", "PSY 101", "PSY 102"]], ["pre", ["PSY 250", "PSY 101", "STA 201", "STA 202", "NGN 211", "QBA 201"]]]
+R PSY 321: [["pre", ["PSY 250", "PSY 101", "PSY 102", "STA 201", "STA 202", "NGN 211", "QBA 201"]]] -> [["pre", ["PSY 250", "PSY 101", "PSY 102"]], ["pre", ["PSY 250", "PSY 101", "STA 201", "STA 202", "NGN 211", "QBA 201"]]]
+R PSY 322: [["pre", ["PSY 250", "PSY 101", "PSY 102", "STA 201", "STA 202", "NGN 211", "QBA 201"]]] -> [["pre", ["PSY 250", "PSY 101", "PSY 102"]], ["pre", ["PSY 250", "PSY 101", "STA 201", "STA 202", "NGN 211", "QBA 201"]]]
+R PSY 323: [["pre", ["PSY 250", "PSY 101", "PSY 102", "STA 201", "STA 202", "NGN 211", "QBA 201"]]] -> [["pre", ["PSY 250", "PSY 101", "PSY 102"]], ["pre", ["PSY 250", "PSY 101", "STA 201", "STA 202", "NGN 211", "QBA 201"]]]
+R PSY 350: [["pre", ["PSY 250", "ENG 204"]]] -> [["pre", ["PSY 250"]], ["pre", ["ENG 204"]]]
+R SCM 355: [["pre", ["SCM 202", "FIN 201"]]] -> [["pre", ["SCM 202"]], ["pre", ["FIN 201"]]]
+R SCM 385: [["pre", ["ISA 201", "SCM 202"]]] -> [["pre", ["ISA 201"]], ["pre", ["SCM 202"]]]
+R SCM 420: [] -> [["pre", ["SCM 202"]]]
+R SFE 420: [] -> [["pre", ["CHE 230", "CVE 223", "ELE 212", "MCE 223", "MCE 230"]]]
+R STA 401: [["pre", ["CMP 120", "ISA 201", "STA 301", "MTH 243", "STA 201", "STA 202", "NGN 211", "QBA 201"]]] -> [["pre", ["CMP 120", "ISA 201", "STA 301", "MTH 243"]], ["pre", ["STA 201", "STA 202", "NGN 211", "QBA 201"]]]
+R THE 342: [["pre", ["THE 101", "THE 102", "THE 141", "THE 251", "ARC 201", "ART 101", "ART 111", "DES 111", "ENG 203", "ENG 204"]]] -> [["pre", ["THE 101", "THE 102", "THE 141", "THE 251", "ARC 201", "ART 101", "ART 111", "DES 111"]], ["pre", ["ENG 203", "ENG 204"]]]
+R THE 347: [["pre", ["THE 101", "THE 102", "THE 141", "THE 244", "THE 245", "THE 251", "ART 101", "DES 101", "DES 111", "DES 131", "ENG 203", "ENG 204"]]] -> [["pre", ["THE 101", "THE 102", "THE 141", "THE 244", "THE 245", "THE 251", "ART 101", "DES 101", "DES 111", "DES 131"]], ["pre", ["ENG 203", "ENG 204"]]]
+R TRA 210: [["pre", ["WRI 101"]]] -> [["co", ["WRI 101"]]]
+R TRA 301: [["pre", ["TRA 210", "TRA 220", "ARA 101", "MDC 150"]]] -> [["pre", ["TRA 210", "TRA 220", "ARA 101"]], ["pre", ["TRA 210", "TRA 220", "MDC 150"]]]
+R UPL 302: [] -> [["pre", ["WRI 101"]]]
+R WRI 101: [] -> [["pre", ["WRI 001", "WRI 101"]]]
+R WRI 221: [["pre", ["ENG 203", "ENG 204"]]] -> [["co", ["ENG 203", "ENG 204"]]]
+R WST 300: [] -> [["pre", ["ENG 203", "ENG 204", "HIS 208", "WST 240", "WST 250"]]]
+MINOR dsc.elec: added CHE 443
+MINOR dsc.elec: added ECO 451
+MINOR dsc.elec: added ECO 452
+MINOR dsc.elec: added MDC 311
+MINOR acm.req: ['MTH 343'] -> ['MTH 343', 'CVE 325', 'MCE 325']
+MINOR acm.reqLabel: 'MTH 343 — required' -> 'MTH 343 or CVE 325 or MCE 325 — required'
+MINOR acm.elec: added CMP 305
+MINOR acm.elec: added CMP 333
+MINOR acm.elec: added CMP 466
+MINOR acm.elec: added MTH 205
+MINOR acm.elec: added MTH 221
+MINOR acm.elec: added ELE 311
+MINOR acm.elec: added COE 375
+MINOR acm.elecAll: synced with acm.elec (['CMP 466', 'COE 375', 'ELE 311', 'MTH 205', 'MTH 221'] added)
+DEGREE me.mje.core: added MCE 494 (approved special topics)
+DEGREE dsc.mje.core: added DSC 394 (special topic courses)
+DEGREE dsc.mje.core: added DSC 494 (special topic courses)
+DEGREE dsc.mje.dscMin: set to 9 (p.95 rule; plan.js enforcement TBD)
+DEGREE dsc.notes: documented 9-ch DSC minimum
+DEGREE me.notes: documented MCE 494 special topics

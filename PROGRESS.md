@@ -224,3 +224,21 @@ OPEN: minor removal. Two defects, both reproduced:
    total when nothing was placed.
 
 STATE: build/plan.js is owned by a running fix agent; do not edit it concurrently.
+
+## Prerequisite data rebuild against the 2026-27 catalogue (2026-12-15)
+
+`build/scripts/extract_catalog_pr.py` re-extracts every prerequisite sentence from
+the catalogue PDF into `build/scripts/catalog_pr.json`; `build/scripts/fix_prereqs.py`
+parses each sentence into boolean clauses and writes CNF groups to
+`build/plan_data.json` (AND across groups, OR within a group). 366 records changed,
+groups 924 -> 1316, 267 records with a collapsed AND inside one group split apart.
+MCE 487/488 data separated, COE 444 trimmed to COE 371, COE 457 description/hours/pr
+filled, MCE 490 co-adds MCE 345L, MTH 350 MTH 203 is co, MCE 325 now expresses
+`MCE 326L AND (MTH 225 OR (MTH 205 AND MTH 221))` as three groups (CNF).
+Minor/major elective lists restored (DS minor, ACM minor incl. MTH 343/CVE 325/MCE 325
+choice, BSME MCE 494, BSDSC DSC 394/494).
+
+**FOLLOW-UP (not enforced in plan.js):** `degrees.dsc.mje.dscMin = 9` records the
+catalogue p.95 rule that at least 9 of the 15 ch of BSDSC major electives must be
+DSC courses. plan.js does not read this field yet — enforce it in the major-elective
+counts/validation when plan.js is next edited.
