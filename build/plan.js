@@ -186,14 +186,44 @@
         concs[id] = (cid && cknown[cid]) ? cid : null;
       }
       const autoMinor = {}; const retakes = {}; const grades = {};
+      const GRADE_OK = {"A":1,"A-":1,"B+":1,"B":1,"B-":1,"C+":1,"C":1,"C-":1,"D+":1,"D":1,"F":1,"W":1,"I":1,"P":1};
       for(const id in DEGREES){
         const rec = d.autoMinor && d.autoMinor[id];
         const codes = rec && Array.isArray(rec.codes) ? rec.codes : [];
-        retakes[id] = (d.retakes && d.retakes[id]) || {};
-        grades[id] = (d.grades && d.grades[id]) || {};
         autoMinor[id] = (rec && rec.id && minors[id] === rec.id)
           ? {id:rec.id, codes:codes.filter(c => typeof c === "string" && (CAT[c] || INDEX[c]))}
           : null;
+        const dt = DEGREES[id].terms, dpos = {};
+        for(let i = 0; i < dt.length; i++){
+          for(const c of (plans[id][dt[i].id] || [])) if(dpos[c] === undefined) dpos[c] = i;
+        }
+        // a retake only makes sense in a term strictly after the course itself;
+        // anything else (old builds, hand-edited storage) is dropped on load
+        const rsrc = d.retakes && d.retakes[id];
+        const rout = {};
+        if(rsrc && typeof rsrc === "object" && !Array.isArray(rsrc)){
+          for(const c in rsrc){
+            if(dpos[c] === undefined || !Array.isArray(rsrc[c])) continue;
+            const out = [];
+            for(const tid of rsrc[c]){
+              const ti = dt.findIndex(t => t.id === tid);
+              if(ti > dpos[c] && out.indexOf(tid) < 0) out.push(tid);
+            }
+            if(out.length) rout[c] = out;
+          }
+        }
+        retakes[id] = rout;
+        // one grade per course, only for courses in the plan and only values
+        // from the AUS scale (W/I/P are recorded but carry no grade points)
+        const gsrc = d.grades && d.grades[id];
+        const gout = {};
+        if(gsrc && typeof gsrc === "object" && !Array.isArray(gsrc)){
+          for(const c in gsrc){
+            if(dpos[c] !== undefined && typeof gsrc[c] === "string" &&
+               Object.prototype.hasOwnProperty.call(GRADE_OK, gsrc[c])) gout[c] = gsrc[c];
+          }
+        }
+        grades[id] = gout;
       }
       const notes = {};
       for(const id in DEGREES){
@@ -327,7 +357,7 @@
           out.push({term:t.id, code:code, lvl:"warn", msg:msg});
         });
       }
-      const cr = creditsOf(t.id);
+      const cr = hoursOf(t.id);
       // each term has its own cap: summer is 9 ch, a normal semester 19
       const cap = t.cap || (t.season === "Summer" ? 9 : MAX_CH);
       if(cr > cap) out.push({term:t.id, code:null, lvl:"error", msg:cr + " credit hours — over the " + cap + " ch cap"});
@@ -1079,15 +1109,17 @@
     const unkCount = codes.filter(c => offeredIn(c, t.id) === null).length;
     let body = codes.map(c => chipHtml(c, bad.has(c), t.id, rmap)).join("");
     body += ghosts.map(s => ghostHtml(s, t.id)).join("");
+    let retakeCount = 0;
     for(const rc in S.retakes){
       if((S.retakes[rc] || []).indexOf(t.id) > -1){
         body += '<button class="chip retake" type="button" data-code="' + esc(rc) + '" data-retaketerm="' + t.id + '">' +
           '<span class="b"></span><span class="txt"><span class="code">' + esc(rc) + '</span>' +
           '<span class="nm">retake · term only</span></span><span class="cr">' + crOf(rc) +
           (S.grades[rc] ? ' <b class="gr">' + esc(S.grades[rc]) + '</b>' : '') + '</span></button>';
+        retakeCount++;
       }
     }
-    if(!codes.length && !ghosts.length){
+    if(!codes.length && !ghosts.length && !retakeCount){
       body = '<div class="term-empty">' +
         '<span>' + (summer ? "Optional" : "Empty") + '</span>' +
         '<p>' + (summer
@@ -1132,7 +1164,7 @@
     const mp = minorSlotsPlan();
     const rmap = roleMap();
     const isSummer = t => t.season === "Summer";
-    const visible = DEG.terms.filter(t => !isSummer(t) || STATE.showSummer || (S.terms[t.id] || []).length);
+    const visible = DEG.terms.filter(t => !isSummer(t) || STATE.showSummer || (S.terms[t.id] || []).length || retakeCr(t.id) > 0);
     visible.forEach((t, i) => {
       const g = ghostsForTerm(t.id, st).concat(mp.filter(x => x.term === t.id));
       if(i === visible.length - 1){
@@ -1343,7 +1375,7 @@
       const placedHit = q ? coreAll.filter(c => placements().has(c) && match(c)) : [];
       html += section("Required courses · " + (DEG.core.length - unplaced.length) + " of " + DEG.core.length + " placed",
         !unplaced.length ? "all placed" : (missing.length ? missing.length + " left" : "no search matches"),
-        (missing.length || placedHit.length) ? (missing.map(c => pickRow(c, d.term)).join("") + placedHit.map(c => retakeRow(c, d.term)).join("")) :
+        (missing.length || placedHit.length) ? (missing.map(c => pickRow(c, d.term)).join("") + placedHit.map(c => pickRow(c, d.term)).join("")) :
         '<p class="dsec-note">' + (unplaced.length
           ? "No required course matches “" + esc(d.q) + "”."
           : "Every required course is already in your plan.") + '</p>');
@@ -1462,7 +1494,7 @@
     all.sort();
     const res = all.slice(0, 80);
     return '<div class="dsec"><div class="dsec-head"><span class="t">Results</span><span class="c">' + all.length + ' match' + (all.length === 1 ? "" : "es") + '</span></div>' +
-      (res.length ? res.map(c => placements().has(c) ? retakeRow(c, d.term) : pickRow(c, d.term)).join("") : '<p class="dsec-note">Nothing matches “' + esc(q) + '”.</p>') +
+      (res.length ? res.map(c => pickRow(c, d.term)).join("") : '<p class="dsec-note">Nothing matches “' + esc(q) + '”.</p>') +
       (all.length > 80 ? '<p class="dsec-note">Showing the first 80 — refine the search.</p>' : "") + '</div>';
   }
   function drawerFoot(){
@@ -1472,7 +1504,7 @@
       return '<span class="s">' + S.transfers.length + ' courses · ' + cr + ' ch credited</span>' +
              '<button class="btn primary" type="button" data-close="1">Done</button>';
     }
-    const cr = creditsOf(d.term);
+    const cr = hoursOf(d.term);
     const left = MAX_CH - cr;
     return '<span class="s">' + cr + ' of ' + MAX_CH + ' ch' + (left >= 0 ? " · " + left + " left" : " · over the cap") + '</span>' +
            '<button class="btn primary" type="button" data-close="1">Done</button>';
@@ -1486,7 +1518,7 @@
     const title = isX ? "Credit by exam or transfer" : t.label;
     const sub = isX
       ? S.transfers.length + " courses · " + xcr + " ch credited"
-      : creditsOf(d.term) + " ch · " + (S.terms[d.term] || []).length + " courses";
+      : hoursOf(d.term) + " ch · " + (S.terms[d.term] || []).length + " courses";
     const drawer = $("#drawer");
     drawer.innerHTML =
       '<div class="drawer-head">' +
@@ -1511,7 +1543,7 @@
     const subEl = $("#drawer .sub");
     if(subEl) subEl.textContent = isX
       ? (S.transfers.length + " courses · " + S.transfers.reduce((s, x) => s + xferCr(x), 0) + " ch credited")
-      : (creditsOf(d.term) + " ch · " + (S.terms[d.term] || []).length + " courses");
+      : (hoursOf(d.term) + " ch · " + (S.terms[d.term] || []).length + " courses");
   }
   function bindDrawerOnce(){
     const drawer = $("#drawer");
@@ -1542,6 +1574,11 @@
       const rk = e.target.closest("[data-retake]");
       if(rk){
         const code = rk.dataset.retake, tid = rk.dataset.term;
+        const posR = placements().get(code);
+        if(posR === undefined || posR === -1 || termIndexOf(tid) <= posR){
+          toast("A retake must sit in a term after " + code + "'s original term");
+          return;
+        }
         const list = S.retakes[code] || (S.retakes[code] = []);
         if(list.indexOf(tid) < 0) list.push(tid);
         save(); render(); closeDrawer();
@@ -1569,6 +1606,18 @@
   }
 
   /* ---------------- actions ---------------- */
+  // A retake has to sit in a term after the course's own term. Whenever a course
+  // is placed or moved, drop any retake that is no longer later than it.
+  function pruneRetakes(code){
+    const list = S.retakes[code];
+    if(!list || !list.length) return 0;
+    const pos = placements().get(code);
+    const keep = (pos === undefined || pos === -1) ? [] : list.filter(tid => termIndexOf(tid) > pos);
+    const dropped = list.length - keep.length;
+    if(keep.length) S.retakes[code] = keep; else delete S.retakes[code];
+    return dropped;
+  }
+  const retakeDropNote = n => n ? " · dropped " + n + " retake" + (n === 1 ? "" : "s") + " now before it" : "";
   function pickCourse(code, termId){
     code = canon(code);
     if(isTransferred(code)){ toast(code + " is already credited by transfer — remove the transfer first"); return; }
@@ -1578,12 +1627,14 @@
       const from = DEG.terms[pos];
       S.terms[from.id] = (S.terms[from.id] || []).filter(c => c !== code);
       S.terms[termId].push(code);
+      const droppedRetakes = pruneRetakes(code);
       save(); render();
       syncDrawer();
-      toast("Moved " + code + " to " + (termById(termId) ? termById(termId).label : "that semester"));
+      toast("Moved " + code + " to " + (termById(termId) ? termById(termId).label : "that semester") + retakeDropNote(droppedRetakes));
       return;
     }
     S.terms[termId].push(code);
+    pruneRetakes(code);
     save(); render();
     syncDrawer();
     toast("Added " + code + " · " + titleOf(code));
@@ -1597,17 +1648,42 @@
     const from = DEG.terms[pos];
     S.terms[from.id] = (S.terms[from.id] || []).filter(c => c !== code);
     S.terms[termId].push(code);
+    const droppedRetakes = pruneRetakes(code);
     save(); render();
-    toast("Moved " + code + " to " + termById(termId).label);
+    toast("Moved " + code + " to " + termById(termId).label + retakeDropNote(droppedRetakes));
+  }
+  // dragging a retake chip moves that retake, not the original course
+  function moveRetake(code, fromTerm, toTerm){
+    code = canon(code);
+    const list = S.retakes[code] || [];
+    if(fromTerm === toTerm || list.indexOf(fromTerm) < 0) return;
+    const pos = placements().get(code);
+    const toIdx = termIndexOf(toTerm);
+    const toLabel = (termById(toTerm) || {}).label || toTerm;
+    if(pos === undefined || pos === -1 || toIdx <= pos){
+      toast("A retake must sit in a term after " + code + "'s original term");
+      return;
+    }
+    if(list.indexOf(toTerm) > -1){
+      toast(code + " is already marked as a retake in " + toLabel);
+      return;
+    }
+    S.retakes[code] = list.map(t => t === fromTerm ? toTerm : t);
+    save(); render();
+    toast(code + " retake moved to " + toLabel);
   }
   function removeCourse(code){
     for(const t of DEG.terms) S.terms[t.id] = (S.terms[t.id] || []).filter(c => c !== code);
+    delete S.retakes[code];
+    delete S.grades[code];
     save(); render();
     toast("Removed " + code);
   }
   function addTransfer(code){
     if(!code || isTransferred(code)) return;
     for(const t of DEG.terms) S.terms[t.id] = (S.terms[t.id] || []).filter(c => c !== code);
+    delete S.retakes[code];
+    delete S.grades[code];
     S.transfers.push({code:code, note:""});
     save(); render(); syncDrawer();
     toast(code + " added as transfer credit — it counts toward the degree and satisfies its prerequisites");
@@ -1855,20 +1931,19 @@
       save(); render(); closeModal();
       toast(code + " marked as a retake in " + ((DEG.terms[termIndexOf(tid)] || {}).label || tid));
     });
-    const unretake = $("[data-unretake]");
-    if(unretake) unretake.addEventListener("click", () => {
+    $$("[data-unretake]").forEach(unretake => unretake.addEventListener("click", () => {
       const tid = unretake.dataset.unretake;
       S.retakes[code] = (S.retakes[code] || []).filter(x => x !== tid);
       if(!S.retakes[code].length) delete S.retakes[code];
       save(); render(); closeModal();
       toast("Retake removed");
-    });
+    }));
     const gradeSel = $("#gradeSel");
     if(gradeSel) gradeSel.addEventListener("change", () => {
       if(gradeSel.value) S.grades[code] = gradeSel.value; else delete S.grades[code];
-      save();
-      if(UI.page === "req") renderReq();
-      const r = gpaOf(termIndexOf(placements().get(code)));
+      save(); render();
+      const li = lastAttemptIdx(code);
+      const r = li > -1 ? gpaOf(DEG.terms[li].id) : {gpa:null};
       toast(gradeSel.value ? code + " · " + gradeSel.value + (r.gpa != null ? " — term GPA " + r.gpa.toFixed(2) : "") : "Grade cleared");
     });
     const rmx = $("#rmxBtn");
@@ -1915,19 +1990,27 @@
     const season = (m >= 9 || m === 1) ? "Fall" : (m <= 4 ? "Spring" : "Summer");
     return {season:season, year:y, label:season + " " + y};
   }
+  // The latest attempt is the one that counts: the later of the course's own
+  // term and any retake term. Returns a term index, or -1 when unplaced.
+  function lastAttemptIdx(code, pos){
+    const pm = pos || placements();
+    let last = pm.get(code);
+    if(last === undefined) last = -1;
+    for(const rt of (S.retakes[code] || [])){ const i = termIndexOf(rt); if(i > last) last = i; }
+    return last;
+  }
   function gpaOf(termId){
     const idx = termIndexOf(termId);
+    const pos = placements();
     let qp = 0, cr = 0;
     for(const code in S.grades){
       const g = S.grades[code];
-      if(GRADE_PTS[g] === undefined) continue;
+      const pts = GRADE_PTS[g];
+      if(typeof pts !== "number") continue;
       // the last attempt is the one that counts: the latest of its placement and any retake
-      let last = placements().get(code);
-      if(last === undefined) last = -1;
-      for(const rt of (S.retakes[code] || [])){ const i = termIndexOf(rt); if(i > last) last = i; }
-      if(last !== idx) continue;
+      if(lastAttemptIdx(code, pos) !== idx) continue;
       const k = crOf(code);
-      qp += GRADE_PTS[g] * k; cr += k;
+      qp += pts * k; cr += k;
     }
     return {qp:qp, cr:cr, gpa:cr ? qp / cr : null};
   }
@@ -2203,6 +2286,7 @@
       const chip = e.target.closest("[data-code]");
       if(!chip || e.button === 2) return;
       drag = {code: chip.dataset.code, x: e.clientX, y: e.clientY, el: chip,
+              retake: chip.classList.contains("retake"),
               from: (chip.closest("[data-term]") || {}).dataset ? chip.closest("[data-term]").dataset.term : null,
               started: false, ghost: null};
     });
@@ -2237,7 +2321,10 @@
       $$(".term.dragover").forEach(t => t.classList.remove("dragover"));
       d.el.classList.remove("dragging");
       if(d.ghost) d.ghost.remove();
-      if(term && term.dataset.term !== d.from) moveCourse(d.code, term.dataset.term);
+      if(term && term.dataset.term !== d.from){
+        if(d.retake) moveRetake(d.code, d.from, term.dataset.term);
+        else moveCourse(d.code, term.dataset.term);
+      }
       UI.lastTap = Date.now();                     // do not also open the sheet
     });
     $("#board").addEventListener("pointercancel", () => {
@@ -2317,13 +2404,17 @@
     return {
       terms: JSON.parse(JSON.stringify(STATE.plans[STATE.degree])),
       transfers: JSON.parse(JSON.stringify(STATE.transfers[STATE.degree])),
-      autoMinor: STATE.autoMinor[STATE.degree] ? JSON.parse(JSON.stringify(STATE.autoMinor[STATE.degree])) : null
+      autoMinor: STATE.autoMinor[STATE.degree] ? JSON.parse(JSON.stringify(STATE.autoMinor[STATE.degree])) : null,
+      retakes: JSON.parse(JSON.stringify(S.retakes)),
+      grades: JSON.parse(JSON.stringify(S.grades))
     };
   }
   function restoreSnapshot(snap, msg){
     STATE.plans[STATE.degree] = snap.terms;
     STATE.transfers[STATE.degree] = snap.transfers;
     STATE.autoMinor[STATE.degree] = snap.autoMinor || null;
+    STATE.retakes[STATE.degree] = snap.retakes || {};
+    STATE.grades[STATE.degree] = snap.grades || {};
     save(); render();
     if(UI.page === "req") renderReq();
     if(msg) toast(msg);
@@ -2343,6 +2434,8 @@
     STATE.plans[STATE.degree] = terms;
     STATE.transfers[STATE.degree] = [];
     STATE.autoMinor[STATE.degree] = null;
+    STATE.retakes[STATE.degree] = {};
+    STATE.grades[STATE.degree] = {};
     // a minor that stayed applied gets another go at the fresh sequence: before
     // this, loading the standard plan dropped the minor's courses and left its
     // credit in the denominator for good
@@ -2358,6 +2451,8 @@
     STATE.plans[STATE.degree] = freshTerms(DEG);
     STATE.transfers[STATE.degree] = [];
     STATE.autoMinor[STATE.degree] = null;
+    STATE.retakes[STATE.degree] = {};
+    STATE.grades[STATE.degree] = {};
     save(); render();
     if(UI.page === "req") renderReq();
     undoToast("Plan cleared", snap);
