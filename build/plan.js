@@ -78,10 +78,44 @@
     for(const a of DEG.areaOrder){ if((AREAS[a] || []).indexOf(code) > -1) return a; }
     return null;
   }
+  /* A fixed general-education course may have an approved alternative: the BSEE
+     accepts CHM 101 + CHM 101L or BIO 101 + BIO 101L (catalogue p.131). Each
+     gerAlt group is [default, alternative, ...]. A placed alternative fills the
+     same slot as the default; when both are placed the default holds the slot
+     and the other one is an ordinary free elective, so the slot counts once. */
+  function gerAltGroups(){ return (DEG.gerAlt || []).filter(g => Array.isArray(g) && g.length > 1); }
+  function gerAltGroup(code){
+    for(const g of gerAltGroups()) if(g.indexOf(code) > -1) return g;
+    return [code];
+  }
+  // the placed code that fills this fixed slot (default first), or null
+  function gerSlotPlaced(code){
+    const pos = placements();
+    for(const c of gerAltGroup(code)) if(pos.has(c)) return c;
+    return null;
+  }
+  // an alternative is shadowed when an earlier member of its group is placed
+  function gerAltShadowed(code){
+    const g = gerAltGroup(code);
+    if(g.length < 2 || g[0] === code) return false;
+    const pos = placements();
+    for(let i = 0; i < g.indexOf(code); i++) if(pos.has(g[i])) return true;
+    return false;
+  }
+  // true for a fixed GER course, and for the alternative while it fills the slot
+  function isGerFixed(code){
+    return (DEG.gerFixed.indexOf(code) > -1 || gerAltGroup(code).length > 1) && !gerAltShadowed(code);
+  }
+  // every code that belongs to a fixed GER slot, alternatives included
+  function gerFixedCodes(){
+    const out = DEG.gerFixed.slice();
+    for(const g of gerAltGroups()) for(const c of g) if(out.indexOf(c) < 0) out.push(c);
+    return out;
+  }
   function bucketOf(code){
     if(DEG.core.indexOf(code) > -1) return "core";
     if(DEG.ien.indexOf(code) > -1) return "ien";
-    if(DEG.gerFixed.indexOf(code) > -1) return "core";   // required by the program, not chosen
+    if(isGerFixed(code)) return "core";   // required by the program, not chosen
     if(DEG.mje.core.indexOf(code) > -1) return "mje-core";
     if(DEG.mje.breadth.indexOf(code) > -1) return "mje-breadth";
     if(S.gerAny[code]) return "ger-area";
@@ -90,7 +124,7 @@
   }
   function bucketLabel(code){
     const b = bucketOf(code);
-    if(b === "core") return (DEG.gerFixed.indexOf(code) > -1)
+    if(b === "core") return isGerFixed(code)
       ? "Required course — general education" : "Major requirement";
     if(b === "ien") return "Innovation & entrepreneurship";
     if(b === "ger") return "General education";
@@ -322,6 +356,27 @@
     return {ok:false, code:null};
   }
 
+  /* Major-elective sub-rules that come from the catalogue alongside the 12/15 ch
+     minimum. mje.nonEle lists courses outside the department, of which only
+     mje.nonEleMax may count (BSEE p.132: one). mje.dscMin is the minimum DSC
+     credit inside the elective quota (BSDSC p.95: 9 of the 15 ch). Both are
+     course/credit counts on the placed major electives, read by the issues
+     engine and by the Major electives card. */
+  function mjeRuleStats(mjePlaced){
+    const mje = DEG.mje || {};
+    const placed = mjePlaced || Array.from(placements().keys()).filter(isMje);
+    const out = {placed:placed.length};
+    if(Array.isArray(mje.nonEle) && mje.nonEle.length && mje.nonEleMax != null){
+      const list = placed.filter(c => mje.nonEle.indexOf(c) > -1);
+      out.nonEle = {list:list, count:list.length, max:Number(mje.nonEleMax)};
+    }
+    if(mje.dscMin != null){
+      const list = placed.filter(c => /^DSC\s/.test(c));
+      out.dsc = {list:list, cr:list.reduce((s, c) => s + crOf(c), 0), min:Number(mje.dscMin)};
+    }
+    return out;
+  }
+
   function computeIssues(){
     const pos = placements();
     const out = [];
@@ -369,6 +424,26 @@
     for(const c in seen) if(seen[c].length > 1){
       out.push({term:seen[c][1], code:c, lvl:"error", msg:"placed in " + seen[c].length + " semesters — a course can only count once"});
     }
+    // major-elective sub-rules: too many non-ELE courses (BSEE), or a DSC minimum
+    // the remaining elective slots can no longer reach (BSDSC). Plan-level issues:
+    // no term and no single course is at fault.
+    const mrs = mjeRuleStats();
+    if(mrs.nonEle && mrs.nonEle.count > mrs.nonEle.max){
+      const n = mrs.nonEle;
+      out.push({term:null, code:null, lvl:"warn", kind:"mje",
+        msg:n.count + " non-ELE courses among the major electives (" + n.list.join(", ") + ") — " + DEG.short +
+            " allows only " + (n.max === 1 ? "one" : n.max) + " non-ELE course" + (n.max === 1 ? "" : "s") +
+            "; drop or replace the extra to stay within the rule"});
+    }
+    if(mrs.dsc && mrs.placed && mrs.dsc.cr < mrs.dsc.min){
+      // every unfilled major-elective slot can still take one 3-ch DSC course
+      const reach = mrs.dsc.cr + 3 * (gp.mje || 0);
+      if(reach < mrs.dsc.min){
+        out.push({term:null, code:null, lvl:"warn", kind:"mje",
+          msg:mrs.dsc.cr + " of " + mrs.dsc.min + " ch in DSC-coded major electives — at least " + mrs.dsc.min +
+              " ch of the " + DEG.mje.total + " ch must be DSC courses"});
+      }
+    }
     return out;
   }
 
@@ -379,7 +454,9 @@
     // general-education courses (writing, physics, maths, chemistry). Only the
     // GER areas you pick from are excluded.
     const coreSet = DEG.core.concat(DEG.gerFixed.filter(c => DEG.core.indexOf(c) === -1));
-    const coreDone = coreSet.filter(c => pos.has(c));
+    // a fixed course with an approved alternative is done when either code is on
+    // the plan, and the slot is counted once even if both are placed
+    const coreDone = coreSet.filter(c => pos.has(c) || gerAltGroup(c).some(a => a !== c && pos.has(a)));
 
     const mjePlaced = placed.filter(isMje);
     // Each major's elective rule has to be satisfied in its own right. A course
@@ -430,6 +507,7 @@
     return {
       total:total, transferCr:transferCr, coreDone:coreDone.length, coreAll:coreSet.length,
       mjeCounted:mjeCounted, coreListCr:coreCounted, breadthCr:breadthCounted, mjeDetail:mjeDetail,
+      mjeRules:mjeRuleStats(mjePlaced),
       areaPlaced:areaPlaced, areasDone:areasDone, extraAreaDone:extraAreaDone, areaCr:areaCr,
       freeCr:freeCr, issues:computeIssues()
     };
@@ -675,7 +753,7 @@
   // take one of these off the plan, whichever removal path is used.
   function degreeCourseSet(){
     const out = new Set([].concat(
-      DEG.core || [], DEG.ien || [], DEG.gerFixed || [],
+      DEG.core || [], DEG.ien || [], gerFixedCodes(),
       DEG.mje.core || [], DEG.mje.breadth || []));
     for(const g of (DEG.mje.groups || [])){
       for(const c of (g.core || [])) out.add(c);
@@ -1005,7 +1083,7 @@
     for(const t of DEG.terms){
       for(const c of (S.terms[t.id] || [])){
         if(DEG.core.indexOf(c) > -1 || DEG.ien.indexOf(c) > -1 ||
-           DEG.gerFixed.indexOf(c) > -1){ push(c, "core"); continue; }
+           isGerFixed(c)){ push(c, "core"); continue; }
         const a = primaryArea(c);
         if(a){
           if(!areaUsed[a]){ areaUsed[a] = true; push(c, "ger"); }
@@ -1864,9 +1942,12 @@
         '<button class="icon-btn" type="button" data-mclose="1" aria-label="Close">✕</button>' +
       '</div>' +
       '<div class="m-body">' +
-        '<p class="m-desc">' + esc(rec.d || (rec.index
-          ? "Free-elective course from the wider AUS catalog — open the course catalog for its full description."
-          : "No description in the catalog extract.")) + '</p>' +
+        (rec.ph
+          ? '<div class="ph-note"><span><b>Special-topics placeholder</b> — no catalogue description or credit hours; confirm with the department. The ' +
+              rec.cr + ' ch shown is assumed for planning.</span></div>'
+          : '<p class="m-desc">' + esc(rec.d || (rec.index
+            ? "Free-elective course from the wider AUS catalog — open the course catalog for its full description."
+            : "No description in the catalog extract.")) + '</p>') +
         '<div class="m-sub">Your note</div>' +
         '<div class="notebox"><textarea id="noteArea" rows="3" maxlength="1200" placeholder="Take with Dr. X · hard grader · exam-heavy · avoid the 8 AM section…">' +
           esc(noteOf(code)) + '</textarea>' +
@@ -1978,6 +2059,23 @@
         '<span class="nm">' + esc(titleOf(c)) + '</span>' + tagFor(c, pos) +
       '</div>').join("");
   }
+  // Fixed general-education rows. A course with an approved alternative shows the
+  // pair on one row and is ticked once whichever of them is on the plan.
+  function gerFixedRows(codes, pos){
+    return codes.map(c => {
+      const g = gerAltGroup(c);
+      if(g.length < 2) return reqRows([c], pos);
+      const pick = gerSlotPlaced(c);
+      const names = g.map(x => titleOf(x)).join(" or ");
+      const tag = !pick ? '<span class="tag miss">Not placed</span>'
+        : isTransferred(pick) ? '<span class="tag done">Transfer</span>'
+        : '<span class="tag done">' + (pick !== c ? esc(pick) + ' · ' : '') +
+          esc(tLabel(pos.get(pick)).replace("Year ", "Y")) + '</span>';
+      return '<div class="rrow click" data-course="' + esc(pick || c) + '" title="' + esc(g.join(" or ") + " — " + names) + '">' +
+        '<span class="code" style="min-width:auto">' + esc(g.join(" / ")) + '</span>' +
+        '<span class="nm">' + esc(names) + '</span>' + tag + '</div>';
+    }).join("");
+  }
 
   /* ---------------- GPA (AUS 4.00 scale) ----------------
      quality points = grade points x credit hours; SGPA is the term average,
@@ -2068,10 +2166,13 @@
             '<span class="nm">Additional core-area course</span>' +
             '<span class="tag' + (p.extraAreaDone ? " done" : " miss") + '">' + (p.extraAreaDone ? "done" : (p.areaCr + " of 15 ch")) + '</span></div>' +
           '<div class="rrow"><span class="code" style="min-width:auto">—</span><span class="nm" style="color:var(--muted)">Fixed general-education courses (coloured as core)</span><span class="tag">required</span></div>' +
-          reqRows(DEG.gerFixed.filter(c => DEG.core.indexOf(c) === -1), pos) +
+          gerFixedRows(DEG.gerFixed.filter(c => DEG.core.indexOf(c) === -1), pos) +
           reqRows(["NGN 211"], pos) +
         '</div>' +
-        '<p class="rc-note">Core areas need one course each plus one more from any area (15 ch). CHM 101, PHY 101, MTH 103/104, WRI 101/102 and ENG 204 are fixed by the program. NGN 211 counts for both GER statistics and the major.</p>' +
+        '<p class="rc-note">Core areas need one course each plus one more from any area (15 ch). CHM 101, PHY 101, MTH 103/104, WRI 101/102 and ENG 204 are fixed by the program. NGN 211 counts for both GER statistics and the major.' +
+          (gerAltGroups().length
+            ? ' Either sequence fills a slot once: ' + gerAltGroups().map(g => g.join(" or ")).join(", ") + '.'
+            : '') + '</p>' +
       '</section>';
 
     const mjeRows = Array.from(pos.keys()).filter(isMje);
@@ -2104,11 +2205,30 @@
             (DEG.mje.conc ? esc(DEG.mje.conc.elecLabel) : 'From the breadth list — max ' + DEG.mje.breadthMax + ' ch') + '</span>' +
             '<span class="tag' + (p.breadthCr > DEG.mje.breadthMax ? " miss" : "") + '">' + p.breadthCr + ' / ' + DEG.mje.breadthMax + ' ch</span></div>'
           : "");
+    // sub-rules carried in the degree data: the non-ELE cap (BSEE) and the DSC
+    // minimum inside the elective quota (BSDSC). Shown under the quota rows.
+    const mr = p.mjeRules || {};
+    const mjeSubRows = [];
+    if(mr.nonEle){
+      mjeSubRows.push(
+        '<div class="rrow" title="' + esc(mr.nonEle.list.length ? "Non-ELE courses placed: " + mr.nonEle.list.join(", ") : "No non-ELE course placed yet") + '">' +
+          '<span class="code" style="min-width:auto">· non-ELE</span>' +
+          '<span class="nm">At most ' + (mr.nonEle.max === 1 ? "one course" : mr.nonEle.max + " courses") + ' from outside ELE may count</span>' +
+          '<span class="tag' + (mr.nonEle.count > mr.nonEle.max ? " flag" : "") + '">' + mr.nonEle.count + ' / ' + mr.nonEle.max + '</span></div>');
+    }
+    if(mr.dsc){
+      mjeSubRows.push(
+        '<div class="rrow" title="At least ' + mr.dsc.min + ' ch of the ' + DEG.mje.total + ' ch major electives must be DSC-coded courses">' +
+          '<span class="code" style="min-width:auto">· DSC min</span>' +
+          '<span class="nm">At least ' + mr.dsc.min + ' ch in DSC-coded courses</span>' +
+          '<span class="tag' + (mr.dsc.cr >= mr.dsc.min ? " done" : (mr.dsc.list.length ? " flag" : "")) + '">' +
+            mr.dsc.cr + ' / ' + mr.dsc.min + ' ch</span></div>');
+    }
     const electCard =
       '<section class="reqcard">' +
         '<div class="rc-head"><h3>Major electives</h3><span>' + p.mjeCounted + ' of ' + DEG.mje.total + ' ch</span></div>' +
         '<div class="rc-bar' + (p.mjeCounted >= DEG.mje.total ? " full" : "") + '"><i style="width:' + Math.min(100, p.mjeCounted / DEG.mje.total * 100) + '%"></i></div>' +
-        '<div class="rc-body">' + mjeRuleRows +
+        '<div class="rc-body">' + mjeRuleRows + mjeSubRows.join("") +
           (mjeRows.length ? reqRows(mjeRows, pos) : '<p class="dsec-note">No major electives chosen yet — pick them from the board.</p>') +
         '</div>' +
         '<div class="rc-head" style="border-top:1px solid var(--line-2)"><h3>Free electives</h3><span>' + p.freeCr + ' of ' + DEG.free + ' ch</span></div>' +

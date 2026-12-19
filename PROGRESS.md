@@ -242,3 +242,33 @@ choice, BSME MCE 494, BSDSC DSC 394/494).
 catalogue p.95 rule that at least 9 of the 15 ch of BSDSC major electives must be
 DSC courses. plan.js does not read this field yet — enforce it in the major-elective
 counts/validation when plan.js is next edited.
+
+## BSEE / BSDSC audit fixes (2026-12-19, build 09:24→rebuilt)
+
+Data (`build/plan_data.json`): `degrees.bsee.mje.nonEleMax` 3 → **1** (course count, catalogue p.132);
+`degrees.bsee.gerAlt = [["CHM 101","BIO 101"],["CHM 101L","BIO 101L"]]` (p.131 natural-science alternative);
+`catalog["ELE 494"]` flagged `"ph": true`, invented description cleared (`d: ""`), 3 ch kept as an explicit
+planning assumption (bsee notes say so).
+
+`build/plan.js`:
+- `mjeRuleStats()` (new) -> nonEle count/max + DSC-credit/min for the placed major electives;
+  `computeProgress()` returns it as `mjeRules`; `computeIssues()` raises plan-level `warn` issues:
+  non-ELE over the cap always; DSC shortfall only when the remaining elective slots can no longer reach
+  `dscMin` (`dscCr + 3 * ghosts.mje < dscMin`) — so an untouched standard plan still reads "No issues".
+- Major electives card gets `· non-ELE` (n / max) and `· DSC min` (ch / min) rows, amber `.tag.flag` when short.
+- `gerAlt` support: `gerAltGroup/gerSlotPlaced/gerAltShadowed/isGerFixed/gerFixedCodes`; `bucketOf`,
+  `bucketLabel`, `roleMap`, `computeProgress` (coreDone) and `degreeCourseSet` are alternative-aware.
+  Default wins when both are placed (other code becomes a free elective), the slot counts once.
+- GER card: `gerFixedRows()` shows the pair on one row (`CHM 101 / BIO 101 … BIO 101 · Y1 · Fall`), note
+  appended with the alternative.
+- Course sheet: `rec.ph` shows the amber `.ph-note` "Special-topics placeholder — no catalogue description
+  or credit hours; confirm with the department. The 3 ch shown is assumed for planning." (no `.m-desc`).
+
+`build/template.html`: `.rrow .tag.flag` (amber) and `.ph-note` styles.
+
+Verified in the browser (all 12 standard plans still "No issues"; no console errors): 4 electives
+(COE 371+COE 428+ELE 324+ELE 494) -> issue + card 2/1; one non-ELE -> clean; BIO branch 97/130 core 39/39
+No issues; both CHM+BIO -> 101/130, core 39/39 (once), BIO pair free electives 4/6; dsc 5 electives 6 ch DSC
+-> issue 6 of 9 + card 6/9, 9 ch DSC -> No issues 9/9; ELE 494 sheet shows the note. BSEE functional test
+PASS. **Caveat:** COE 371 alone still raises its genuine catalogue prerequisite "needs CMP 305 first" (CMP 305
+is not in the BSEE core) — use COE 428 (or another ELE) for the clean single-non-ELE check.

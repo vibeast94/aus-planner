@@ -298,6 +298,8 @@
   }
   /* "not yet met" stays neutral — amber is reserved for "not offered this term" */
   .rrow .tag.done{color:var(--ok);background:transparent;border-color:transparent;font-weight:600}
+  /* a rule the plan is currently breaking (BSEE non-ELE cap, BSDSC DSC minimum) */
+  .rrow .tag.flag{color:#8a5312;background:var(--amber-wash);border-color:#e9d7b3}
   .rrow.muted{opacity:.55}
   .rc-bar{height:4px;border-radius:99px;background:var(--surface-3);margin:-1px 18px 10px;overflow:hidden;border:0}
   .rc-bar i{display:block;height:100%;background:var(--maroon);border-radius:99px;transition:width .3s}
@@ -675,6 +677,10 @@
   .reqline .txt b{font-weight:600}
   .reqline .txt span{color:var(--muted)}
   .m-raw{margin-top:8px;font-size:12px;color:var(--muted);font-style:italic;line-height:1.5;border-left:2px solid var(--line);padding-left:10px}
+  /* placeholder records (ELE 494): no catalogue description or credit line */
+  .ph-note{border:1px solid #e9d7b3;background:var(--amber-wash);border-radius:10px;padding:10px 12px;margin:0 0 4px}
+  .ph-note span{display:block;font-size:12.5px;line-height:1.55;color:#7a5b2e}
+  .ph-note b{font-weight:600;color:#6d4a12}
   .m-foot{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:12px 22px 18px;border-top:1px solid var(--line-2);background:var(--surface-2);flex-wrap:wrap}
   .m-foot .left,.m-foot .right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   .m-foot .right{margin-left:auto}
