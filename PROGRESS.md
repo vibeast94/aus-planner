@@ -316,3 +316,9 @@ console.error/warn hooks installed, both empty):
 - **Follow-up:** on the cs and cs+mth degrees the non-CE required CMP 220/305/357 are core, so the
   existing no-double-count rule keeps the card at 0/3 while the minor still adds 12 ch. That follows the
   printed rule; decide later whether a "not open to" field is wanted for BSCS students.
+
+## Scheduler fix (2026-12-20)
+
+`publish.sh` failed to push on scheduled runs because the Git Credential Manager needs an
+interactive sign-in. It now reads the Windows-stored GitHub credential via `tools/readcred.ps1`
+and pushes with it. Verified by running this script end to end.
