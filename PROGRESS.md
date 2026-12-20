@@ -328,3 +328,46 @@ and pushes with it. Verified by running this script end to end.
 - minorSinglesPlan used a 17-ch soft cap, so CMP 220 landed in Year 4 and the chain CMP 220 -> CMP 305 -> CMP 357 could not fit. Now uses the real term caps (19 normal / 9 summer).
 - Minor card warning names the missing prerequisite for each stuck course (e.g. 'CMP 305 (needs CMP 213 or MTH 213)').
 - After the prerequisite is added, the card offers 'N minor courses can be placed now' with a Place now button (same data-minorplace handler).
+
+## Minor prerequisite courses (2026-12-20, build 23:15)
+
+`build/plan.js` — general rule for prerequisites a minor needs but the degree does not cover:
+
+- `minorPrereqAdds(m)` (new) scans the catalogue `r` (`pre`/`co` only) groups of the minor's required
+  courses (`minorRequiredCourses` = all of `req`/`req2` when the group forces every course, plus any
+  pick-N course already placed). A group is covered when any alternative is in `degreeCourseSet()`
+  (core, fixed GER incl. alternatives, IEN, major-elective lists, GER areas), the minor's own
+  `req`/`req2`/`elec` lists, or on the plan (canon applied; the minor's own auto-placed codes are
+  ignored so the add stays stable across renders/reloads). Otherwise one alternative is added:
+  (a) already on the plan, (b) its own prerequisites covered, (c) first alternative; alternatives
+  canon'd (CMP 213 -> MTH 213). A prerequisite that itself cannot be taken (own prereqs not covered)
+  is skipped so one unmet prerequisite is not swapped for another.
+- `minorSinglesDetailed`/`minorSingles`/`minorSinglesPlan` carry the added course with `pre:true`
+  before the required course that needs it, so `autoPlaceMinorSingles` schedules it and records it
+  in `autoMinor.codes` (removed again with the minor).
+- `minorTotal(m)` = catalogue `total` + added prerequisite credits; used by `minorCovered`,
+  `minorNet`, the card header/bar/note, the picker row and the drawer minor tab. Added courses are
+  counted by `minorCountingSetFor`, tinted as minor courses, and shown on `minorCard` as an extra
+  row (`prereq | MTH 213 — needed for CMP 305 | 1 / 1 DONE`) plus a note line naming the prerequisite
+  credit.
+
+Verified in the browser (build 23:15; console err/warn hooks empty):
+- BSEE default 97/130, No issues → CS minor picker row "15 ch ... adds 15 ch" → after add:
+  overview "109 / 133 credit hours incl. minor", "No issues"; chips MTH 213@y1s, CMP 220@y2s,
+  CMP 305@y3f, CMP 357@y3s; card "Minor · Computer Science | 15 ch", req 3/3, elec 0/3,
+  "prereq MTH 213 — needed for CMP 305 1 / 1 DONE", note "Includes 3 ch of prerequisite
+  coursework (MTH 213) ... adds 3 ch"; survives reload unchanged.
+- CPE standard + CS minor: picker row 12 ch / adds 12 ch, card 12 ch, no prereq row, autoMinor null
+  (nothing placed); overview 97/142.
+- BSEE + acm: card 15 ch, req 0/1, req2 DONE (MTH 351@y3f), adds 12 ch, no prereq row, No issues.
+  MTH 343's prereqs are already covered (CMP 120 core, MTH 221 in the acm elective list);
+  MCE 325's MCE 326L is an optional pick and its own prereq MCE 226L is not covered, so not added.
+- BSEE with CMP 213 already in y1s (the other alternative): CS picker row 12 ch / adds 12 ch; after
+  add no MTH 213 anywhere (chips 0), autoMinor codes 3, card 12 ch, no prereq row, No issues.
+- All 12 standard plans (7 singles + 5 doubles) still "No issues".
+
+Limitation: pick-N requirement groups only contribute prerequisite additions once the student has
+placed one of the options (or when every listed course is required); for the CS minor the non-CE
+variant lists all three required courses, so MTH 213 is added automatically. A prerequisite whose own
+prerequisites are not covered by the degree/minor is skipped rather than adding another layer of
+prerequisites.

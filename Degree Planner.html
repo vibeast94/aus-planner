@@ -1097,7 +1097,7 @@
     <div class="board" id="board"></div>
     <div class="xfer" id="xfer"></div>
     <p class="footnote" id="footnote"></p>
-    <p class="buildstamp">build 2026-12-20 22:51 · if this date looks old, press Ctrl+Shift+R</p>
+    <p class="buildstamp">build 2026-12-20 23:17 · if this date looks old, press Ctrl+Shift+R</p>
   </div>
 </section>
 
@@ -4045,6 +4045,76 @@
   const minorRawNow = () => STATE.minors[STATE.degree] || null;
   const minorNow = () => minorById(STATE.minors[STATE.degree]);
 
+  /* ---- minor prerequisite courses the degree does not cover ----------------
+     A minor's required courses can have catalogue prerequisites that the degree
+     neither requires nor lists (BSEE + CS minor: CMP 305 needs CMP 213 or
+     MTH 213, and neither is a BSEE course). Without them the auto-placer can
+     never schedule the minor. For every prerequisite group of the minor's
+     required courses where no alternative is covered by the degree (core,
+     fixed GER, IEN, major electives, GER areas), the minor's own lists or the
+     plan, one alternative is added as an extra minor requirement. */
+  function minorRequiredCourses(m){
+    const out = [], pos = placements();
+    const collect = (list, pick) => {
+      list = list || [];
+      const all = (pick || 1) >= list.length;    // a pick-N group forces a course only once chosen
+      for(const c of list) if((all || pos.has(c)) && out.indexOf(c) < 0) out.push(c);
+    };
+    collect(m.req, m.reqPick);
+    collect(m.req2, m.req2Pick);
+    return out;
+  }
+  function minorPrereqAdds(m){
+    if(!m) return [];
+    const pos = placements();
+    const auto = STATE.autoMinor[STATE.degree];
+    const autoCodes = (auto && auto.id === m.id && Array.isArray(auto.codes)) ? new Set(auto.codes) : null;
+    const covered = new Set();
+    const mark = c => { if(c) covered.add(canon(c)); };
+    for(const c of degreeCourseSet()) mark(c);
+    for(const c of [].concat(m.req || [], m.req2 || [], m.elec || [])) mark(c);
+    // the plan counts too, except what this minor auto-placed for itself:
+    // otherwise its own added prerequisite would hide the requirement (and its
+    // credit) on the next render and reload
+    for(const c of pos.keys()) if(!autoCodes || !autoCodes.has(c)) mark(c);
+    const canTake = c => {
+      const rec = CAT[c] || recOf(c);
+      for(const [kind, group] of (rec.r || [])){
+        if(kind !== "pre" && kind !== "co") continue;
+        if(!group.some(x => covered.has(canon(x)))) return false;
+      }
+      return true;
+    };
+    const out = [], byCode = new Map();
+    for(const rc of minorRequiredCourses(m)){
+      const rec = CAT[rc] || recOf(rc);
+      for(const [kind, group] of (rec.r || [])){
+        if(kind !== "pre" && kind !== "co") continue;
+        if(group.some(x => covered.has(canon(x)))) continue;
+        const opts = [];
+        for(const raw of group){ const c = canon(raw); if(c && opts.indexOf(c) < 0) opts.push(c); }
+        let pick = opts.filter(c => pos.has(c))[0] || null;   // (a) already on the plan
+        if(!pick) pick = opts.filter(canTake)[0] || null;      // (b) own prerequisites covered
+        if(!pick) pick = opts[0] || null;                      // (c) first alternative
+        if(!pick || covered.has(pick)) continue;
+        // a prerequisite that cannot itself be taken with what the degree and
+        // minor already cover would only swap one unmet prerequisite for another
+        if(!pos.has(pick) && !canTake(pick)) continue;
+        let ent = byCode.get(pick);
+        if(!ent){ ent = {code:pick, for:[]}; byCode.set(pick, ent); out.push(ent); }
+        if(ent.for.indexOf(rc) < 0) ent.for.push(rc);
+      }
+    }
+    return out;
+  }
+  // Credit value of the minor as planned: catalogue total plus any added
+  // prerequisite courses.
+  function minorTotal(m, adds){
+    if(!m) return 0;
+    const list = adds || minorPrereqAdds(m);
+    return (m.total || 0) + list.reduce((s, a) => s + crOf(a.code), 0);
+  }
+
   // Catalogue rule: courses used for a minor do NOT double count against core,
   // major or general-education requirements - but free electives DO. So the net
   // cost of a minor is its total minus whatever free-elective courses in the plan
@@ -4053,7 +4123,7 @@
     if(!m) return 0;
     let covered = 0;
     for(const c of minorCountingSetFor(m)) covered += crOf(c);
-    return Math.min(covered, m.total);
+    return Math.min(covered, minorTotal(m));
   }
   // A minor only grows the degree target when its own courses can actually be
   // scheduled. If not one of them has a legal term the card says so and the
@@ -4062,7 +4132,7 @@
     const m = minorNow();
     if(!m) return 0;
     if(minorDeferred(m)) return 0;
-    return Math.max(0, m.total - minorCovered(m));
+    return Math.max(0, minorTotal(m) - minorCovered(m));
   };
   // Only free-elective credit may double count. A core or major course that happens
   // to sit on a minor list does NOT satisfy the minor (catalogue, p. 99).
@@ -4170,6 +4240,10 @@
     // only the courses that actually earn minor credit (the 9 ch cap applies)
     const counted = minorCountingSet();
     const electiveRows = (m.elec || []).filter(c => counted.has(c));
+    // prerequisite courses the degree does not cover are extra minor requirements
+    const adds = minorPrereqAdds(m);
+    const preRows = adds.map(a => a.code).filter(c => counted.has(c));
+    const total = minorTotal(m, adds);
     const stuck = minorUnplaceable(m);          // required courses no term can take
     const pendingPlan = minorSinglesPlan(m).planned;   // can go on the plan right now
     const netNow = minorNet();
@@ -4193,9 +4267,16 @@
         ' — the prerequisites are in an earlier term.</span>' +
         '<button class="linkbtn" type="button" data-minorplace="1">Place ' + (pendingPlan.length === 1 ? 'it' : 'them') + ' now</button></div>'
       : "";
+    const prereqRows = adds.map(a => {
+      const done = counted.has(a.code);
+      return '<div class="rrow click" data-course="' + esc(a.code) + '">' +
+        '<span class="code" style="min-width:auto">prereq</span>' +
+        '<span class="nm">' + esc(a.code) + ' — needed for ' + esc(a.for.join(", ")) + '</span>' +
+        '<span class="tag' + (done ? " done" : " miss") + '">' + (done ? "1 / 1" : "0 / 1") + ' done</span></div>';
+    }).join("");
     return '<section class="reqcard">' +
-      '<div class="rc-head"><h3>Minor · ' + esc(m.name) + '</h3><span>' + m.total + ' ch · ' + esc(m.dept) + '</span></div>' +
-      '<div class="rc-bar"><i style="width:' + Math.min(100, (reqPlaced.reduce((s2,c)=>s2+crOf(c),0) + electiveRows.reduce((s2,c)=>s2+crOf(c),0)) / m.total * 100) + '%"></i></div>' +
+      '<div class="rc-head"><h3>Minor · ' + esc(m.name) + '</h3><span>' + total + ' ch · ' + esc(m.dept) + '</span></div>' +
+      '<div class="rc-bar"><i style="width:' + Math.min(100, (reqPlaced.concat(electiveRows, preRows).reduce((s2,c)=>s2+crOf(c),0)) / total * 100) + '%"></i></div>' +
       '<div class="rc-body">' +
         '<div class="rrow"><span class="code" style="min-width:auto">req</span><span class="nm">' + esc(m.reqLabel || "Requirements") + '</span>' +
           '<span class="tag' + (reqPlaced.length >= (m.reqPick || 1) ? " done" : " miss") + '">' + Math.min(reqPlaced.length, (m.reqPick || 1)) + ' / ' + (m.reqPick || 1) + '</span></div>' +
@@ -4204,50 +4285,82 @@
         '<div class="rrow"><span class="code" style="min-width:auto">elec</span><span class="nm">' + esc(m.elecLabel || "Minor electives") + '</span>' +
           '<span class="tag' + (electiveRows.reduce((s2,c)=>s2+crOf(c),0) >= (m.elecTotal || 0) ? " done" : " miss") + '">' +
           electiveRows.reduce((s2,c)=>s2+crOf(c),0) + ' / ' + (m.elecTotal || 0) + ' ch</span></div>' +
+        prereqRows +
         reqRows(reqPlaced.concat(electiveRows), pos) +
         warn + placeNote +
         minorOverlap(m) +
       '</div>' +
       '<p class="rc-note">' + (m.variantLabel ? '<b>' + esc(m.variantLabel) + '.</b> ' : "") +
         'Minor courses cannot also count as core, major or GER credit; free electives can. ' +
+        (adds.length ? 'Includes ' + adds.reduce((s2,a)=>s2+crOf(a.code),0) + ' ch of prerequisite coursework (' +
+            adds.map(a => a.code).join(", ") + ') that the major does not cover. ' : "") +
         (netNow ? 'This minor adds ' + netNow + ' ch on top of the major.'
                 : deferred ? 'This minor is not counted in the degree total yet — its required courses are not on the plan.'
                            : 'This minor adds 0 ch on top of the major — your free electives already cover it.') +
         (minorSurplus().length
           ? ' <b>' + minorSurplus().length + ' placed course' + (minorSurplus().length > 1 ? "s" : "") + ' (' +
             minorSurplus().join(", ") + ') ' + (minorSurplus().length > 1 ? "are" : "is") +
-            ' on the minor lists but surplus — not counted toward its ' + m.total + ' ch.</b>'
+            ' on the minor lists but surplus — not counted toward its ' + total + ' ch.</b>'
           : "") + '</p>' +
       '</section>';
   }
 
-  // The minor's named courses ("MTH 343, MTH 351" or a 4-of-5 group) and where
-  // they could legally go. Pure: it works on a copy of the placement map, so the
-  // card can ask "is any of this schedulable?" without touching the plan.
-  function minorSingles(m){
-    const singles = [];
-    if(m.req && (m.reqPick || 1) >= m.req.length) singles.push.apply(singles, m.req);
-    if(m.req2 && (m.req2Pick || 1) >= m.req2.length) singles.push.apply(singles, m.req2);
-    return singles;
+  // The minor's named courses ("MTH 343, MTH 351" or a 4-of-5 group) plus the
+  // prerequisite courses it adds (pre:true), ordered so an added prerequisite
+  // is placed before the required course that needs it. Pure: it works on a
+  // copy of the placement map, so the card can ask "is any of this schedulable?"
+  // without touching the plan.
+  function minorSinglesDetailed(m){
+    const out = [];
+    if(!m) return out;
+    const adds = minorPrereqAdds(m);
+    const emitted = new Set();
+    const addFor = c => {
+      for(const a of adds){
+        if(a.for.indexOf(c) < 0 || emitted.has(a.code)) continue;
+        emitted.add(a.code);
+        out.push({code:a.code, pre:true, for:a.for.slice()});
+      }
+    };
+    const req = m.req || [], req2 = m.req2 || [];
+    const reqAll = req.length > 0 && (m.reqPick || 1) >= req.length;
+    for(const c of req){
+      addFor(c);
+      if(reqAll) out.push({code:c, pre:false});
+    }
+    const req2All = req2.length > 0 && (m.req2Pick || 1) >= req2.length;
+    for(const c of req2){
+      addFor(c);
+      if(req2All) out.push({code:c, pre:false});
+    }
+    // an added prerequisite whose required course is somehow not listed
+    for(const a of adds) if(!emitted.has(a.code)){
+      emitted.add(a.code);
+      out.push({code:a.code, pre:true, for:a.for.slice()});
+    }
+    return out;
   }
+  function minorSingles(m){ return minorSinglesDetailed(m).map(e => e.code); }
   function minorSinglesPlan(m){
     m = m || minorNow();
-    const singles = m ? minorSingles(m) : [];
+    const entries = m ? minorSinglesDetailed(m) : [];
+    const singles = entries.map(e => e.code);
     const planned = [];
-    if(!singles.length) return {singles:singles, planned:planned};
+    if(!entries.length) return {singles:singles, planned:planned};
     const pos = new Map(placements());
     // a normal semester is preferred; summer stays available as a fallback
     const terms = DEG.terms.filter(t => t.id !== "sum")
       .sort((a, b) => (a.season === "Summer") - (b.season === "Summer"));
     const extra = {};        // credit this dry run has already put in each term
-    for(const c of singles){
+    for(const ent of entries){
+      const c = ent.code;
       if(pos.has(c)) continue;
       for(const t of terms){
         const cap = t.cap || (t.season === "Summer" ? 9 : MAX_CH);
         const used = (S.terms[t.id] || []).reduce((s2, x) => s2 + crOf(x), 0) + (extra[t.id] || 0);
         if(used + crOf(c) > cap) continue;
         if(!legalIn(c, t, pos)) continue;
-        planned.push({code:c, term:t.id});
+        planned.push({code:c, term:t.id, pre:!!ent.pre, for:ent.for});
         extra[t.id] = (extra[t.id] || 0) + crOf(c);
         pos.set(c, termIndexOf(t.id));
         break;
@@ -4318,6 +4431,8 @@
     };
     take(m.req, m.reqPick || 1);
     take(m.req2, m.req2Pick || 1);
+    const adds = minorPrereqAdds(m).map(a => a.code);
+    take(adds, adds.length);
     return out;
   }
 
@@ -4361,16 +4476,17 @@
     const onPlan = minorRawNow();
     const rows = Object.keys(MINORS).map(id => minorById(id)).filter(Boolean).map(m => {
       const covered = minorCovered(m);
-      const net = Math.max(0, m.total - covered);
+      const total = minorTotal(m);
+      const net = Math.max(0, total - covered);
       const on = !!curId && curId === m.id;
       return '<button class="minor-row' + (on ? " is-on" : "") + '" type="button" data-minor="' + m.id + '">' +
-        '<span class="mr-top"><b>' + esc(m.name) + '</b><span class="mr-ch">' + m.total + ' ch</span></span>' +
+        '<span class="mr-top"><b>' + esc(m.name) + '</b><span class="mr-ch">' + total + ' ch</span></span>' +
         '<span class="mr-mid">' + esc(m.why) + '</span>' +
         (m.variantLabel
           ? '<span class="mr-mid"><b>' + esc(m.variantLabel) + '</b> · ' + esc(m.reqLabel) + '</span>'
           : "") +
         '<span class="mr-bot">' + (covered ? covered + ' ch already covered by your free electives · ' : "") +
-          'adds <b>' + net + ' ch</b> · up to ' + Math.min(m.total, DEG.free) +
+          'adds <b>' + net + ' ch</b> · up to ' + Math.min(total, DEG.free) +
           ' ch can double as free electives' + (on ? " · on your plan" : "") + '</span></button>';
     }).join("");
     UI.modal = {kind:"minor"};
@@ -4572,6 +4688,9 @@
     };
     take(m.req, m.reqPick || 1);
     take(m.req2, m.req2Pick || 1);
+    // prerequisite courses the minor adds are requirements too, so they count
+    const adds = minorPrereqAdds(m).map(a => a.code);
+    take(adds, adds.length);
     let cr = m.elecTotal || 0;
     for(const c of (m.elec || [])){
       if(cr <= 0) break;
@@ -5031,9 +5150,9 @@
         title = "Minor electives";
         cap = m.elecTotal + " ch";
       }else{
-        pool = [].concat(m.req || [], m.req2 || [], m.elec || []);
+        pool = [].concat(minorPrereqAdds(m).map(a => a.code), m.req || [], m.req2 || [], m.elec || []);
         title = "Minor · " + m.name;
-        cap = m.total + " ch";
+        cap = minorTotal(m) + " ch";
       }
       pool = pool.filter((c, i, arr) => arr.indexOf(c) === i && !pos.has(c)).filter(match).sort();
       return section(title, cap,
