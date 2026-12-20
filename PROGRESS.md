@@ -272,3 +272,47 @@ No issues; both CHM+BIO -> 101/130, core 39/39 (once), BIO pair free electives 4
 -> issue 6 of 9 + card 6/9, 9 ch DSC -> No issues 9/9; ELE 494 sheet shows the note. BSEE functional test
 PASS. **Caveat:** COE 371 alone still raises its genuine catalogue prerequisite "needs CMP 305 first" (CMP 305
 is not in the BSEE core) — use COE 428 (or another ELE) for the clean single-non-ELE check.
+
+## Computer Science minor with per-degree variants (2026-12-20, build 07:30)
+
+Catalogue 2026–2027 p.130 (PDF p.153). The minor rule depends on the student's degree and the
+minors model had no per-degree or "not open to" field, so `minors.cs` carries a new data-driven
+`variants` map (keyed by degree id + `"*"` fallback).
+
+`build/plan_data.json` — new `minors.cs` (`name`/`short` "Computer Science", `dept` "Computer
+Engineering", `total` 12, `why` naming both routes; base fields mirror the cpe variant):
+- `variants.cpe` ("Computer engineering students"): `reqPick` 2, `req` CMP 333 / CMP 340 / CMP 357,
+  `elecTotal` 6, `elec` = CMP 320, 321, 404, 418, 430, 445, 450, 456, 461, 466, 469 (11 codes p.130).
+- `variants["*"]` ("Non-computer engineering students"): `reqPick` 3, `req` CMP 220 / CMP 305 /
+  CMP 357, `elecTotal` 3, `elec` = CMP 320, 321, 333, 340, 430, 445, 450, 456, 461, 466, 469 (11 codes).
+  ("any approved special topic course at 300 level or above" is not a code and is not modelled.)
+
+`build/plan.js`:
+- `minorVariantOf(m)` / `minorById(v)`: overlay `variants[STATE.degree]`, else `variants[part]` for any
+  degree `parts` (so cpe+cs and cpe+mth inherit the cpe rule), else `variants["*"]`. Resolved on every
+  call and never cached, so a degree switch (including double majors) re-reads the variant. Everything
+  reads through `minorNow()` → card, counting, auto-placement, overlap, surplus, drawer minor tab.
+- `minorCountingSetFor(m)` new (`minorCountingSet()` = `minorCountingSetFor(minorNow())`);
+  `minorCovered(m)` uses it, so picker rows price each record — variants included — not the active minor.
+- Picker iterates `Object.keys(MINORS).map(minorById)` and adds a variant row (`variantLabel · reqLabel`);
+  minor card note leads with the variant label. No CSS changes needed.
+
+Verified in the browser (build 2026-12-20 07:30; `window.error`/unhandledrejection and
+console.error/warn hooks installed, both empty):
+- cpe picker: 4 rows; cs row "Computer engineering students · Two of CMP 333 / CMP 340 / CMP 357 (6 ch)"
+  → card req 0/2, elec 0/6 ch, note "Computer engineering students.", adds 12 ch.
+- bsee / me / phy / cs / cs+mth: "Non-computer engineering students · CMP 220, CMP 305 and CMP 357
+  (9 ch)" → card req 0/3, elec 0/3 ch. bsee standard plan auto-placed CMP 220 (1 minor course placed);
+  empty plans stay deferred (0/130 + "no legal term" warning) — unchanged behaviour.
+- cpe+cs and cpe+mth → CE variant; cs+mth → 9-ch variant; switching degrees flips the card without
+  re-adding the minor.
+- add/remove OK on all 8 single degrees and doubles; removal drops the auto-placed CMP 220; cs survives
+  a reload (state v7; `loadState` accepts `known["cs"]`).
+- manual add on cpe + standard plan: ghosts "Minor · choose 2 of 3" (CMP 333|340|357) + 2 "Minor
+  elective"; adding CMP 340 → chip `mn split`, `bucketLabel` "Minor · Computer Science", card 1/2,
+  ghost collapses to "choose 1 of 2 (CMP 333|357)", overview 100/139.
+- regression: pre-change build rebuilt from git HEAD into scratch; harness (picker row, card, ghosts,
+  total, add/remove for actuarial, acm, dsc on cpe) returned identical JSON old vs new.
+- **Follow-up:** on the cs and cs+mth degrees the non-CE required CMP 220/305/357 are core, so the
+  existing no-double-count rule keeps the card at 0/3 while the minor still adds 12 ch. That follows the
+  printed rule; decide later whether a "not open to" field is wanted for BSCS students.

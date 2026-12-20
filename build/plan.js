@@ -521,7 +521,25 @@
   // the entry defensively so the picker can always offer a remove control.
   const minorIdOf = v => (typeof v === "string") ? v
                     : (v && typeof v.id === "string") ? v.id : null;
-  const minorById = v => { const id = minorIdOf(v); return (id && MINORS[id]) || null; };
+  // A minor whose catalogue rule depends on the student's degree carries a
+  // `variants` map: one entry per degree id (e.g. "cpe") plus a "*" fallback.
+  // A double major inherits the variant of any of its parts, so cpe+cs and
+  // cpe+mth read the computer-engineering rule. Resolved fresh on every call
+  // (never cached) so a degree switch re-reads the variant.
+  const minorVariantOf = m => {
+    if(!m || !m.variants) return null;
+    const deg = DEGREES[STATE.degree];
+    const keys = [STATE.degree].concat((deg && deg.parts) || []);
+    for(const k of keys) if(m.variants[k]) return m.variants[k];
+    return m.variants["*"] || null;
+  };
+  const minorById = v => {
+    const id = minorIdOf(v);
+    const base = (id && MINORS[id]) || null;
+    if(!base) return null;
+    const variant = minorVariantOf(base);
+    return variant ? Object.assign({}, base, variant) : base;
+  };
   const minorIdNow = () => minorIdOf(STATE.minors[STATE.degree]);
   const minorRawNow = () => STATE.minors[STATE.degree] || null;
   const minorNow = () => minorById(STATE.minors[STATE.degree]);
@@ -533,7 +551,7 @@
   function minorCovered(m){
     if(!m) return 0;
     let covered = 0;
-    for(const c of minorCountingSet()) covered += crOf(c);
+    for(const c of minorCountingSetFor(m)) covered += crOf(c);
     return Math.min(covered, m.total);
   }
   // A minor only grows the degree target when its own courses can actually be
@@ -673,7 +691,8 @@
         warn +
         minorOverlap(m) +
       '</div>' +
-      '<p class="rc-note">Minor courses cannot also count as core, major or GER credit; free electives can. ' +
+      '<p class="rc-note">' + (m.variantLabel ? '<b>' + esc(m.variantLabel) + '.</b> ' : "") +
+        'Minor courses cannot also count as core, major or GER credit; free electives can. ' +
         (netNow ? 'This minor adds ' + netNow + ' ch on top of the major.'
                 : deferred ? 'This minor is not counted in the degree total yet — its required courses are not on the plan.'
                            : 'This minor adds 0 ch on top of the major — your free electives already cover it.') +
@@ -823,13 +842,16 @@
     // the raw stored value, not the resolved catalogue object: a minor this
     // build cannot name must still be removable from here
     const onPlan = minorRawNow();
-    const rows = Object.values(MINORS).map(m => {
+    const rows = Object.keys(MINORS).map(id => minorById(id)).filter(Boolean).map(m => {
       const covered = minorCovered(m);
       const net = Math.max(0, m.total - covered);
       const on = !!curId && curId === m.id;
       return '<button class="minor-row' + (on ? " is-on" : "") + '" type="button" data-minor="' + m.id + '">' +
         '<span class="mr-top"><b>' + esc(m.name) + '</b><span class="mr-ch">' + m.total + ' ch</span></span>' +
         '<span class="mr-mid">' + esc(m.why) + '</span>' +
+        (m.variantLabel
+          ? '<span class="mr-mid"><b>' + esc(m.variantLabel) + '</b> · ' + esc(m.reqLabel) + '</span>'
+          : "") +
         '<span class="mr-bot">' + (covered ? covered + ' ch already covered by your free electives · ' : "") +
           'adds <b>' + net + ' ch</b> · up to ' + Math.min(m.total, DEG.free) +
           ' ch can double as free electives' + (on ? " · on your plan" : "") + '</span></button>';
@@ -1017,8 +1039,10 @@
   // Which placed courses actually count toward the minor: one pick per "choose N"
   // group, then electives up to the elective cap. Anything else in the pool is
   // surplus - it still earns degree credit, but it is not minor credit.
-  function minorCountingSet(){
-    const m = minorNow();
+  // The courses that earn minor credit for a given minor record (default: the
+  // one on this degree's plan). It takes the record so the picker can price
+  // every row - each cs variant included - without switching the active minor.
+  function minorCountingSetFor(m){
     const out = new Set();
     if(!m) return out;
     const placed = Array.from(placements().keys()).filter(countsForMinor);
@@ -1038,6 +1062,7 @@
     }
     return out;
   }
+  function minorCountingSet(){ return minorCountingSetFor(minorNow()); }
   function minorSurplus(){
     const m = minorNow();
     if(!m) return [];
