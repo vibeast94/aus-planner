@@ -651,6 +651,15 @@
       '<p class="mn-ov-note">A course counts once. Put it where it does more work — as a major elective it leaves minor room for another course; as minor credit it leaves the major-elective slot open.</p></details>';
   }
 
+  // why a minor course cannot be placed: the catalogue groups with no code on the plan
+  function minorMissingPrereqs(code){
+    const cat = CAT[code] || {}, pos = placements(), out = [];
+    for(const g of (cat.r || [])){
+      if(g[1].some(c => { const i = pos.get(c); return i !== undefined && i > -1; })) continue;
+      out.push(g[1].join(" or "));
+    }
+    return out;
+  }
   function minorCard(){
     const m = minorNow();
     if(!m) return "";
@@ -661,13 +670,14 @@
     const counted = minorCountingSet();
     const electiveRows = (m.elec || []).filter(c => counted.has(c));
     const stuck = minorUnplaceable(m);          // required courses no term can take
+    const pendingPlan = minorSinglesPlan(m).planned;   // can go on the plan right now
     const netNow = minorNet();
     const deferred = minorDeferred(m);
     const warn = stuck.length
       ? '<div class="mn-warn"><b>' + (stuck.length === 1
             ? "A required minor course has no legal term"
             : stuck.length + " required minor courses have no legal term") + '</b>' +
-          '<span>' + stuck.map(esc).join(", ") + ' — no semester both offers ' +
+          '<span>' + stuck.map(c => esc(c) + (minorMissingPrereqs(c).length ? ' (needs ' + esc(minorMissingPrereqs(c).join('; ')) + ')' : '')).join(", ") + ' — no semester both offers ' +
           (stuck.length === 1 ? "it" : "them") + ' and already has the prerequisite in an earlier term. ' +
           (deferred ? 'Until ' + (stuck.length === 1 ? "it is" : "they are") +
             ' on the plan the minor does not raise the ' + DEG.total + '-ch degree total. ' : '') +
@@ -675,6 +685,12 @@
           ' yourself once the prerequisite is in an earlier semester, or try the automatic placement again.</span>' +
           '<button class="linkbtn" type="button" data-minorplace="1">Try placing ' +
           (stuck.length === 1 ? "it" : "them") + ' again</button></div>'
+      : "";
+    const placeNote = pendingPlan.length
+      ? '<div class="mn-warn"><b>' + pendingPlan.length + ' minor course' + (pendingPlan.length === 1 ? '' : 's') + ' can be placed now</b>' +
+        '<span>' + pendingPlan.map(p => esc(p.code) + ' → ' + esc((DEG.terms[termIndexOf(p.term)] || {}).label || p.term)).join(", ") +
+        ' — the prerequisites are in an earlier term.</span>' +
+        '<button class="linkbtn" type="button" data-minorplace="1">Place ' + (pendingPlan.length === 1 ? 'it' : 'them') + ' now</button></div>'
       : "";
     return '<section class="reqcard">' +
       '<div class="rc-head"><h3>Minor · ' + esc(m.name) + '</h3><span>' + m.total + ' ch · ' + esc(m.dept) + '</span></div>' +
@@ -688,7 +704,7 @@
           '<span class="tag' + (electiveRows.reduce((s2,c)=>s2+crOf(c),0) >= (m.elecTotal || 0) ? " done" : " miss") + '">' +
           electiveRows.reduce((s2,c)=>s2+crOf(c),0) + ' / ' + (m.elecTotal || 0) + ' ch</span></div>' +
         reqRows(reqPlaced.concat(electiveRows), pos) +
-        warn +
+        warn + placeNote +
         minorOverlap(m) +
       '</div>' +
       '<p class="rc-note">' + (m.variantLabel ? '<b>' + esc(m.variantLabel) + '.</b> ' : "") +
@@ -726,7 +742,7 @@
     for(const c of singles){
       if(pos.has(c)) continue;
       for(const t of terms){
-        const cap = Math.min(17, t.cap || MAX_CH);
+        const cap = t.cap || (t.season === "Summer" ? 9 : MAX_CH);
         const used = (S.terms[t.id] || []).reduce((s2, x) => s2 + crOf(x), 0) + (extra[t.id] || 0);
         if(used + crOf(c) > cap) continue;
         if(!legalIn(c, t, pos)) continue;

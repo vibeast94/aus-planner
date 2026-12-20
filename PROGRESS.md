@@ -322,3 +322,9 @@ console.error/warn hooks installed, both empty):
 `publish.sh` failed to push on scheduled runs because the Git Credential Manager needs an
 interactive sign-in. It now reads the Windows-stored GitHub credential via `tools/readcred.ps1`
 and pushes with it. Verified by running this script end to end.
+
+## CS minor on BSEE (2026-12-20)
+
+- minorSinglesPlan used a 17-ch soft cap, so CMP 220 landed in Year 4 and the chain CMP 220 -> CMP 305 -> CMP 357 could not fit. Now uses the real term caps (19 normal / 9 summer).
+- Minor card warning names the missing prerequisite for each stuck course (e.g. 'CMP 305 (needs CMP 213 or MTH 213)').
+- After the prerequisite is added, the card offers 'N minor courses can be placed now' with a Place now button (same data-minorplace handler).
