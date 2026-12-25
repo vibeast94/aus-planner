@@ -1097,7 +1097,7 @@
     <div class="board" id="board"></div>
     <div class="xfer" id="xfer"></div>
     <p class="footnote" id="footnote"></p>
-    <p class="buildstamp">build 2026-12-25 22:22 · if this date looks old, press Ctrl+Shift+R</p>
+    <p class="buildstamp">build 2026-12-25 22:29 · if this date looks old, press Ctrl+Shift+R</p>
   </div>
 </section>
 
@@ -4165,7 +4165,7 @@
     if(m.req && m.req.length && pickN < m.req.length){
       // "choose 3 of 4" must keep offering a slot until all three are placed
       const placed = new Set(reqDone);
-      const opts = (m.req || []).filter(c => !placed.has(c));
+      const opts = (m.req || []).filter(c => !placed.has(c) && !pos.has(c));
       const left = Math.max(0, pickN - placed.size);
       for(let i = 0; i < left && opts.length; i++){
         const label = opts.length === 1 ? "Minor · " + opts[0]
@@ -4173,11 +4173,14 @@
         out.push({k:"minor", pick:opts.slice(), label:label});
       }
     }else{
-      for(const c of (m.req || [])) if(!countsForMinor(c)) out.push({k:"minor", code:c, label:c});
+      // a required course already on the plan in the major cannot be added again:
+      // no slot for it (the card says it is taken but does not count)
+      for(const c of (m.req || [])) if(!countsForMinor(c) && !pos.has(c)) out.push({k:"minor", code:c, label:c});
     }
     if(m.req2 && m.req2.length && !m.req2.some(countsForMinor)){
-      out.push({k:"minor", pick:m.req2.slice(),
-        label: m.req2.length === 1 ? "Minor · " + m.req2[0] : "Minor · choose 1 of " + m.req2.length});
+      const left = m.req2.filter(c => !pos.has(c));
+      if(left.length) out.push({k:"minor", pick:left,
+        label: left.length === 1 ? "Minor · " + left[0] : "Minor · choose 1 of " + left.length});
     }
     const elecPlaced = (m.elec || []).filter(countsForMinor).reduce((s2, c) => s2 + crOf(c), 0);
     const elecLeft = Math.max(0, (m.elecTotal || 0) - elecPlaced);
